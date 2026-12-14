@@ -17,8 +17,8 @@ Rules:
 1. Choose the EARLIEST failure in the causal chain (a late fee after a lost payment is a
    payment failure, not a fee problem).
 2. Credit-report complaints go to their stated cause first (identity theft, lost payment,
-   denied dispute). Use the credit-reporting category only when the reporting itself is
-   the failure and the narrative gives account-specific facts.
+   denied dispute). Use the service/communication/account-records category only when the
+   reporting itself is the failure and the narrative gives account-specific facts.
 3. Templated letters that cite laws but describe no event, one-line complaints, and topics
    outside card servicing go to the "Other / insufficient information" category.
 4. Unauthorized-charge vs merchant dispute: if the consumer says they did not make or

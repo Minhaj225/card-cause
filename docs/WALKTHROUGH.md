@@ -50,7 +50,7 @@ Streamlit labelling tool (D-11) and its storage layer. One narrative at a time, 
 **Q:** How do you stop yourself from biasing the gold labels? **A:** I labelled before seeing any model output, the tool has no default choice, and the re-label round hides my first labels so the κ measures real consistency.
 
 ### `taxonomy/taxonomy.md` + `src/rca/taxonomy.py`
-The root-cause taxonomy (12 categories, D-09). It is drafted from the reading-pack notes (D-23), and each category has a definition, include/exclude rules and reading-pack example IDs. `make taxonomy` turns the approved markdown into `taxonomy/categories.yaml` for the app and the prompt.
+The root-cause taxonomy (10 categories in v1.1: D-09, with 2 merged at GATE 2 by D-25). It is drafted from the reading-pack notes (D-23), and each category has a definition, include/exclude rules and reading-pack example IDs. `make taxonomy` turns the approved markdown into `taxonomy/categories.yaml` for the app and the prompt.
 **Design:** the markdown is the single human-edited source. The YAML is generated from it, and the generator refuses to run unless the status line says APPROVED, so code enforces the approval gate.
 **Q:** Why classify by root cause and not by the CFPB "issue" field? **A:** The issue is the consumer's choice of form category, such as "problem with a purchase". The stakeholder needs to know what failed inside the company (a dispute investigation, payment posting, a partner handoff), because that's what they can fund a fix for.
 

@@ -23,8 +23,10 @@ NEXT SESSION: Fedora
 - D-24 CHANGED to option C at Minhaj's request: Claude labelled 197 gold rows (Minhaj's 3 kept; `labeller` column added to gold_store). README discloses that there's no human benchmark. Blind re-label dropped.
 - GATE 2 class distribution (labels/gold_set.csv, total dev+test): RC-01 31, RC-02 28, RC-06 27, RC-12 25, RC-08 19, RC-05 18, RC-11 17, RC-03 12, RC-09 10, RC-07 8, RC-04 3, RC-10 2. 45 rows have a secondary label.
 
-**Waiting on Minhaj**
-- D-25: merge RC-04 and RC-10 (fewer than 5 gold rows each)? Then GATE 2 can close.
+- D-25 APPROVED: taxonomy v1.1 (10 categories; RC-10 → RC-02, RC-04 → RC-11), categories.yaml regenerated, gold labels mapped (12 rows touched), prompt_v1 rule 2 updated. Final gold totals: RC-01 31, RC-02 30, RC-06 27, RC-12 25, RC-11 20, RC-08 19, RC-05 18, RC-03 12, RC-09 10, RC-07 8.
+- **GATE 2 closed** (taxonomy approved, 200 gold rows, distribution reviewed, no category under 5).
+
+**Next: Day 3** (Fedora). Decisions first: D-07 (sample size; Gemini RPD 20 caps throughput at ~200 rows/day), D-10 (acceptance bar), D-17 (batch-size check). First run: `classify-gold` on dev (8 requests) twice for D-22's run-to-run κ.
 
 **Next:** after the taxonomy is approved and the labels are done: GATE 2 review (class distribution, merge any category with < 5 gold rows), then Day 3 (D-07, D-10, D-17).
 

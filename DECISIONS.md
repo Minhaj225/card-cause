@@ -30,7 +30,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-22 | Temperature and thinking level (Gemini 3.6+ ignores temperature) | **APPROVED** | gemini-3.8-flash at default sampling, `thinking_level: low`; reproducibility from the label cache; dev split run twice to report run-to-run κ. | 2026-12-14 |
 | D-23 | Who writes the reading-pack notes | **CHANGED** | At Minhaj's instruction Claude wrote the 100 notes (marked "Claude draft, D-23"); Minhaj reviews the notes and must approve the taxonomy; gold labels stay Minhaj's own. | 2026-12-14 |
 | D-24 | Who labels the gold set | **CHANGED** | Option C: Claude labelled 197 gold rows and Minhaj's 3 earlier labels kept (`labeller` column). No human benchmark; README states it. | 2026-12-14 |
-| D-25 | Merge categories with < 5 gold rows (RC-04: 3, RC-10: 2) | PROPOSED | — | — |
+| D-25 | Merge categories with < 5 gold rows (RC-04: 3, RC-10: 2) | **APPROVED** | RC-10 → RC-02 "Merchant or partner dispute/refund mishandled"; RC-04 → RC-11 "Customer-service, communication or account-records failure"; taxonomy v1.1, 10 categories; keys RC-04/RC-10 retired. | 2026-12-14 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -216,4 +216,4 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Recommended:** merge RC-10 into RC-02, renamed "Merchant or partner dispute/refund mishandled" (both RC-10 rows are refunds stuck between the parties in the payment chain). Merge RC-04 into RC-11, renamed "Customer-service, communication or account-records failure" (the RC-04 rows are records not corrected). Result: 10 categories, still within D-09's 10–12.
 - **Alternatives:** (B) keep both and report their per-class scores as "too few rows to evaluate", while still counting them in macro-F1; (C) merge RC-04 into RC-12 instead.
 - **Downstream:** taxonomy.md v1.1 + categories.yaml, relabel the 5 affected gold rows by mapping, prompt_v1 category list.
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14, as recommended. Applied by mapping, not by re-reading: 5 primary and 7 secondary labels mapped (12 rows, noted "[D-25 mapped]"); 4 secondaries cleared because they became equal to the primary. prompt_v1 rule 2 now points at the merged RC-11. New gold totals: RC-01 31, RC-02 30, RC-06 27, RC-12 25, RC-11 20, RC-08 19, RC-05 18, RC-03 12, RC-09 10, RC-07 8.

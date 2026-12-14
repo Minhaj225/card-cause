@@ -14,15 +14,18 @@ categories:
   exclude: purchases the consumer did make but disputes on quality, delivery or refund
     (→ RC-02); new accounts opened in the consumer's name (→ RC-03).
 - key: RC-02
-  label: Merchant dispute mishandled
+  label: Merchant or partner dispute/refund mishandled
   definition: The consumer made the purchase, but the merchant did not deliver, refund
     or perform as promised, and the card company's dispute (chargeback) process sided
-    with the merchant or stalled.
+    with the merchant or stalled; or a refund or credit is stuck between the card
+    issuer and a partner (retailer, payment platform), with each side pointing to
+    the other.
   include: non-delivery or wrong address; service not performed; refunds promised
     by the merchant but not credited; recurring or subscription billing after cancel
-    or pause; scams where the consumer authorised the payment.
-  exclude: transactions the consumer says they never authorised (→ RC-01); a return
-    credit stuck between the retailer and the store-card bank (→ RC-10).
+    or pause; scams where the consumer authorised the payment; store-card return credits
+    that never post; refunds a payment platform says it returned but the issuer can't
+    find.
+  exclude: transactions the consumer says they never authorised (→ RC-01).
 - key: RC-03
   label: Identity theft or account opened without consent
   definition: An account, inquiry or balance exists that the consumer says they never
@@ -34,15 +37,6 @@ categories:
     despite an FTC identity-theft report.
   exclude: unauthorized charges on the consumer's own account (→ RC-01); one-line
     or template claims with no account facts (→ RC-12).
-- key: RC-04
-  label: Credit reporting error by the card company
-  definition: The card company furnished, or kept furnishing, inaccurate data about
-    the card account, and the complaint gives account-specific facts.
-  include: a late payment reported on a closed account; an agreed correction never
-    sent to the bureaus; a deleted item re-inserted; negative reporting while an account
-    was in a payment arrangement; inconsistent data across bureaus.
-  exclude: reporting caused by an earlier failure in another category (see global
-    rule 2); bureau-template letters (→ RC-12).
 - key: RC-05
   label: Payment not processed, posted or allocated correctly
   definition: 'The company mishandled a payment or refund: failed or reversed autopay,
@@ -67,7 +61,7 @@ categories:
     screen only said "may" happen; products linked without informed consent (overdraft
     protection by cash advance).
   exclude: fees that are consequences of a payment failure (→ RC-05); rewards or offer
-    terms (→ RC-07); fees from a promo lost in a portfolio conversion (→ RC-10).
+    terms (→ RC-07).
 - key: RC-07
   label: Rewards, offers or card benefits not honoured
   definition: Points, cash back, card-linked offers or paid card benefits were not
@@ -76,8 +70,7 @@ categories:
   include: offer credits not posted; a system miscategorising a qualifying purchase;
     offers needing a hidden "activation" step; rewards debits after returns; benefit
     claims (purchase or phone protection) that cannot be filed.
-  exclude: benefit claims blocked because partners deflect to each other (→ RC-10
-    if the handoff is the failure).
+  exclude: refunds or credits stuck between partners (→ RC-02).
 - key: RC-08
   label: Account decision without adequate notice or reason
   definition: The company made a credit decision on the account (closure, credit-limit
@@ -97,24 +90,18 @@ categories:
     without disclosing that the account was already closed; collection calls to someone
     the company says is not authorised.
   exclude: third-party debt-collector validation letters with no facts (→ RC-12).
-- key: RC-10
-  label: Partner or third-party handoff failure
-  definition: The problem sits between the card issuer and a partner (retail partner,
-    new issuer after a portfolio conversion, benefits administrator, card-matching
-    site), and each side points to the other.
-  include: store-card return credits that never post; promos or autopay lost when
-    a co-brand card moves to a new issuer; benefit claims bounced between the administrator
-    and the bank; "approval odds" marketing by a card-matching site.
-  exclude: a merchant refusing a refund on an ordinary purchase (→ RC-02).
 - key: RC-11
-  label: Customer-service access, communication or digital channel failure
-  definition: 'The consumer could not get help or information: statements or letters
+  label: Customer-service, communication or account-records failure
+  definition: The consumer could not get help or information (statements or letters
     not delivered, phone trees or apps that loop, locked online accounts, broken features,
-    agents giving conflicting information, or escalations that go nowhere. This is
-    the primary cause only when no earlier, more specific failure is described.'
+    agents giving conflicting information, escalations that go nowhere), or the company
+    kept inaccurate account records, including data furnished to credit bureaus. This
+    is the primary cause only when no earlier, more specific failure is described.
   include: statements never received, leading to late payments; online statements
     unreachable; card cannot be added to a mobile wallet; app pop-ups blocking payment;
-    addresses that cannot be updated.
+    addresses that cannot be updated; a late payment reported on a closed account;
+    an agreed credit-report correction never sent; a deleted item re-inserted; a duplicate
+    inquiry.
   exclude: poor service that follows a specific failure in another category (use that
     category as primary and RC-11 as secondary).
 - key: RC-12
@@ -124,4 +111,4 @@ categories:
   include: templated credit-repair or statute-citing letters with no event; one-line
     complaints; debt-validation demands; complaints about marketing mail, network
     content policy or unrelated topics.
-  exclude: anything with enough facts to place in RC-01 to RC-11.
+  exclude: anything with enough facts to place in another category.

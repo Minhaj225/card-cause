@@ -9,15 +9,15 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 9756147,test,RC-03,RC-11,issuer approved an abandoned application and shipped card after cancel request,2026-12-14T13:56:53Z,primary,claude
 9777420,test,RC-06,,multiple late fees within hours; thin,2026-12-14T13:56:53Z,primary,claude
 9817455,dev,RC-08,RC-11,limit cut without notice; statements not delivered -> late fees,2026-12-14T13:56:54Z,primary,claude
-9842450,test,RC-10,RC-02,PayPal returned funds to Chase; Chase says no record (each blames the other),2026-12-14T13:56:54Z,primary,claude
+9842450,test,RC-02,,PayPal returned funds to Chase; Chase says no record (each blames the other) [D-25 mapped],2026-12-14T13:56:54Z,primary,claude
 9846934,test,RC-09,,account closed during a payment program despite assurances,2026-12-14T13:56:54Z,primary,claude
 9850076,test,RC-12,,template identity-theft deletion request,2026-12-14T13:56:54Z,primary,claude
 10031415,test,RC-01,,out-of-state fraud charges ruled not fraudulent,2026-12-14T13:56:54Z,primary,claude
 10059839,test,RC-08,,card locked pending paperwork review,2026-12-14T13:56:54Z,primary,claude
 10083861,dev,RC-12,,privacy opt-out template,2026-12-14T13:56:54Z,primary,claude
 10219702,dev,RC-05,RC-09,final settlement payment shown returned / not processed,2026-12-14T13:56:54Z,primary,claude
-10254590,test,RC-06,RC-10,issuer bills more than retailer's equal-payment contract; retailer confirms. Close call RC-06/RC-10,2026-12-14T13:56:53Z,primary,claude
-10268484,test,RC-06,RC-10,deferred-interest promo not explained at the dental clinic; no expiry reminder,2026-12-14T13:56:54Z,primary,claude
+10254590,test,RC-06,RC-02,issuer bills more than retailer's equal-payment contract; retailer confirms. Close call RC-06/RC-10 [D-25 mapped],2026-12-14T13:56:53Z,primary,claude
+10268484,test,RC-06,RC-02,deferred-interest promo not explained at the dental clinic; no expiry reminder [D-25 mapped],2026-12-14T13:56:54Z,primary,claude
 10338906,dev,RC-11,RC-06,missed payment after platform changes; can't reach anyone; fees pile up during 45-day dispute,2026-12-14T13:56:54Z,primary,claude
 10346490,test,RC-11,,can't log in online (asks for debit details); can't see balance or due date,2026-12-14T13:56:54Z,primary,claude
 10381843,dev,RC-12,,PII shared with vendors / opt-out privacy policy; outside card servicing,2026-12-14T13:56:53Z,primary,claude
@@ -30,10 +30,10 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 10593346,test,RC-06,,interest on full balance after small underpayment; interest method not understood,2026-12-14T13:56:53Z,primary,claude
 10593883,dev,RC-01,,fraud claim denied on chip/PIN; appeal same,2026-12-14T13:56:54Z,primary,claude
 10606069,test,RC-05,RC-08,double payment taken; refund capped after limit cut,2026-12-14T13:56:53Z,primary,claude
-10702289,test,RC-04,,same hard inquiry reported twice,2026-12-14T13:56:54Z,primary,claude
+10702289,test,RC-11,,same hard inquiry reported twice [D-25 mapped],2026-12-14T13:56:54Z,primary,claude
 10730663,test,RC-01,,"unrecognized charge denied for ""missing"" paperwork that was received",2026-12-14T13:56:54Z,primary,claude
 10796493,test,RC-08,,accounts closed for alleged repeated lost/stolen reports,2026-12-14T13:56:54Z,primary,claude
-10826808,test,RC-10,,return credit not posted; issuer sends consumer back to store,2026-12-14T13:56:54Z,primary,claude
+10826808,test,RC-02,,return credit not posted; issuer sends consumer back to store [D-25 mapped],2026-12-14T13:56:54Z,primary,claude
 10846397,test,RC-06,,,2026-12-14T13:46:19Z,primary,minhaj
 10896657,test,RC-02,,merchant charged in euros instead of lira; framed as unauthorized. Close call RC-01/RC-02,2026-12-14T13:56:54Z,primary,claude
 10966050,dev,RC-05,,payment hold blocks card use after payment,2026-12-14T13:56:53Z,primary,claude
@@ -71,7 +71,7 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 12732119,test,RC-06,RC-11,no annual fee card billed a membership subscription; text-only support,2026-12-14T13:56:54Z,primary,claude
 12774442,test,RC-02,,counterfeit-goods dispute denied minutes after evidence submitted,2026-12-14T13:56:54Z,primary,claude
 12970379,dev,RC-08,,account closed with no reason given,2026-12-14T13:56:53Z,primary,claude
-13004720,test,RC-05,RC-10,balance transfer sent to wrong account number; banks blame each other,2026-12-14T13:56:53Z,primary,claude
+13004720,test,RC-05,RC-02,balance transfer sent to wrong account number; banks blame each other [D-25 mapped],2026-12-14T13:56:53Z,primary,claude
 13021662,dev,RC-08,,"accounts closed and banned; ""too perfect"" history cited; no notice",2026-12-14T13:56:54Z,primary,claude
 13039336,dev,RC-02,,"undelivered appliances; issuer misread claim amount, denied on time limit",2026-12-14T13:56:54Z,primary,claude
 13071154,dev,RC-11,,"rep gave wrong info about APR ""set by law"" and hung up",2026-12-14T13:56:54Z,primary,claude
@@ -85,9 +85,9 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 13309716,test,RC-06,,"0% balance-transfer offer not applied (""picked wrong offer"")",2026-12-14T13:56:53Z,primary,claude
 13379175,dev,RC-09,RC-07,no payment plan offered; account closed while redeeming cash back,2026-12-14T13:56:54Z,primary,claude
 13413238,test,RC-12,RC-11,complaint about a 35% APR level; no failure beyond pricing,2026-12-14T13:56:54Z,primary,claude
-13415284,dev,RC-06,RC-10,in-store associate didn't disclose credit application / hard pull,2026-12-14T13:56:53Z,primary,claude
+13415284,dev,RC-06,RC-02,in-store associate didn't disclose credit application / hard pull [D-25 mapped],2026-12-14T13:56:53Z,primary,claude
 13433526,dev,RC-12,,"template identity-theft deletion request, no facts",2026-12-14T13:56:53Z,primary,claude
-13487439,test,RC-11,RC-04,reported 30 days late with no alert that more payment was needed,2026-12-14T13:56:54Z,primary,claude
+13487439,test,RC-11,,reported 30 days late with no alert that more payment was needed [D-25 mapped],2026-12-14T13:56:54Z,primary,claude
 13488435,test,RC-01,,handyman exceeded one-time authorization; only part treated as fraud,2026-12-14T13:56:53Z,primary,claude
 13600474,test,RC-12,,one-line identity-theft claim,2026-12-14T13:56:54Z,primary,claude
 13633973,dev,RC-07,,welcome bonus denied on unexplained eligibility rule,2026-12-14T13:56:54Z,primary,claude
@@ -136,7 +136,7 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 16473493,test,RC-01,,"unrecognized charge; credit given then reversed, no evidence",2026-12-14T13:56:54Z,primary,claude
 16578492,dev,RC-12,,"legal-demand letter (arbitration, 1099-C), no concrete servicing failure",2026-12-14T13:56:54Z,primary,claude
 16590262,test,RC-11,,agents falsely claimed missed payments and threatened fee/cancel,2026-12-14T13:56:53Z,primary,claude
-16712743,dev,RC-04,,deleted account reinserted without notice; DOFD missing,2026-12-14T13:56:53Z,primary,claude
+16712743,dev,RC-11,,deleted account reinserted without notice; DOFD missing [D-25 mapped],2026-12-14T13:56:53Z,primary,claude
 16739105,test,RC-02,,massage chair never delivered; issuer accepted bogus tracking,2026-12-14T13:56:54Z,primary,claude
 16752803,dev,RC-01,,,2026-12-14T13:47:18Z,primary,minhaj
 16758935,dev,RC-12,,bureau-focused rant about reinserted account; no card-company failure described,2026-12-14T13:56:54Z,primary,claude
@@ -155,7 +155,7 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 18314841,dev,RC-01,,scam-induced unauthorized charges; claim denied; accounts frozen,2026-12-14T13:56:54Z,primary,claude
 18372532,test,RC-12,,feels targeted after earlier complaint; no facts,2026-12-14T13:56:54Z,primary,claude
 18633572,dev,RC-05,RC-11,online payment declined; phone calls dropped,2026-12-14T13:56:54Z,primary,claude
-18682222,test,RC-06,RC-10,deferred interest not disclosed by retail salesperson,2026-12-14T13:56:54Z,primary,claude
+18682222,test,RC-06,RC-02,deferred interest not disclosed by retail salesperson [D-25 mapped],2026-12-14T13:56:54Z,primary,claude
 18724333,dev,RC-09,RC-11,wants to pay charged-off debt; systems can't find the account,2026-12-14T13:56:54Z,primary,claude
 18744668,dev,RC-03,RC-11,fraudulent store account; company asked a fee to cancel and hung up,2026-12-14T13:56:54Z,primary,claude
 18919482,test,RC-03,,"card opened in consumer's name, charged off; disputed for years",2026-12-14T13:56:54Z,primary,claude
@@ -170,7 +170,7 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 20282203,test,RC-01,,ex-spouse used card; fraud claim refused because consumer knows her,2026-12-14T13:56:54Z,primary,claude
 20332644,dev,RC-07,,card deal applied to the wrong purchase (system logic),2026-12-14T13:56:54Z,primary,claude
 20551537,test,RC-01,,fraud claim denied as outside a 118-day reporting window,2026-12-14T13:56:54Z,primary,claude
-20725336,test,RC-11,RC-04,statements not delivered -> delinquencies reported,2026-12-14T13:56:54Z,primary,claude
+20725336,test,RC-11,,statements not delivered -> delinquencies reported [D-25 mapped],2026-12-14T13:56:54Z,primary,claude
 20725809,test,RC-06,,"paid add-on enrolled via ""learn more"" click without clear consent",2026-12-14T13:56:54Z,primary,claude
 20791801,test,RC-01,,billing-error notice: most disputed transactions never investigated. Close call RC-01/RC-02,2026-12-14T13:56:53Z,primary,claude
 20993247,dev,RC-06,,deferred-interest expiry not communicated; no paper statements,2026-12-14T13:56:53Z,primary,claude
@@ -180,7 +180,7 @@ complaint_id,split,root_cause,secondary_root_cause,labeller_notes,labelled_at,la
 21530575,test,RC-03,,card opened in consumer's name; found via due-date email,2026-12-14T13:56:54Z,primary,claude
 21612369,dev,RC-12,RC-11,merchant ceased operations; asks goodwill on promo; no company failure stated,2026-12-14T13:56:54Z,primary,claude
 21648043,test,RC-09,,approved payment arrangement but system closed the account first,2026-12-14T13:56:53Z,primary,claude
-21713398,dev,RC-04,RC-11,acknowledged reporting error never corrected; no notice of post-closure charge,2026-12-14T13:56:53Z,primary,claude
+21713398,dev,RC-11,,acknowledged reporting error never corrected; no notice of post-closure charge [D-25 mapped],2026-12-14T13:56:53Z,primary,claude
 21733344,test,RC-02,,returned item not refunded; merchant deactivated account; issuer didn't take case,2026-12-14T13:56:54Z,primary,claude
 21834503,dev,RC-06,,deferred interest not clearly explained,2026-12-14T13:56:54Z,primary,claude
 21836342,dev,RC-01,,fraud claim file omitted transactions; denied twice,2026-12-14T13:56:54Z,primary,claude
