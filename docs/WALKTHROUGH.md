@@ -32,7 +32,7 @@ Types, dedupes and filters raw rows into `stg.complaints` (credit card, stored w
 ### `src/rca/profile.py` + `sql/profile/*.sql` + `notebooks/01_profiling.ipynb`
 Runs the §7.4 checklist and writes `reports/metrics/profile.json`; the notebook only reads it and plots `reports/figures/01–05_*.png`.
 **Design:** includes the D-02 edge checks (export spill-over; right-censoring of the last months).
-**Q:** What was the most important thing profiling found? **A:** Narrative publication lag: credit-card volume is flat at the end of the window, but narrative coverage collapses in the last weeks before the 14 Aug 2026 cutoff. Counting narratives would have shown a fake drop (D-20, D-21).
+**Q:** What was the most important thing profiling found? **A:** Narrative publication lag: credit-card volume stays flat after June 2026, but narrative coverage collapses in the last weeks before the 14 Aug 2026 cutoff. Counting narratives would have shown a fake drop, so the window moved to Jul 2024 – Jun 2026 (D-20) and volumes count all complaints (D-21). `sql/profile/12_raw_cc_monthly.sql` keeps the evidence for every month in raw.
 
 ### `tests/test_staging.py`
 A synthetic ZIP runs through the real ingest and SQL (dedupe, window, product filter, flags, reload skip, header guard), plus invariants on the real DB when it exists.

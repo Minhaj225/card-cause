@@ -18,7 +18,7 @@ from typing import Any
 
 import pandas as pd
 
-from rca.config import project_path
+from rca.config import load_settings, project_path
 from rca.ingest import connect
 from rca.sql_runner import query_sql_file
 
@@ -117,6 +117,16 @@ def run() -> dict[str, Any]:
         variants = query_sql_file(con, q["09_company_variants"])
         issues = query_sql_file(con, q["10_issues_by_month"])
         edges = query_sql_file(con, q["11_daily_edges"])
+        settings = load_settings()
+        raw_cc_monthly = query_sql_file(
+            con,
+            q["12_raw_cc_monthly"],
+            {
+                "products": settings["product_filter"]["products"],
+                "window_start": str(settings["window"]["start"]),
+                "window_end": str(settings["window"]["end"]),
+            },
+        )
 
     for df in (spread, monthly, labels, issues, edges):
         for c in ("month", "date_received"):
@@ -180,6 +190,7 @@ def run() -> dict[str, Any]:
         "issues_full_months": _records(issue_totals),
         "issues_by_month": _records(issues),
         "daily_edges": _records(edges),
+        "raw_cc_monthly_all_exports": _records(raw_cc_monthly),
     }
     out = project_path("metrics_dir") / "profile.json"
     out.parent.mkdir(parents=True, exist_ok=True)

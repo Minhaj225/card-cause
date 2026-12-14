@@ -40,7 +40,11 @@ the complaint volume and timeliness risk each root cause carries.
 Source: the CFPB **Consumer Complaint Database Narratives Archive** (FOIA Electronic
 Reading Room). On 14 August 2026 the CFPB stopped publishing complaint narratives in the
 live database; the archive is now the official source of the narrative text.
-Scope: credit-card complaints received August 2024 – July 2026.
+Scope: credit-card complaints received July 2024 – June 2026 (24 full months). The archive
+holds every complaint, but only some carry a narrative. Narratives for complaints received in
+the last weeks before the 14 Aug 2026 cutoff were mostly never published (publication lag), so
+the window ends in June 2026 (see `DECISIONS.md` D-20 and `reports/figures/02_narrative_coverage.png`).
+Complaint volumes count all credit-card complaints; root-cause shares come from the narratives (D-21).
 [TBD: row counts and coverage, from `reports/metrics/profile.json`]
 
 ## Method · Analysis · Dashboard · Recommendations · What didn't work

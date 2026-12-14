@@ -15,12 +15,13 @@ paths:
   metrics_dir: reports/metrics
   figures_dir: reports/figures
 
-# D-03: CFPB FOIA narratives archive. D-02: exports 7–20 form the window; 21 is stored
-# but excluded from trends.
+# D-03: CFPB FOIA narratives archive. D-20: export 6 (Apr–Jul 2024) supplies July 2024;
+# exports 20–21 (Jul–Aug 2026) stay in raw for volume context only (narratives censored).
 source:
   archive_page: https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/
   base_url: https://files.consumerfinance.gov/f/documents
   exports:
+    6: CCDB_Export_6_April_2024_through_July_2024.zip
     7: CCDB_Export_7_August_2024_through_October_2024.zip
     8: CCDB_Export_8_November_2024_through_December_2024.zip
     9: CCDB_Export_9_January_2025_through_February_2025.zip
@@ -37,12 +38,12 @@ source:
     20: CCDB_Export_20_July_2026.zip
     21: CCDB_Export_21_August_2026.zip
 
-# D-02: analysis window (trend months). Rows after window_end are stored, flagged,
-# and excluded from trends.
+# D-20 (supersedes D-02): 24 full months, Jul 2024 – Jun 2026. Narratives after June 2026
+# are right-censored by publication lag, so stg stops at window end.
 window:
-  start: 2024-08-01
-  end: 2026-07-31          # last full month = Jul 2026
-  stored_until: 2026-08-14 # export 21, partial month
+  start: 2024-07-01
+  end: 2026-06-30
+  stored_until: 2026-06-30 # last date kept in stg (raw keeps everything)
 
 # D-01: credit card only. Labels confirmed from export #16 and approved 2026-12-14.
 # "Prepaid card" is a separate product, so it is excluded by the product list. The legacy

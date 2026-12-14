@@ -11,7 +11,6 @@ from __future__ import annotations
 import csv
 import io
 import zipfile
-from datetime import date
 from pathlib import Path
 
 import duckdb
@@ -184,15 +183,19 @@ def test_real_product_filter(real):
 
 @needs_db
 def test_real_partial_month_flag(real):
-    end = load_settings()["window"]["end"]
+    w = load_settings()["window"]
     bad = real.execute(
-        "SELECT count(*) FROM stg.complaints WHERE is_full_month <> (date_received <= ?)", [end]
+        "SELECT count(*) FROM stg.complaints WHERE is_full_month <> (date_received <= ?)",
+        [w["end"]],
     ).fetchone()[0]
     assert bad == 0
-    months = real.execute(
-        "SELECT DISTINCT month FROM stg.complaints WHERE NOT is_full_month"
+    # Every month flagged full must have data on its first and last calendar day.
+    gaps = real.execute(
+        """SELECT month FROM stg.complaints WHERE is_full_month GROUP BY month
+           HAVING min(date_received) <> month
+               OR max(date_received) <> last_day(month)"""
     ).fetchall()
-    assert months == [(date(2026, 8, 1),)]
+    assert gaps == []
 
 
 @needs_db

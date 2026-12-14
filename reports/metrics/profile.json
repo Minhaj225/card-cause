@@ -1,15 +1,25 @@
 {
   "generated_on": "2026-12-14",
   "overall": {
-    "raw_rows": 11710067,
-    "raw_cc_rows": 189352,
-    "stg_rows": 184953,
-    "stg_narrative_rows": 75711,
-    "stg_rows_full_months": 181356,
-    "stg_narrative_rows_full_months": 75711,
+    "raw_rows": 12549970,
+    "raw_cc_rows": 214515,
+    "stg_rows": 179521,
+    "stg_narrative_rows": 76431,
+    "stg_rows_full_months": 179521,
+    "stg_narrative_rows_full_months": 76431,
     "full_months": 24
   },
   "rows_per_zip": [
+    {
+      "export_no": 6,
+      "source_file": "CCDB_Export_6_April_2024_through_July_2024.zip",
+      "rows_all": 839903,
+      "rows_cc": 25163,
+      "rows_cc_narrative": 12399,
+      "rows_narrative_all": 276332,
+      "min_date_received": "2024-04-01T00:00:00.000",
+      "max_date_received": "2024-07-31T00:00:00.000"
+    },
     {
       "export_no": 7,
       "source_file": "CCDB_Export_7_August_2024_through_October_2024.zip",
@@ -162,6 +172,19 @@
     }
   ],
   "d02_spill_check": [
+    {
+      "export_no": 6,
+      "nominal_months": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07"
+      ],
+      "rows_inside": 839903,
+      "rows_outside": 0,
+      "cc_rows_outside": 0,
+      "outside_months": []
+    },
     {
       "export_no": 7,
       "nominal_months": [
@@ -325,63 +348,76 @@
   ],
   "d02_censoring_check": {
     "last_months": [
+      "2026-04",
       "2026-05",
-      "2026-06",
-      "2026-07"
+      "2026-06"
     ],
-    "baseline_months": "2025-05 to 2026-04",
+    "baseline_months": "2025-04 to 2026-03",
     "baseline_median": {
-      "cc_rows": 7889.0,
-      "cc_narrative_rows": 3512.0,
+      "cc_rows": 7687.0,
+      "cc_narrative_rows": 3400.0,
       "cc_narrative_coverage": 0.4504,
-      "all_narrative_coverage": 0.15189999999999998
+      "all_narrative_coverage": 0.1597
     },
     "last_values": {
       "cc_rows": [
+        8229.0,
         7919.0,
-        7453.0,
-        8027.0
+        7453.0
       ],
       "cc_narrative_rows": [
+        3605.0,
         3035.0,
-        2840.0,
-        1822.0
+        2840.0
       ],
       "cc_narrative_coverage": [
+        0.4381,
         0.3833,
-        0.3811,
-        0.227
+        0.3811
       ],
       "all_narrative_coverage": [
+        0.034,
         0.0283,
-        0.0271,
-        0.0149
+        0.0271
       ]
     },
     "ratio_to_baseline_median": {
       "cc_rows": [
-        1.0038,
-        0.9447,
-        1.0175
+        1.0705,
+        1.0302,
+        0.9696
       ],
       "cc_narrative_rows": [
-        0.8642,
-        0.8087,
-        0.5188
+        1.0603,
+        0.8926,
+        0.8353
       ],
       "cc_narrative_coverage": [
+        0.9727,
         0.851,
-        0.8461,
-        0.504
+        0.8461
       ],
       "all_narrative_coverage": [
-        0.1863,
-        0.1784,
-        0.0981
+        0.2129,
+        0.1772,
+        0.1697
       ]
     }
   },
   "monthly": [
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "cc_rows": 6192,
+      "cc_narrative_rows": 2542,
+      "days_with_data": 31,
+      "first_day": "2024-07-01T00:00:00.000",
+      "last_day": "2024-07-31T00:00:00.000",
+      "is_full_month": true,
+      "cc_narrative_coverage": 0.4105,
+      "all_rows": 232654,
+      "all_narrative_rows": 72849,
+      "all_narrative_coverage": 0.3131
+    },
     {
       "month": "2024-08-01T00:00:00.000",
       "cc_rows": 7355,
@@ -680,32 +716,6 @@
       "all_rows": 620794,
       "all_narrative_rows": 16820,
       "all_narrative_coverage": 0.0271
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "cc_rows": 8027,
-      "cc_narrative_rows": 1822,
-      "days_with_data": 31,
-      "first_day": "2026-07-01T00:00:00.000",
-      "last_day": "2026-07-31T00:00:00.000",
-      "is_full_month": true,
-      "cc_narrative_coverage": 0.227,
-      "all_rows": 672036,
-      "all_narrative_rows": 10002,
-      "all_narrative_coverage": 0.0149
-    },
-    {
-      "month": "2026-08-01T00:00:00.000",
-      "cc_rows": 3597,
-      "cc_narrative_rows": 0,
-      "days_with_data": 14,
-      "first_day": "2026-08-01T00:00:00.000",
-      "last_day": "2026-08-14T00:00:00.000",
-      "is_full_month": false,
-      "cc_narrative_coverage": 0.0,
-      "all_rows": 667140,
-      "all_narrative_rows": 1,
-      "all_narrative_coverage": 0.0
     }
   ],
   "duplicates": {
@@ -715,394 +725,394 @@
   },
   "null_rates_all_rows": [
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "date_received",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "product",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "sub_product",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "issue",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "sub_issue",
-      "null_rate": 0.0009840338
+      "null_rate": 0.0009859571
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "narrative",
-      "null_rate": 0.5906473537
+      "null_rate": 0.5742503663
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "company_raw",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "state",
-      "null_rate": 0.0043632707
+      "null_rate": 0.0043783179
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "zip_code",
-      "null_rate": 0.0010218812
+      "null_rate": 0.0006517343
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "tags",
-      "null_rate": 0.8548009494
+      "null_rate": 0.8569359574
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "submitted_via",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "company_public_response",
-      "null_rate": 0.5249063276
+      "null_rate": 0.5160844692
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "company_response",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "timely_response",
       "null_rate": 0.0
     },
     {
-      "total_rows": 184953,
+      "total_rows": 179521,
       "column_name": "date_sent_to_company",
       "null_rate": 0.0
     }
   ],
   "null_rates_narrative_rows": [
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "date_received",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "product",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "sub_product",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "issue",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "sub_issue",
-      "null_rate": 0.0012283552
+      "null_rate": 0.0012167838
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "narrative",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "company_raw",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "state",
-      "null_rate": 0.0045435934
+      "null_rate": 0.0046316285
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "zip_code",
-      "null_rate": 0.0007132385
+      "null_rate": 0.0006149337
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "tags",
-      "null_rate": 0.8062632907
+      "null_rate": 0.8058641127
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "submitted_via",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "company_public_response",
-      "null_rate": 0.5431707414
+      "null_rate": 0.5460873206
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "company_response",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "timely_response",
       "null_rate": 0.0
     },
     {
-      "total_rows": 75711,
+      "total_rows": 76431,
       "column_name": "date_sent_to_company",
       "null_rate": 0.0
     }
   ],
   "narrative_length": {
-    "n": 75711,
-    "chars_p50": 1017,
-    "chars_p90": 2616,
-    "chars_p99": 6027,
+    "n": 76431,
+    "chars_p50": 1006,
+    "chars_p90": 2592,
+    "chars_p99": 5957,
     "chars_max": 32785,
-    "chars_min": 46,
-    "chars_mean": 1316.9,
-    "est_tokens_p50": 254,
-    "est_tokens_p90": 654,
-    "est_tokens_p99": 1506,
+    "chars_min": 26,
+    "chars_mean": 1304.7,
+    "est_tokens_p50": 251,
+    "est_tokens_p90": 648,
+    "est_tokens_p99": 1489,
     "est_tokens_max": 8196,
-    "n_under_100_chars": 1338
+    "n_under_100_chars": 1350
   },
   "product_labels": [
     {
       "product": "Credit card",
       "sub_product": "General-purpose credit card or charge card",
-      "rows_all": 168450,
-      "rows_narrative": 65455,
-      "first_month": "2024-08-01T00:00:00.000",
+      "rows_all": 190819,
+      "rows_narrative": 76206,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 25
+      "n_months": 29
     },
     {
       "product": "Debt collection",
       "sub_product": "Credit card debt",
-      "rows_all": 74948,
-      "rows_narrative": 30308,
-      "first_month": "2024-08-01T00:00:00.000",
+      "rows_all": 83851,
+      "rows_narrative": 34769,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 25
+      "n_months": 29
     },
     {
       "product": "Credit card",
       "sub_product": "Store credit card",
-      "rows_all": 20902,
-      "rows_narrative": 10256,
-      "first_month": "2024-08-01T00:00:00.000",
+      "rows_all": 23696,
+      "rows_narrative": 11904,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 25
+      "n_months": 29
     },
     {
       "product": "Prepaid card",
       "sub_product": "General-purpose prepaid card",
-      "rows_all": 7062,
-      "rows_narrative": 3787,
-      "first_month": "2024-08-01T00:00:00.000",
+      "rows_all": 8231,
+      "rows_narrative": 4527,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 25
+      "n_months": 29
     },
     {
       "product": "Prepaid card",
       "sub_product": "Government benefit card",
-      "rows_all": 3693,
-      "rows_narrative": 1681,
-      "first_month": "2024-08-01T00:00:00.000",
+      "rows_all": 4209,
+      "rows_narrative": 1941,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 25
+      "n_months": 29
     },
     {
       "product": "Prepaid card",
       "sub_product": "Gift card",
-      "rows_all": 1548,
-      "rows_narrative": 842,
-      "first_month": "2024-08-01T00:00:00.000",
+      "rows_all": 1828,
+      "rows_narrative": 1010,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 25
+      "n_months": 29
     },
     {
       "product": "Prepaid card",
       "sub_product": "Payroll card",
-      "rows_all": 716,
-      "rows_narrative": 367,
-      "first_month": "2024-08-01T00:00:00.000",
+      "rows_all": 808,
+      "rows_narrative": 422,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 25
+      "n_months": 29
     },
     {
       "product": "Prepaid card",
       "sub_product": "Student prepaid card",
-      "rows_all": 17,
-      "rows_narrative": 8,
-      "first_month": "2024-09-01T00:00:00.000",
+      "rows_all": 20,
+      "rows_narrative": 10,
+      "first_month": "2024-04-01T00:00:00.000",
       "last_month": "2026-08-01T00:00:00.000",
-      "n_months": 10
+      "n_months": 13
     }
   ],
   "companies": {
-    "n_companies_all": 706,
-    "n_companies_with_narrative": 534,
-    "narrative_rows_full_months": 75711,
-    "top10_narrative_share": 0.685,
+    "n_companies_all": 701,
+    "n_companies_with_narrative": 537,
+    "narrative_rows_full_months": 76431,
+    "top10_narrative_share": 0.6856,
     "top20": [
       {
         "company": "CAPITAL ONE FINANCIAL CORPORATION",
-        "rows_all": 21099,
-        "rows_narrative": 9942,
-        "narrative_coverage": 0.4712,
+        "rows_all": 20333,
+        "rows_narrative": 10014,
+        "narrative_coverage": 0.4925,
         "months_with_narrative": 24
       },
       {
         "company": "CITIBANK, N.A.",
-        "rows_all": 18787,
-        "rows_narrative": 8869,
-        "narrative_coverage": 0.4721,
+        "rows_all": 18270,
+        "rows_narrative": 8865,
+        "narrative_coverage": 0.4852,
         "months_with_narrative": 24
       },
       {
         "company": "SYNCHRONY FINANCIAL",
-        "rows_all": 14289,
-        "rows_narrative": 7446,
-        "narrative_coverage": 0.5211,
+        "rows_all": 13984,
+        "rows_narrative": 7516,
+        "narrative_coverage": 0.5375,
         "months_with_narrative": 24
       },
       {
         "company": "JPMORGAN CHASE & CO.",
-        "rows_all": 12353,
-        "rows_narrative": 5837,
-        "narrative_coverage": 0.4725,
+        "rows_all": 12202,
+        "rows_narrative": 5972,
+        "narrative_coverage": 0.4894,
         "months_with_narrative": 24
       },
       {
         "company": "AMERICAN EXPRESS COMPANY",
-        "rows_all": 9774,
-        "rows_narrative": 4730,
-        "narrative_coverage": 0.4839,
+        "rows_all": 9554,
+        "rows_narrative": 4794,
+        "narrative_coverage": 0.5018,
         "months_with_narrative": 24
       },
       {
         "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
-        "rows_all": 9380,
-        "rows_narrative": 4270,
-        "narrative_coverage": 0.4552,
+        "rows_all": 9137,
+        "rows_narrative": 4307,
+        "narrative_coverage": 0.4714,
         "months_with_narrative": 24
       },
       {
         "company": "BREAD FINANCIAL HOLDINGS, INC.",
-        "rows_all": 6364,
-        "rows_narrative": 3135,
-        "narrative_coverage": 0.4926,
+        "rows_all": 6269,
+        "rows_narrative": 3217,
+        "narrative_coverage": 0.5132,
         "months_with_narrative": 24
       },
       {
         "company": "WELLS FARGO & COMPANY",
-        "rows_all": 5935,
-        "rows_narrative": 2709,
-        "narrative_coverage": 0.4564,
+        "rows_all": 5849,
+        "rows_narrative": 2696,
+        "narrative_coverage": 0.4609,
         "months_with_narrative": 24
       },
       {
         "company": "GOLDMAN SACHS BANK USA",
-        "rows_all": 5200,
-        "rows_narrative": 2631,
-        "narrative_coverage": 0.506,
-        "months_with_narrative": 24
-      },
-      {
-        "company": "BARCLAYS BANK DELAWARE",
-        "rows_all": 4625,
-        "rows_narrative": 2290,
-        "narrative_coverage": 0.4951,
+        "rows_all": 5088,
+        "rows_narrative": 2663,
+        "narrative_coverage": 0.5234,
         "months_with_narrative": 24
       },
       {
         "company": "DISCOVER BANK",
-        "rows_all": 4630,
-        "rows_narrative": 2266,
-        "narrative_coverage": 0.4894,
-        "months_with_narrative": 20
+        "rows_all": 4798,
+        "rows_narrative": 2354,
+        "narrative_coverage": 0.4906,
+        "months_with_narrative": 21
+      },
+      {
+        "company": "BARCLAYS BANK DELAWARE",
+        "rows_all": 4530,
+        "rows_narrative": 2306,
+        "narrative_coverage": 0.5091,
+        "months_with_narrative": 24
       },
       {
         "company": "EXPERIAN INFORMATION SOLUTIONS INC.",
-        "rows_all": 11083,
-        "rows_narrative": 1593,
-        "narrative_coverage": 0.1437,
+        "rows_all": 11534,
+        "rows_narrative": 1588,
+        "narrative_coverage": 0.1377,
         "months_with_narrative": 24
       },
       {
         "company": "EQUIFAX, INC.",
-        "rows_all": 13093,
+        "rows_all": 13601,
         "rows_narrative": 1580,
-        "narrative_coverage": 0.1207,
+        "narrative_coverage": 0.1162,
         "months_with_narrative": 24
       },
       {
         "company": "U.S. BANCORP",
-        "rows_all": 3131,
-        "rows_narrative": 1526,
-        "narrative_coverage": 0.4874,
+        "rows_all": 3050,
+        "rows_narrative": 1522,
+        "narrative_coverage": 0.499,
         "months_with_narrative": 24
       },
       {
         "company": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-        "rows_all": 11601,
-        "rows_narrative": 1491,
-        "narrative_coverage": 0.1285,
+        "rows_all": 12078,
+        "rows_narrative": 1494,
+        "narrative_coverage": 0.1237,
         "months_with_narrative": 24
       },
       {
         "company": "TD BANK US HOLDING COMPANY",
-        "rows_all": 2613,
-        "rows_narrative": 1225,
-        "narrative_coverage": 0.4688,
+        "rows_all": 2567,
+        "rows_narrative": 1248,
+        "narrative_coverage": 0.4862,
         "months_with_narrative": 24
       },
       {
         "company": "CLGF HOLDCO 1, LLC",
-        "rows_all": 2096,
-        "rows_narrative": 1171,
-        "narrative_coverage": 0.5587,
+        "rows_all": 2064,
+        "rows_narrative": 1192,
+        "narrative_coverage": 0.5775,
         "months_with_narrative": 24
       },
       {
         "company": "NAVY FEDERAL CREDIT UNION",
-        "rows_all": 2439,
-        "rows_narrative": 1060,
-        "narrative_coverage": 0.4346,
+        "rows_all": 2409,
+        "rows_narrative": 1066,
+        "narrative_coverage": 0.4425,
         "months_with_narrative": 24
       },
       {
         "company": "CHIME FINANCIAL INC",
-        "rows_all": 1482,
-        "rows_narrative": 861,
-        "narrative_coverage": 0.581,
+        "rows_all": 1405,
+        "rows_narrative": 870,
+        "narrative_coverage": 0.6192,
         "months_with_narrative": 24
       },
       {
         "company": "ATLANTICUS SERVICES CORPORATION",
-        "rows_all": 1319,
-        "rows_narrative": 772,
-        "narrative_coverage": 0.5853,
+        "rows_all": 1276,
+        "rows_narrative": 759,
+        "narrative_coverage": 0.5948,
         "months_with_narrative": 24
       }
     ],
-    "n_with_100plus_narratives": 48,
+    "n_with_100plus_narratives": 49,
     "n_with_1000plus_narratives": 18
   },
   "company_name_variants": [
@@ -1113,82 +1123,73 @@
         "FIRST TECHNOLOGY FEDERAL CREDIT UNION",
         "First Technology Federal Credit Union"
       ],
-      "rows_all": 99.0
-    },
-    {
-      "name_key": "stateemployeescreditunion",
-      "n_variants": 2,
-      "variants": [
-        "STATE EMPLOYEES CREDIT UNION",
-        "STATE EMPLOYEES\u2019 CREDIT UNION"
-      ],
-      "rows_all": 55.0
+      "rows_all": 91.0
     }
   ],
   "issues_full_months": [
     {
       "issue": "Problem with a purchase shown on your statement",
-      "rows_narrative": 21667,
+      "rows_narrative": 21781,
       "months_present": 24
     },
     {
       "issue": "Other features, terms, or problems",
-      "rows_narrative": 9169,
+      "rows_narrative": 9240,
       "months_present": 24
     },
     {
       "issue": "Fees or interest",
-      "rows_narrative": 9005,
+      "rows_narrative": 9113,
       "months_present": 24
     },
     {
       "issue": "Getting a credit card",
-      "rows_narrative": 8720,
+      "rows_narrative": 8859,
       "months_present": 24
     },
     {
       "issue": "Closing your account",
-      "rows_narrative": 6136,
+      "rows_narrative": 6211,
       "months_present": 24
     },
     {
       "issue": "Problem when making payments",
-      "rows_narrative": 4489,
+      "rows_narrative": 4557,
       "months_present": 24
     },
     {
       "issue": "Incorrect information on your report",
-      "rows_narrative": 4347,
+      "rows_narrative": 4410,
       "months_present": 24
     },
     {
       "issue": "Advertising and marketing, including promotional offers",
-      "rows_narrative": 3769,
+      "rows_narrative": 3800,
       "months_present": 24
     },
     {
       "issue": "Trouble using your card",
-      "rows_narrative": 3437,
+      "rows_narrative": 3456,
       "months_present": 24
     },
     {
       "issue": "Problem with a company's investigation into an existing problem",
-      "rows_narrative": 2979,
+      "rows_narrative": 2981,
       "months_present": 24
     },
     {
       "issue": "Struggling to pay your bill",
-      "rows_narrative": 1038,
+      "rows_narrative": 1059,
       "months_present": 24
     },
     {
       "issue": "Improper use of your report",
-      "rows_narrative": 626,
+      "rows_narrative": 634,
       "months_present": 24
     },
     {
       "issue": "Credit monitoring or identity theft protection services",
-      "rows_narrative": 196,
+      "rows_narrative": 197,
       "months_present": 24
     },
     {
@@ -1203,6 +1204,81 @@
     }
   ],
   "issues_by_month": [
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Problem with a purchase shown on your statement",
+      "rows_narrative": 699
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Fees or interest",
+      "rows_narrative": 334
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Getting a credit card",
+      "rows_narrative": 327
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Other features, terms, or problems",
+      "rows_narrative": 303
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Closing your account",
+      "rows_narrative": 214
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Problem when making payments",
+      "rows_narrative": 179
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Advertising and marketing, including promotional offers",
+      "rows_narrative": 141
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Trouble using your card",
+      "rows_narrative": 118
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Incorrect information on your report",
+      "rows_narrative": 110
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Problem with a company's investigation into an existing problem",
+      "rows_narrative": 47
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Struggling to pay your bill",
+      "rows_narrative": 41
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Improper use of your report",
+      "rows_narrative": 21
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Credit monitoring or identity theft protection services",
+      "rows_narrative": 5
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Problem with fraud alerts or security freezes",
+      "rows_narrative": 2
+    },
+    {
+      "month": "2024-07-01T00:00:00.000",
+      "issue": "Unable to get your credit report or credit score",
+      "rows_narrative": 1
+    },
     {
       "month": "2024-08-01T00:00:00.000",
       "issue": "Problem with a purchase shown on your statement",
@@ -1340,12 +1416,12 @@
     },
     {
       "month": "2024-09-01T00:00:00.000",
-      "issue": "Credit monitoring or identity theft protection services",
+      "issue": "Problem with fraud alerts or security freezes",
       "rows_narrative": 5
     },
     {
       "month": "2024-09-01T00:00:00.000",
-      "issue": "Problem with fraud alerts or security freezes",
+      "issue": "Credit monitoring or identity theft protection services",
       "rows_narrative": 5
     },
     {
@@ -1385,12 +1461,12 @@
     },
     {
       "month": "2024-10-01T00:00:00.000",
-      "issue": "Incorrect information on your report",
+      "issue": "Advertising and marketing, including promotional offers",
       "rows_narrative": 141
     },
     {
       "month": "2024-10-01T00:00:00.000",
-      "issue": "Advertising and marketing, including promotional offers",
+      "issue": "Incorrect information on your report",
       "rows_narrative": 141
     },
     {
@@ -1640,12 +1716,12 @@
     },
     {
       "month": "2025-01-01T00:00:00.000",
-      "issue": "Problem with fraud alerts or security freezes",
+      "issue": "Unable to get your credit report or credit score",
       "rows_narrative": 4
     },
     {
       "month": "2025-01-01T00:00:00.000",
-      "issue": "Unable to get your credit report or credit score",
+      "issue": "Problem with fraud alerts or security freezes",
       "rows_narrative": 4
     },
     {
@@ -1765,12 +1841,12 @@
     },
     {
       "month": "2025-03-01T00:00:00.000",
-      "issue": "Trouble using your card",
+      "issue": "Incorrect information on your report",
       "rows_narrative": 119
     },
     {
       "month": "2025-03-01T00:00:00.000",
-      "issue": "Incorrect information on your report",
+      "issue": "Trouble using your card",
       "rows_narrative": 119
     },
     {
@@ -1790,12 +1866,12 @@
     },
     {
       "month": "2025-03-01T00:00:00.000",
-      "issue": "Problem with fraud alerts or security freezes",
+      "issue": "Unable to get your credit report or credit score",
       "rows_narrative": 2
     },
     {
       "month": "2025-03-01T00:00:00.000",
-      "issue": "Unable to get your credit report or credit score",
+      "issue": "Problem with fraud alerts or security freezes",
       "rows_narrative": 2
     },
     {
@@ -2370,12 +2446,12 @@
     },
     {
       "month": "2025-11-01T00:00:00.000",
-      "issue": "Credit monitoring or identity theft protection services",
+      "issue": "Unable to get your credit report or credit score",
       "rows_narrative": 3
     },
     {
       "month": "2025-11-01T00:00:00.000",
-      "issue": "Unable to get your credit report or credit score",
+      "issue": "Credit monitoring or identity theft protection services",
       "rows_narrative": 3
     },
     {
@@ -2445,12 +2521,12 @@
     },
     {
       "month": "2025-12-01T00:00:00.000",
-      "issue": "Problem with fraud alerts or security freezes",
+      "issue": "Credit monitoring or identity theft protection services",
       "rows_narrative": 5
     },
     {
       "month": "2025-12-01T00:00:00.000",
-      "issue": "Credit monitoring or identity theft protection services",
+      "issue": "Problem with fraud alerts or security freezes",
       "rows_narrative": 5
     },
     {
@@ -2740,12 +2816,12 @@
     },
     {
       "month": "2026-04-01T00:00:00.000",
-      "issue": "Credit monitoring or identity theft protection services",
+      "issue": "Improper use of your report",
       "rows_narrative": 13
     },
     {
       "month": "2026-04-01T00:00:00.000",
-      "issue": "Improper use of your report",
+      "issue": "Credit monitoring or identity theft protection services",
       "rows_narrative": 13
     },
     {
@@ -2897,615 +2973,640 @@
       "month": "2026-06-01T00:00:00.000",
       "issue": "Unable to get your credit report or credit score",
       "rows_narrative": 1
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Problem with a purchase shown on your statement",
-      "rows_narrative": 585
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Other features, terms, or problems",
-      "rows_narrative": 232
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Fees or interest",
-      "rows_narrative": 226
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Getting a credit card",
-      "rows_narrative": 188
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Closing your account",
-      "rows_narrative": 139
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Problem when making payments",
-      "rows_narrative": 111
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Advertising and marketing, including promotional offers",
-      "rows_narrative": 110
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Trouble using your card",
-      "rows_narrative": 99
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Incorrect information on your report",
-      "rows_narrative": 47
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Problem with a company's investigation into an existing problem",
-      "rows_narrative": 45
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Struggling to pay your bill",
-      "rows_narrative": 20
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Improper use of your report",
-      "rows_narrative": 13
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Credit monitoring or identity theft protection services",
-      "rows_narrative": 4
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Problem with fraud alerts or security freezes",
-      "rows_narrative": 2
-    },
-    {
-      "month": "2026-07-01T00:00:00.000",
-      "issue": "Unable to get your credit report or credit score",
-      "rows_narrative": 1
     }
   ],
   "daily_edges": [
     {
-      "date_received": "2024-08-01T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
+      "date_received": "2024-07-01T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 237,
-      "rows_narrative": 87
+      "rows_all": 211,
+      "rows_narrative": 84
     },
     {
-      "date_received": "2024-08-02T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
+      "date_received": "2024-07-02T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 280,
-      "rows_narrative": 99
-    },
-    {
-      "date_received": "2024-08-03T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 122,
-      "rows_narrative": 69
-    },
-    {
-      "date_received": "2024-08-04T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 81,
-      "rows_narrative": 39
-    },
-    {
-      "date_received": "2024-08-05T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 236,
-      "rows_narrative": 95
-    },
-    {
-      "date_received": "2024-08-06T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 217,
-      "rows_narrative": 99
-    },
-    {
-      "date_received": "2024-08-07T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 306,
-      "rows_narrative": 130
-    },
-    {
-      "date_received": "2024-08-08T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 262,
-      "rows_narrative": 107
-    },
-    {
-      "date_received": "2024-08-09T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 277,
-      "rows_narrative": 103
-    },
-    {
-      "date_received": "2024-08-10T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 98,
-      "rows_narrative": 62
-    },
-    {
-      "date_received": "2024-08-11T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 87,
-      "rows_narrative": 50
-    },
-    {
-      "date_received": "2024-08-12T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 307,
-      "rows_narrative": 106
-    },
-    {
-      "date_received": "2024-08-13T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 314,
-      "rows_narrative": 116
-    },
-    {
-      "date_received": "2024-08-14T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 297,
+      "rows_all": 235,
       "rows_narrative": 104
     },
     {
-      "date_received": "2024-08-15T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
+      "date_received": "2024-07-03T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 248,
-      "rows_narrative": 102
+      "rows_all": 255,
+      "rows_narrative": 94
     },
     {
-      "date_received": "2024-08-16T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 248,
-      "rows_narrative": 80
-    },
-    {
-      "date_received": "2024-08-17T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
+      "date_received": "2024-07-04T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
       "rows_all": 98,
-      "rows_narrative": 64
-    },
-    {
-      "date_received": "2024-08-18T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 93,
-      "rows_narrative": 59
-    },
-    {
-      "date_received": "2024-08-19T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 371,
-      "rows_narrative": 109
-    },
-    {
-      "date_received": "2024-08-20T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 384,
-      "rows_narrative": 111
-    },
-    {
-      "date_received": "2024-08-21T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 356,
-      "rows_narrative": 99
-    },
-    {
-      "date_received": "2024-08-22T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 325,
-      "rows_narrative": 107
-    },
-    {
-      "date_received": "2024-08-23T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 271,
-      "rows_narrative": 117
-    },
-    {
-      "date_received": "2024-08-24T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 96,
-      "rows_narrative": 49
-    },
-    {
-      "date_received": "2024-08-25T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 112,
-      "rows_narrative": 45
-    },
-    {
-      "date_received": "2024-08-26T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 302,
-      "rows_narrative": 98
-    },
-    {
-      "date_received": "2024-08-27T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 313,
-      "rows_narrative": 99
-    },
-    {
-      "date_received": "2024-08-28T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 328,
-      "rows_narrative": 127
-    },
-    {
-      "date_received": "2024-08-29T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 315,
-      "rows_narrative": 95
-    },
-    {
-      "date_received": "2024-08-30T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 289,
-      "rows_narrative": 111
-    },
-    {
-      "date_received": "2024-08-31T00:00:00.000",
-      "month": "2024-08-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 85,
       "rows_narrative": 46
     },
     {
-      "date_received": "2026-07-01T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-05T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 309,
-      "rows_narrative": 112
+      "rows_all": 179,
+      "rows_narrative": 67
     },
     {
-      "date_received": "2026-07-02T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-06T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 127,
+      "rows_narrative": 40
+    },
+    {
+      "date_received": "2024-07-07T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 85,
+      "rows_narrative": 42
+    },
+    {
+      "date_received": "2024-07-08T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 250,
+      "rows_narrative": 100
+    },
+    {
+      "date_received": "2024-07-09T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
       "rows_all": 269,
-      "rows_narrative": 142
+      "rows_narrative": 95
     },
     {
-      "date_received": "2026-07-03T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-10T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 233,
-      "rows_narrative": 96
+      "rows_all": 241,
+      "rows_narrative": 94
     },
     {
-      "date_received": "2026-07-04T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-11T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 126,
-      "rows_narrative": 23
+      "rows_all": 224,
+      "rows_narrative": 95
     },
     {
-      "date_received": "2026-07-05T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-12T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 99,
-      "rows_narrative": 57
-    },
-    {
-      "date_received": "2026-07-06T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 278,
-      "rows_narrative": 164
-    },
-    {
-      "date_received": "2026-07-07T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 300,
+      "rows_all": 255,
       "rows_narrative": 126
     },
     {
-      "date_received": "2026-07-08T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-13T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 339,
-      "rows_narrative": 158
-    },
-    {
-      "date_received": "2026-07-09T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 294,
-      "rows_narrative": 57
-    },
-    {
-      "date_received": "2026-07-10T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 272,
-      "rows_narrative": 0
-    },
-    {
-      "date_received": "2026-07-11T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 161,
-      "rows_narrative": 0
-    },
-    {
-      "date_received": "2026-07-12T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 140,
-      "rows_narrative": 66
-    },
-    {
-      "date_received": "2026-07-13T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 297,
-      "rows_narrative": 149
-    },
-    {
-      "date_received": "2026-07-14T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 290,
-      "rows_narrative": 133
-    },
-    {
-      "date_received": "2026-07-15T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 357,
-      "rows_narrative": 111
-    },
-    {
-      "date_received": "2026-07-16T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 315,
+      "rows_all": 99,
       "rows_narrative": 65
     },
     {
-      "date_received": "2026-07-17T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-14T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 321,
-      "rows_narrative": 10
+      "rows_all": 58,
+      "rows_narrative": 37
     },
     {
-      "date_received": "2026-07-18T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2024-07-15T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 231,
+      "rows_narrative": 96
+    },
+    {
+      "date_received": "2024-07-16T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 272,
+      "rows_narrative": 104
+    },
+    {
+      "date_received": "2024-07-17T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 248,
+      "rows_narrative": 91
+    },
+    {
+      "date_received": "2024-07-18T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 263,
+      "rows_narrative": 95
+    },
+    {
+      "date_received": "2024-07-19T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 255,
+      "rows_narrative": 99
+    },
+    {
+      "date_received": "2024-07-20T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 120,
+      "rows_narrative": 69
+    },
+    {
+      "date_received": "2024-07-21T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 82,
+      "rows_narrative": 55
+    },
+    {
+      "date_received": "2024-07-22T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 245,
+      "rows_narrative": 84
+    },
+    {
+      "date_received": "2024-07-23T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 247,
+      "rows_narrative": 97
+    },
+    {
+      "date_received": "2024-07-24T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 257,
+      "rows_narrative": 103
+    },
+    {
+      "date_received": "2024-07-25T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 235,
+      "rows_narrative": 87
+    },
+    {
+      "date_received": "2024-07-26T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 210,
+      "rows_narrative": 76
+    },
+    {
+      "date_received": "2024-07-27T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 119,
+      "rows_narrative": 64
+    },
+    {
+      "date_received": "2024-07-28T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 75,
+      "rows_narrative": 42
+    },
+    {
+      "date_received": "2024-07-29T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 212,
+      "rows_narrative": 115
+    },
+    {
+      "date_received": "2024-07-30T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 264,
+      "rows_narrative": 91
+    },
+    {
+      "date_received": "2024-07-31T00:00:00.000",
+      "month": "2024-07-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 271,
+      "rows_narrative": 85
+    },
+    {
+      "date_received": "2026-06-01T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 270,
+      "rows_narrative": 152
+    },
+    {
+      "date_received": "2026-06-02T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 312,
+      "rows_narrative": 129
+    },
+    {
+      "date_received": "2026-06-03T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 303,
+      "rows_narrative": 73
+    },
+    {
+      "date_received": "2026-06-04T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 310,
+      "rows_narrative": 12
+    },
+    {
+      "date_received": "2026-06-05T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 279,
+      "rows_narrative": 8
+    },
+    {
+      "date_received": "2026-06-06T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
       "rows_all": 179,
-      "rows_narrative": 0
+      "rows_narrative": 68
     },
     {
-      "date_received": "2026-07-19T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-07T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 129,
-      "rows_narrative": 16
+      "rows_all": 134,
+      "rows_narrative": 82
     },
     {
-      "date_received": "2026-07-20T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-08T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 288,
+      "rows_all": 276,
+      "rows_narrative": 131
+    },
+    {
+      "date_received": "2026-06-09T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 277,
+      "rows_narrative": 169
+    },
+    {
+      "date_received": "2026-06-10T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 270,
+      "rows_narrative": 142
+    },
+    {
+      "date_received": "2026-06-11T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 295,
+      "rows_narrative": 170
+    },
+    {
+      "date_received": "2026-06-12T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 251,
+      "rows_narrative": 115
+    },
+    {
+      "date_received": "2026-06-13T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 193,
+      "rows_narrative": 2
+    },
+    {
+      "date_received": "2026-06-14T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 134,
       "rows_narrative": 56
     },
     {
-      "date_received": "2026-07-21T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-15T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 324,
-      "rows_narrative": 48
+      "rows_all": 273,
+      "rows_narrative": 111
     },
     {
-      "date_received": "2026-07-22T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-16T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 331,
-      "rows_narrative": 49
+      "rows_all": 307,
+      "rows_narrative": 136
     },
     {
-      "date_received": "2026-07-23T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-17T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 281,
+      "rows_all": 288,
+      "rows_narrative": 162
+    },
+    {
+      "date_received": "2026-06-18T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 269,
+      "rows_narrative": 110
+    },
+    {
+      "date_received": "2026-06-19T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 224,
+      "rows_narrative": 7
+    },
+    {
+      "date_received": "2026-06-20T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 137,
+      "rows_narrative": 5
+    },
+    {
+      "date_received": "2026-06-21T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 117,
+      "rows_narrative": 52
+    },
+    {
+      "date_received": "2026-06-22T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 288,
+      "rows_narrative": 163
+    },
+    {
+      "date_received": "2026-06-23T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 367,
+      "rows_narrative": 163
+    },
+    {
+      "date_received": "2026-06-24T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 269,
+      "rows_narrative": 127
+    },
+    {
+      "date_received": "2026-06-25T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 273,
+      "rows_narrative": 137
+    },
+    {
+      "date_received": "2026-06-26T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
+      "is_full_month": true,
+      "rows_all": 272,
       "rows_narrative": 35
     },
     {
-      "date_received": "2026-07-24T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-27T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 279,
-      "rows_narrative": 0
+      "rows_all": 157,
+      "rows_narrative": 7
     },
     {
-      "date_received": "2026-07-25T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-28T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 151,
-      "rows_narrative": 6
+      "rows_all": 159,
+      "rows_narrative": 70
     },
     {
-      "date_received": "2026-07-26T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-29T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 118,
-      "rows_narrative": 20
+      "rows_all": 267,
+      "rows_narrative": 130
     },
     {
-      "date_received": "2026-07-27T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
+      "date_received": "2026-06-30T00:00:00.000",
+      "month": "2026-06-01T00:00:00.000",
       "is_full_month": true,
-      "rows_all": 299,
-      "rows_narrative": 31
-    },
-    {
-      "date_received": "2026-07-28T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 328,
-      "rows_narrative": 58
-    },
-    {
-      "date_received": "2026-07-29T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 314,
-      "rows_narrative": 34
-    },
-    {
-      "date_received": "2026-07-30T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 317,
-      "rows_narrative": 0
-    },
-    {
-      "date_received": "2026-07-31T00:00:00.000",
-      "month": "2026-07-01T00:00:00.000",
-      "is_full_month": true,
-      "rows_all": 289,
-      "rows_narrative": 0
-    },
-    {
-      "date_received": "2026-08-01T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 149,
-      "rows_narrative": 0
-    },
-    {
-      "date_received": "2026-08-02T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 126,
-      "rows_narrative": 0
-    },
-    {
-      "date_received": "2026-08-03T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
       "rows_all": 303,
-      "rows_narrative": 0
+      "rows_narrative": 116
+    }
+  ],
+  "raw_cc_monthly_all_exports": [
+    {
+      "month": "2024-04-01T00:00:00.000",
+      "cc_rows": 6676,
+      "cc_narrative_rows": 3793,
+      "cc_narrative_coverage": 0.5682,
+      "in_window": false
     },
     {
-      "date_received": "2026-08-04T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 316,
-      "rows_narrative": 0
+      "month": "2024-05-01T00:00:00.000",
+      "cc_rows": 6760,
+      "cc_narrative_rows": 3580,
+      "cc_narrative_coverage": 0.5296,
+      "in_window": false
     },
     {
-      "date_received": "2026-08-05T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 319,
-      "rows_narrative": 0
+      "month": "2024-06-01T00:00:00.000",
+      "cc_rows": 5535,
+      "cc_narrative_rows": 2484,
+      "cc_narrative_coverage": 0.4488,
+      "in_window": false
     },
     {
-      "date_received": "2026-08-06T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 276,
-      "rows_narrative": 0
+      "month": "2024-07-01T00:00:00.000",
+      "cc_rows": 6192,
+      "cc_narrative_rows": 2542,
+      "cc_narrative_coverage": 0.4105,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-07T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 266,
-      "rows_narrative": 0
+      "month": "2024-08-01T00:00:00.000",
+      "cc_rows": 7355,
+      "cc_narrative_rows": 2784,
+      "cc_narrative_coverage": 0.3785,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-08T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 184,
-      "rows_narrative": 0
+      "month": "2024-09-01T00:00:00.000",
+      "cc_rows": 7185,
+      "cc_narrative_rows": 2681,
+      "cc_narrative_coverage": 0.3731,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-09T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 129,
-      "rows_narrative": 0
+      "month": "2024-10-01T00:00:00.000",
+      "cc_rows": 7176,
+      "cc_narrative_rows": 2768,
+      "cc_narrative_coverage": 0.3857,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-10T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 274,
-      "rows_narrative": 0
+      "month": "2024-11-01T00:00:00.000",
+      "cc_rows": 6095,
+      "cc_narrative_rows": 2630,
+      "cc_narrative_coverage": 0.4315,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-11T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 338,
-      "rows_narrative": 0
+      "month": "2024-12-01T00:00:00.000",
+      "cc_rows": 6697,
+      "cc_narrative_rows": 2897,
+      "cc_narrative_coverage": 0.4326,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-12T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 308,
-      "rows_narrative": 0
+      "month": "2025-01-01T00:00:00.000",
+      "cc_rows": 9073,
+      "cc_narrative_rows": 3992,
+      "cc_narrative_coverage": 0.44,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-13T00:00:00.000",
-      "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 311,
-      "rows_narrative": 0
+      "month": "2025-02-01T00:00:00.000",
+      "cc_rows": 6213,
+      "cc_narrative_rows": 2966,
+      "cc_narrative_coverage": 0.4774,
+      "in_window": true
     },
     {
-      "date_received": "2026-08-14T00:00:00.000",
+      "month": "2025-03-01T00:00:00.000",
+      "cc_rows": 6255,
+      "cc_narrative_rows": 2971,
+      "cc_narrative_coverage": 0.475,
+      "in_window": true
+    },
+    {
+      "month": "2025-04-01T00:00:00.000",
+      "cc_rows": 6897,
+      "cc_narrative_rows": 2986,
+      "cc_narrative_coverage": 0.4329,
+      "in_window": true
+    },
+    {
+      "month": "2025-05-01T00:00:00.000",
+      "cc_rows": 7515,
+      "cc_narrative_rows": 3342,
+      "cc_narrative_coverage": 0.4447,
+      "in_window": true
+    },
+    {
+      "month": "2025-06-01T00:00:00.000",
+      "cc_rows": 7364,
+      "cc_narrative_rows": 3419,
+      "cc_narrative_coverage": 0.4643,
+      "in_window": true
+    },
+    {
+      "month": "2025-07-01T00:00:00.000",
+      "cc_rows": 8105,
+      "cc_narrative_rows": 3757,
+      "cc_narrative_coverage": 0.4635,
+      "in_window": true
+    },
+    {
+      "month": "2025-08-01T00:00:00.000",
+      "cc_rows": 7919,
+      "cc_narrative_rows": 3801,
+      "cc_narrative_coverage": 0.48,
+      "in_window": true
+    },
+    {
+      "month": "2025-09-01T00:00:00.000",
+      "cc_rows": 8504,
+      "cc_narrative_rows": 4065,
+      "cc_narrative_coverage": 0.478,
+      "in_window": true
+    },
+    {
+      "month": "2025-10-01T00:00:00.000",
+      "cc_rows": 7413,
+      "cc_narrative_rows": 3381,
+      "cc_narrative_coverage": 0.4561,
+      "in_window": true
+    },
+    {
+      "month": "2025-11-01T00:00:00.000",
+      "cc_rows": 6861,
+      "cc_narrative_rows": 3654,
+      "cc_narrative_coverage": 0.5326,
+      "in_window": true
+    },
+    {
+      "month": "2025-12-01T00:00:00.000",
+      "cc_rows": 7859,
+      "cc_narrative_rows": 3182,
+      "cc_narrative_coverage": 0.4049,
+      "in_window": true
+    },
+    {
+      "month": "2026-01-01T00:00:00.000",
+      "cc_rows": 9516,
+      "cc_narrative_rows": 3788,
+      "cc_narrative_coverage": 0.3981,
+      "in_window": true
+    },
+    {
+      "month": "2026-02-01T00:00:00.000",
+      "cc_rows": 7401,
+      "cc_narrative_rows": 1983,
+      "cc_narrative_coverage": 0.2679,
+      "in_window": true
+    },
+    {
+      "month": "2026-03-01T00:00:00.000",
+      "cc_rows": 8325,
+      "cc_narrative_rows": 3362,
+      "cc_narrative_coverage": 0.4038,
+      "in_window": true
+    },
+    {
+      "month": "2026-04-01T00:00:00.000",
+      "cc_rows": 8229,
+      "cc_narrative_rows": 3605,
+      "cc_narrative_coverage": 0.4381,
+      "in_window": true
+    },
+    {
+      "month": "2026-05-01T00:00:00.000",
+      "cc_rows": 7919,
+      "cc_narrative_rows": 3035,
+      "cc_narrative_coverage": 0.3833,
+      "in_window": true
+    },
+    {
+      "month": "2026-06-01T00:00:00.000",
+      "cc_rows": 7453,
+      "cc_narrative_rows": 2840,
+      "cc_narrative_coverage": 0.3811,
+      "in_window": true
+    },
+    {
+      "month": "2026-07-01T00:00:00.000",
+      "cc_rows": 8027,
+      "cc_narrative_rows": 1822,
+      "cc_narrative_coverage": 0.227,
+      "in_window": false
+    },
+    {
       "month": "2026-08-01T00:00:00.000",
-      "is_full_month": false,
-      "rows_all": 298,
-      "rows_narrative": 0
+      "cc_rows": 7996,
+      "cc_narrative_rows": 0,
+      "cc_narrative_coverage": 0.0,
+      "in_window": false
     }
   ]
 }
