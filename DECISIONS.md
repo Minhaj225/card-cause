@@ -29,7 +29,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-21 | Volume basis for trends | **APPROVED** | Volume = all credit-card complaints; root-cause mix from labelled narratives; weights post-stratified by month. | 2026-12-14 |
 | D-22 | Temperature and thinking level (Gemini 3.6+ ignores temperature) | **APPROVED** | gemini-3.8-flash at default sampling, `thinking_level: low`; reproducibility from the label cache; dev split run twice to report run-to-run κ. | 2026-12-14 |
 | D-23 | Who writes the reading-pack notes | **CHANGED** | At Minhaj's instruction Claude wrote the 100 notes (marked "Claude draft, D-23"); Minhaj reviews the notes and must approve the taxonomy; gold labels stay Minhaj's own. | 2026-12-14 |
-| D-24 | Who labels the gold set | PROPOSED | — | — |
+| D-24 | Who labels the gold set | **APPROVED** | Option A: Minhaj labels all 200 gold rows himself in `make label-app`. | 2026-12-14 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -205,4 +205,4 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
   - (C) Claude labels all 200. Then no human benchmark exists. Accuracy would only mean "Gemini agrees with Claude", the README must say exactly that, and "hand-labelled" claims are dropped from the README, memo and resume.
   - (D) A smaller human gold set of 150 (D-08 allows 150–200; about 1.5–2 h), labelled by Minhaj.
 - **Downstream:** labels/gold_set.csv provenance column; README Method and Validation text; resume bullets; D-10 interpretation.
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14: option A. Gold stays a human benchmark; §2.2 unchanged.

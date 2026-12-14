@@ -14,10 +14,14 @@ NEXT SESSION: Fedora
 
 **Risk to watch (Day 3):** Gemini was overloaded today. Before the success, it returned one 503, one 120 s timeout and three dropped connections at ~270 s (llm_runs.csv). If this persists, throughput, not quota, may limit D-07.
 
+**Later the same session**
+- Taxonomy v1.0 APPROVED (Minhaj delegated; draft accepted without edits) → `taxonomy/categories.yaml` (12 categories). The labelling app renders with them (headless check).
+- Limits in settings.yaml: Groq gpt-oss-120b RPD 100, TPM 8,000 (x-ratelimit headers); Gemini 3.8 Flash RPM 5, TPM 250,000, RPD 20 (AI Studio, entered by Minhaj). TPD unknown for both.
+- D-24 APPROVED: option A, Minhaj labels all 200 gold rows.
+- **Finding for Day 3 (D-07):** Gemini RPD 20 × batch 10 = at most 200 complaints/day, so ~3,000 rows would need ~15 days. D-07 must be re-decided on Day 3 with measured tokens.
+
 **Waiting on Minhaj (HUMAN)**
-- Skim the reading-pack notes, then edit and approve `taxonomy/taxonomy.md` (GATE 2 decision gate). After approval: `make taxonomy`.
 - Label all 200 gold rows with `make label-app` (no model output first).
-- Enter the free-tier limits (RPM/RPD/TPM/TPD) for both providers under `llm.limits` in settings.yaml.
 
 **Next:** after the taxonomy is approved and the labels are done: GATE 2 review (class distribution, merge any category with < 5 gold rows), then Day 3 (D-07, D-10, D-17).
 
