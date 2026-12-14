@@ -1,0 +1,22 @@
+{
+  "$comment": "Response schema for batched root-cause labelling (D-17). The two enums are filled at run time from the approved taxonomy (rca.llm.prompt.build_schema); secondary_root_cause also allows NONE.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "root_cause": {"type": "string", "enum": ["__CATEGORY_KEYS__"]},
+          "secondary_root_cause": {"type": "string", "enum": ["__CATEGORY_KEYS_OR_NONE__"]},
+          "evidence": {"type": "string"}
+        },
+        "required": ["id", "root_cause", "secondary_root_cause", "evidence"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["results"],
+  "additionalProperties": false
+}

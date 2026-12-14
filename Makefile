@@ -4,7 +4,7 @@
 UV  := uv run
 PY  := $(UV) python -m
 
-.PHONY: help setup download ingest profile reading-pack gold-sample label-app test lint format all
+.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test test lint format all
 
 help:
 	@echo "make setup      create .venv, install deps, create .env and folders"
@@ -14,6 +14,8 @@ help:
 	@echo "make reading-pack  docs/reading_pack.md (100 narratives, disjoint from gold)"
 	@echo "make gold-sample   labels/gold_candidates.csv (200 rows, 80 dev / 120 test)"
 	@echo "make label-app     start the Streamlit gold-labelling app"
+	@echo "make taxonomy      taxonomy/categories.yaml from the APPROVED taxonomy.md"
+	@echo "make smoke-test    one 5-row reading-pack batch per provider (PROVIDER=gemini)"
 	@echo "make test       pytest"
 	@echo "make lint       ruff check + format check"
 
@@ -40,6 +42,12 @@ gold-sample:
 
 label-app:
 	ROUND=$(or $(ROUND),primary) $(UV) streamlit run src/rca/label_app.py
+
+taxonomy:
+	$(PY) rca.taxonomy
+
+smoke-test:
+	$(PY) rca.llm.smoke $(if $(PROVIDER),--provider $(PROVIDER),)
 
 test:
 	$(UV) pytest

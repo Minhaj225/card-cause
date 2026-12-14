@@ -132,6 +132,9 @@ def write_reading_pack() -> None:
             "",
         ]
     out = ROOT / "docs" / "reading_pack.md"
+    if out.exists() and "**Why it happened (Minhaj):** \n" not in out.read_text(encoding="utf-8"):
+        # Notes have been written into the pack; regenerating would erase them.
+        raise FileExistsError(f"{out} already has notes; move it aside to regenerate")
     out.write_text("\n".join(lines), encoding="utf-8")
     log.info("wrote %s (%d narratives)", out, len(df))
 

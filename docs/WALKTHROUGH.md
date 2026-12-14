@@ -48,3 +48,22 @@ Draws the 200-row gold sample (80 dev / 120 test) and then the 100-row reading p
 Streamlit labelling tool (D-11) and its storage layer. One narrative at a time, with the same context the model gets; required primary, optional secondary, notes; every save rewrites the CSV atomically (temp file + rename).
 **Design:** nothing pre-selected, model output never read, items in a fixed shuffled order so dev/test are interleaved; a `relabel` round labels 30 dev rows blind for intra-rater κ.
 **Q:** How do you stop yourself from biasing the gold labels? **A:** I labelled before seeing any model output, the tool has no default choice, and the re-label round hides my first labels so the κ measures real consistency.
+
+### `taxonomy/taxonomy.md` + `src/rca/taxonomy.py`
+The root-cause taxonomy (12 categories, D-09). It is drafted from the reading-pack notes (D-23), and each category has a definition, include/exclude rules and reading-pack example IDs. `make taxonomy` turns the approved markdown into `taxonomy/categories.yaml` for the app and the prompt.
+**Design:** the markdown is the single human-edited source. The YAML is generated from it, and the generator refuses to run unless the status line says APPROVED, so code enforces the approval gate.
+**Q:** Why classify by root cause and not by the CFPB "issue" field? **A:** The issue is the consumer's choice of form category, such as "problem with a purchase". The stakeholder needs to know what failed inside the company (a dispute investigation, payment posting, a partner handoff), because that's what they can fund a fix for.
+
+### `prompts/prompt_v1.txt` + `prompts/schema.json` + `src/rca/llm/prompt.py`
+The versioned system prompt (rules and a `{categories}` slot), the response JSON schema, and code that renders both and checks each batched answer.
+**Design:** the request sends only id, product, issue and the redacted narrative (never the company name or anything local). The schema enums are filled from the taxonomy at run time. `check_batch` reports missing, extra, duplicate and out-of-taxonomy ids so the runner can retry exactly those (D-17).
+**Q:** What happens if the model returns 9 answers for a batch of 10? **A:** The 9 valid answers are kept. The missing id is reported and re-sent in a later batch, and nothing is guessed or filled in.
+
+### `src/rca/llm/client.py`
+One client with two adapters: Gemini (Interactions API) and Groq (OpenAI-compatible, strict JSON schema). It adds a 60-second RPM/TPM throttle, retries with backoff on 5xx and per-minute 429s, a hard stop (`QuotaExhausted`) on a daily-quota 429 or when its own 24-hour count would pass RPD/TPD, and one log row per request in `reports/metrics/llm_runs.csv`.
+**Design:** model ids and limits come from settings.yaml. The HTTP transport is injectable, so tests run on recorded fake responses. The log holds tokens and latency, never prompt text or keys. There is no temperature for Gemini (D-22: 3.6+ ignores it), and reproducibility comes from caching each label once.
+**Q:** How do you guarantee ₹0? **A:** Only free-tier keys with no billing linked. The code has no paid endpoint or paid fallback, and when the daily quota is used up the runner stops and resumes after the reset instead of switching to something that costs money.
+
+### `src/rca/llm/smoke.py`
+Sends one 5-row batch of reading-pack rows (never gold) to each provider and writes `reports/metrics/smoke_test.json`.
+**Q:** What did the smoke test catch? **A:** Three things the docs didn't make clear. Gemini returns text under `steps[].content[]`, not `outputs`. Groq's Cloudflare front rejects Python's default User-Agent. Gemini latency under load ran to minutes, so the timeout moved to 300 s.

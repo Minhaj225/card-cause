@@ -1,0 +1,11 @@
+ts_utc,provider,model,prompt_version,purpose,n_items,status,input_tokens,output_tokens,thought_tokens,total_tokens,latency_ms,error
+2026-12-14T12:02:02+00:00,gemini,gemini-3.8-flash,v1,smoke,5,Transient,0,0,0,0,3869,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-14T12:04:04+00:00,gemini,gemini-3.8-flash,v1,smoke,5,Transient,0,0,0,0,120263,network error: TimeoutError
+2026-12-14T12:05:13+00:00,gemini,gemini-3.8-flash,v1,smoke,5,LLMError,0,0,0,0,65179,no text output in response (status='completed')
+2026-12-14T12:05:14+00:00,groq,openai/gpt-oss-120b,v1,smoke,5,LLMError,0,0,0,0,1449,"HTTP 403 : error code: 1010
+"
+2026-12-14T12:10:51+00:00,groq,openai/gpt-oss-120b,v1,smoke,5,ok,3232,1309,1023,4541,3675,
+2026-12-14T12:15:28+00:00,gemini,gemini-3.8-flash,v1,smoke,5,Transient,0,0,0,0,270629,network error: RemoteDisconnected
+2026-12-14T12:20:01+00:00,gemini,gemini-3.8-flash,v1,smoke,5,Transient,0,0,0,0,270687,network error: RemoteDisconnected
+2026-12-14T12:24:35+00:00,gemini,gemini-3.8-flash,v1,smoke,5,Transient,0,0,0,0,270330,network error: RemoteDisconnected
+2026-12-14T12:26:07+00:00,gemini,gemini-3.8-flash,v1,smoke,5,ok,3066,336,0,3402,83443,

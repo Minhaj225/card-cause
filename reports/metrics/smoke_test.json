@@ -1,0 +1,71 @@
+{
+  "generated_utc": "2026-12-14T12:10:57+00:00",
+  "prompt_version": "v1",
+  "taxonomy_status": "DRAFT (v0.1), awaiting Minhaj's approval (GATE 2 decision gate).",
+  "rows": [
+    "13588541",
+    "12020594",
+    "12270860",
+    "17839549",
+    "9753576"
+  ],
+  "source": "reading pack (not gold)",
+  "results": {
+    "groq": {
+      "model": "openai/gpt-oss-120b",
+      "ok": true,
+      "missing": [],
+      "extra": [],
+      "invalid": {},
+      "labels": {
+        "13588541": "RC-11",
+        "12020594": "RC-12",
+        "12270860": "RC-12",
+        "17839549": "RC-03",
+        "9753576": "RC-05"
+      },
+      "secondary": {
+        "13588541": null,
+        "12020594": null,
+        "12270860": null,
+        "17839549": "RC-04",
+        "9753576": null
+      },
+      "usage": {
+        "input_tokens": 3232,
+        "output_tokens": 1309,
+        "thought_tokens": 1023,
+        "total_tokens": 4541
+      },
+      "latency_ms": 3675
+    },
+    "gemini": {
+      "model": "gemini-3.8-flash",
+      "ok": true,
+      "missing": [],
+      "extra": [],
+      "invalid": {},
+      "labels": {
+        "13588541": "RC-11",
+        "12020594": "RC-12",
+        "12270860": "RC-12",
+        "17839549": "RC-03",
+        "9753576": "RC-05"
+      },
+      "secondary": {
+        "13588541": null,
+        "12020594": null,
+        "12270860": null,
+        "17839549": "RC-04",
+        "9753576": null
+      },
+      "usage": {
+        "input_tokens": 3066,
+        "output_tokens": 336,
+        "thought_tokens": 0,
+        "total_tokens": 3402
+      },
+      "latency_ms": 83443
+    }
+  }
+}

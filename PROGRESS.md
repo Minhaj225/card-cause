@@ -2,6 +2,27 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
+## Session 3 — Day 2, part 2 (2026-12-14, Fedora)
+
+**Done**
+- D-22 APPROVED (gemini-3.8-flash, `thinking_level: low`, reproducibility from the cache, 2 dev runs for run-to-run κ). D-23 CHANGED: at Minhaj's request Claude wrote the 100 reading-pack notes (marked "Claude draft, D-23").
+- `taxonomy/taxonomy.md` v0.1 DRAFT: 12 categories (RC-01 to RC-12) with definitions, include/exclude, tie-break rules, reading-pack example IDs. `make taxonomy` writes categories.yaml only once the status says APPROVED.
+- `prompts/prompt_v1.txt` and `prompts/schema.json`; `src/rca/llm/{prompt,client,smoke}.py`: Gemini (Interactions API) and Groq adapters, RPM/TPM throttle, retries, daily-quota stop, token log `reports/metrics/llm_runs.csv`.
+- Smoke test (`make smoke-test`, 5 reading-pack rows, no gold rows): both providers ok, all 5 ids back, schema valid (`reports/metrics/smoke_test.json`). Gemini 3,402 tokens, 83,443 ms; Groq 4,541 tokens, 3,675 ms. Fixes found by the smoke test: Gemini text is under `steps[]`; Groq needs a non-default User-Agent; timeout raised to 300 s.
+- `make reading-pack` now refuses to overwrite a pack that has notes.
+- Tests: 47 passed. Ruff clean.
+
+**Risk to watch (Day 3):** Gemini was overloaded today. Before the success, it returned one 503, one 120 s timeout and three dropped connections at ~270 s (llm_runs.csv). If this persists, throughput, not quota, may limit D-07.
+
+**Waiting on Minhaj (HUMAN)**
+- Skim the reading-pack notes, then edit and approve `taxonomy/taxonomy.md` (GATE 2 decision gate). After approval: `make taxonomy`.
+- Label all 200 gold rows with `make label-app` (no model output first).
+- Enter the free-tier limits (RPM/RPD/TPM/TPD) for both providers under `llm.limits` in settings.yaml.
+
+**Next:** after the taxonomy is approved and the labels are done: GATE 2 review (class distribution, merge any category with < 5 gold rows), then Day 3 (D-07, D-10, D-17).
+
+**Files touched:** DECISIONS.md, PROGRESS.md, Makefile, config/settings.yaml, docs/{reading_pack,WALKTHROUGH}.md, taxonomy/taxonomy.md, prompts/{prompt_v1.txt,schema.json}, src/rca/{sampling,taxonomy}.py, src/rca/llm/{__init__,prompt,client,smoke}.py, tests/{test_llm_parsing,test_taxonomy}.py, reports/metrics/{smoke_test.json,llm_runs.csv}.
+
 ## Session 2 — Day 2, part 1 (2026-12-14, Fedora)
 
 **Done**

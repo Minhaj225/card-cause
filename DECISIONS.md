@@ -27,7 +27,8 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-19 | Raw/staging row scope | **APPROVED** | raw = all rows/products as-is + source_file; stg = credit-card rows with and without narrative + has_narrative; gold/labelling draw from has_narrative only. | 2026-12-14 |
 | D-20 | Narrative window end | **CHANGED** | Window moved to Jul 2024 – Jun 2026 (24 full months) by adding export 6 (option C); Jul 2026 + export 21 kept in raw only. | 2026-12-14 |
 | D-21 | Volume basis for trends | **APPROVED** | Volume = all credit-card complaints; root-cause mix from labelled narratives; weights post-stratified by month. | 2026-12-14 |
-| D-22 | Temperature and thinking level (Gemini 3.6+ ignores temperature) | PROPOSED | — | — |
+| D-22 | Temperature and thinking level (Gemini 3.6+ ignores temperature) | **APPROVED** | gemini-3.8-flash at default sampling, `thinking_level: low`; reproducibility from the label cache; dev split run twice to report run-to-run κ. | 2026-12-14 |
+| D-23 | Who writes the reading-pack notes | **CHANGED** | At Minhaj's instruction Claude wrote the 100 notes (marked "Claude draft, D-23"); Minhaj reviews the notes and must approve the taxonomy; gold labels stay Minhaj's own. | 2026-12-14 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -186,4 +187,11 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Recommended:** keep gemini-3.8-flash at default sampling and set `thinking_level: low` to save quota. Get reproducibility from the cache (each label computed once, never silently recomputed). Measure run-to-run agreement once: run the dev split twice and report κ between the runs. Compare thinking low vs medium on dev only if accuracy misses the D-10 bar. The README says "single cached run, measured run-to-run κ" instead of "temperature 0".
 - **Alternatives:** (B) an older model that still honours temperature (e.g. gemini-2.5-flash-lite; weaker, and temperature support needs confirming); (C) Groq gpt-oss-120b as primary at temperature 0 (tight token limits; conflicts with D-06).
 - **Downstream:** settings.yaml (`thinking_level`, drop `temperature`), quota estimate (thinking tokens), README Method, one extra dev run on Day 3.
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14, as recommended. Rationale: temperature can't be set on the chosen model; the cache gives reproducible downstream numbers and the second dev run measures how stable the labels are.
+
+### D-23 · Who writes the reading-pack notes — CHANGED (Day 2, 2026-12-14)
+- **Plan (§9 Day 2):** Minhaj reads the 100 reading-pack narratives and writes the notes; Claude drafts the taxonomy from those notes only.
+- **Change:** Minhaj asked Claude to fill in `docs/reading_pack.md` itself. Each note is marked "Claude draft, D-23" so authorship stays visible.
+- **Safeguards kept:** the reading pack is disjoint from the gold set (no gold row was read or labelled); the taxonomy is still a decision gate that Minhaj edits and approves; the 200 gold labels stay Minhaj's own judgement (§2.2).
+- **Trade-off:** faster, but the taxonomy reflects Claude's reading first. Minhaj should skim the notes before approving and be ready to explain the categories in an interview.
+- **Outcome:** CHANGED at Minhaj's instruction, 2026-12-14.
