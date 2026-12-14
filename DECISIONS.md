@@ -24,6 +24,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-15 | Memo format | PROPOSED | — | — |
 | D-16 | Build OS | **APPROVED** | Fedora for everything except Power BI; Windows only for Day 5B and Day 6B; sync via GitHub repo (private until Day 7). | 2026-12-14 |
 | D-17 | Batch size per LLM request | PROPOSED | — | — |
+| D-19 | Raw/staging row scope (archive holds all complaints, not only narrative rows) | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -155,3 +156,10 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Why / trade-off:** "Card" + "Cause" names the domain and the method in one memorable word. The subtitle keeps it searchable and clear to recruiters. Check that the GitHub repo name is free before creating it.
 - **Needed by:** Day 1 (before repo creation)
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. Name CardCause, subtitle "Root-Cause Analysis of CFPB Credit-Card Complaints", repo `cardcause`; local folder renamed `card-cause` → `cardcause`. Rationale: names domain + method in one word; fits D-01 if it stays credit-card only. GitHub name availability to be checked before repo creation.
+
+### D-19 · Raw/staging row scope — PROPOSED (raised Day 1, 2026-12-14)
+- **Finding:** Export #16 holds *every* complaint received in March 2026 (all products), not only rows with narratives: 614,945 rows, of which 21,640 have a narrative. Credit card: 8,325 rows, 3,362 with a narrative. The columns `Consumer consent provided?` and `Consumer disputed?` are not in the file.
+- **Recommended:** `raw.complaints` = every row and column as-is + `source_file` (all products). `stg.complaints` = credit-card rows (D-01), **with and without** narratives, carrying `has_narrative`. The gold set, reading pack and labelling frame draw only from `has_narrative = true`. The all-complaints monthly totals for the §12.3 artifact check then come from the archive itself, and the live API (D-03 addition) becomes an optional cross-check.
+- **Alternatives:** (a) raw holds credit-card rows only (smaller DB, loses in-file totals for other products); (b) stg holds narrative rows only (simpler, but loses the narrative-coverage denominator and the in-file spike check).
+- **Downstream:** README Data/Limitations section (narrative subset vs all complaints); `has_narrative` replaces the consent-field sanity check from §7.3.
+- **Outcome:** —

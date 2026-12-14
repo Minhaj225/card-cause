@@ -28,11 +28,12 @@ log = logging.getLogger(__name__)
 
 MANIFEST_FIELDS = ["export_no", "file_name", "url", "bytes", "sha256", "downloaded_at_utc"]
 CHUNK = 1 << 20  # 1 MiB
-USER_AGENT = "cardcause-download/0.1"
+# No custom User-Agent: the CDN returns 403 for unknown UA strings but accepts
+# Python's default one (checked 2026-12-14).
 
 
 def _remote_size(url: str) -> int:
-    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(url, method="HEAD")
     with urllib.request.urlopen(req, timeout=60) as resp:
         return int(resp.headers["Content-Length"])
 
@@ -58,7 +59,7 @@ def download_one(url: str, dest: Path) -> Path:
     if have > total:  # stale partial file: start over
         part.unlink()
         have = 0
-    headers = {"User-Agent": USER_AGENT}
+    headers: dict[str, str] = {}
     if have:
         headers["Range"] = f"bytes={have}-"
         log.info("resume %s at %d / %d bytes", dest.name, have, total)
