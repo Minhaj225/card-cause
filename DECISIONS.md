@@ -13,17 +13,17 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-04 | Analytical store | **APPROVED** | DuckDB, single file `db/complaints.duckdb` (Python package, project-local); read CSVs directly from ZIPs, no extraction. | 2026-12-14 |
 | D-05 | Tooling | **APPROVED** | uv + pyproject.toml + uv.lock; Python pinned to 3.13 (project-local .venv); Jupyter; Ruff; pytest; Makefile. | 2026-12-14 |
 | D-06 | LLM provider and model (free tier only) | **APPROVED** | Gemini free tier as sole labeller for final labels; start gemini-3.8-flash (stable), compare gemini-3.5-flash-lite on dev only if quota is tight; Groq openai/gpt-oss-120b as fallback + gold-set second opinion; one provider-agnostic client. | 2026-12-14 |
-| D-07 | Labelling scope (sized to the free quota) | PROPOSED | — | — |
+| D-07 | Labelling scope (sized to the free quota) | **APPROVED** | Option A: Gemini at batch 40 (if D-17 comparison passes); simple random sample of 3,000 narratives (f ≈ 3,000/76,431), weight 1/f; ~75 requests ≈ 4 days at RPD 20. | 2026-12-14 |
 | D-08 | Gold set design | **APPROVED** | 200 narratives, simple random (seed 42) from Jul 2024 – Jun 2026, 80 dev / 120 test; 30 dev rows blind re-label ≥2 days later; reading pack disjoint from gold. | 2026-12-14 |
 | D-09 | Taxonomy shape | **APPROVED** | One required primary root cause + optional secondary; 10–12 categories incl. "Other / insufficient information"; categories drafted from Minhaj's reading notes. | 2026-12-14 |
-| D-10 | Acceptance threshold | PROPOSED | — | — |
+| D-10 | Acceptance threshold | **APPROVED** | Test macro-F1 ≥ 0.70 and accuracy ≥ 0.75, as agreement with the reference labels (197 Claude, 3 Minhaj, D-24); else ≤ 2 dev revisions, then proceed and name weak classes. κ and Groq-vs-Gemini κ reported, not gating. | 2026-12-14 |
 | D-11 | Labelling tool | **APPROVED** | Streamlit app: one narrative, taxonomy radio buttons, secondary, notes; saves CSV after every row; never shows model output. | 2026-12-14 |
 | D-12 | Power BI environment and handoff | PROPOSED | — | — |
 | D-13 | Spike selection rule | PROPOSED | — | — |
 | D-14 | What gets committed | **APPROVED** | Commit code, SQL, prompts, taxonomy, gold set with narratives, docs/reading_pack.md, metrics JSON, figures, Parquet < 50 MB; never raw ZIPs or DuckDB. | 2026-12-14 |
 | D-15 | Memo format | PROPOSED | — | — |
 | D-16 | Build OS | **APPROVED** | Fedora for everything except Power BI; Windows only for Day 5B and Day 6B; sync via GitHub repo (private until Day 7). | 2026-12-14 |
-| D-17 | Batch size per LLM request | **CHANGED** | 10 complaints per request (not 15), shuffled, ID-tagged, response must return exactly the same IDs; batch-1 vs batch-10 compared on dev (Day 3). | 2026-12-14 |
+| D-17 | Batch size per LLM request | **CHANGED** | Batch 10 vs batch 40 compared on dev (replaces batch-1 test: 80 requests = 4 days of RPD). Adopt 40 for test + production only if its dev macro-F1 is ≤ 0.03 below batch 10's; else stay at 10. Shuffled, ID-tagged, exact ID set. | 2026-12-14 |
 | D-19 | Raw/staging row scope | **APPROVED** | raw = all rows/products as-is + source_file; stg = credit-card rows with and without narrative + has_narrative; gold/labelling draw from has_narrative only. | 2026-12-14 |
 | D-20 | Narrative window end | **CHANGED** | Window moved to Jul 2024 – Jun 2026 (24 full months) by adding export 6 (option C); Jul 2026 + export 21 kept in raw only. | 2026-12-14 |
 | D-21 | Volume basis for trends | **APPROVED** | Volume = all credit-card complaints; root-cause mix from labelled narratives; weights post-stratified by month. | 2026-12-14 |
@@ -31,6 +31,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-23 | Who writes the reading-pack notes | **CHANGED** | At Minhaj's instruction Claude wrote the 100 notes (marked "Claude draft, D-23"); Minhaj reviews the notes and must approve the taxonomy; gold labels stay Minhaj's own. | 2026-12-14 |
 | D-24 | Who labels the gold set | **CHANGED** | Option C: Claude labelled 197 gold rows and Minhaj's 3 earlier labels kept (`labeller` column). No human benchmark; README states it. | 2026-12-14 |
 | D-25 | Merge categories with < 5 gold rows (RC-04: 3, RC-10: 2) | **APPROVED** | RC-10 → RC-02 "Merchant or partner dispute/refund mishandled"; RC-04 → RC-11 "Customer-service, communication or account-records failure"; taxonomy v1.1, 10 categories; keys RC-04/RC-10 retired. | 2026-12-14 |
+| D-26 | Label cache key for repeat runs | **APPROVED** | Add `run_id` to core.labels; key (complaint_id, prompt_version, model, run_id); production run_id 'main'; dev experiments e.g. 'dev-b10', 'dev-b40-r1'; labels_final reads 'main' only. | 2026-12-14 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -79,12 +80,13 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 2
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. Gemini free tier as sole labeller for final labels; start gemini-3.8-flash (stable), compare gemini-3.5-flash-lite on dev only if quota is tight; Groq openai/gpt-oss-120b as fallback + gold-set second opinion; one provider-agnostic client.
 
-### D-07 · Labelling scope (sized to the free quota) — PROPOSED
+### D-07 · Labelling scope (sized to the free quota) — APPROVED
 - **Recommended:** On Day 3, measure tokens per batched request and read the current daily limits. Then label a simple random sample with one sampling fraction f, sized to fit in ≤ 4 days of free quota (expected a few thousand rows; never less than ~3,000 without asking). Weight counts by 1/f. If the full population fits in 4 days, label everything.
 - **Alternatives:** Stratified-by-month sample; spread a full-population run over 1–2 weeks; local Ollama for the bulk.
 - **Why / trade-off:** A uniform fraction keeps shares unbiased and makes volume scaling simple. At monthly grain, a few thousand rows give stable shares for the main root causes, while very small companies will be noisy (benchmark only the top-N companies). The 4-day cap keeps the 7-day plan realistic.
 - **Needed by:** Day 3
-- **Outcome:** —
+- **Re-proposed Day 3 (2026-12-14) with measured inputs:** Gemini free tier RPD 20, TPM 250,000 (settings.yaml). Smoke request (5 rows): 3,066 input / 336 output tokens (llm_runs.csv), 4.45 chars/token. Estimated batch-10 request ≈ 5,500 in / 700 out, so RPD, not TPM, binds: batch 10 → ≤ 200 rows/day → ≤ 800 rows in 4 days (below the ~3,000 floor). Population: 76,431 narratives in the window (stg.complaints).
+- **Outcome:** APPROVED by Minhaj, 2026-12-14: option A. Label a 3,000-row simple random sample (one fraction f = 3,000/76,431, weight 1/f) with gemini-3.8-flash at batch 40 (~75 requests ≈ 4 days), provided the D-17 dev comparison accepts batch 40; max_output_tokens raised to 8,192. If batch 40 is rejected, D-07 is re-opened (options B/C/D: 800 rows, 15-day run, other model). Rejected alternatives: (B) 800 rows at batch 10, (C) 3,000 rows over ~15 days, (D) another Gemini model with a higher RPD.
 
 ### D-08 · Gold set design — APPROVED
 - **Recommended:** 200 rows, simple random sample from the window (seed 42), split 80 dev / 120 test. Plus 30 dev rows re-labelled blind 2+ days later to measure intra-rater κ.
@@ -100,12 +102,12 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 2
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. One required primary root cause + optional secondary; 10–12 categories incl. "Other / insufficient information"; categories drafted from Minhaj's reading notes.
 
-### D-10 · Acceptance threshold — PROPOSED
+### D-10 · Acceptance threshold — APPROVED
 - **Recommended:** Proceed if test macro-F1 ≥ 0.70 and accuracy ≥ 0.75. Otherwise allow up to 2 revision rounds on dev, then proceed and report the result honestly with the weak classes named.
 - **Alternatives:** Higher bar (0.80); no fixed bar.
 - **Why / trade-off:** A pre-registered bar stops you moving the goalposts. The threshold numbers are a judgement call for Minhaj.
 - **Needed by:** Day 3
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14, reworded for D-24: proceed if test macro-F1 ≥ 0.70 and accuracy ≥ 0.75, both measured as **agreement with the reference labels (197 by Claude, 3 by Minhaj)**; otherwise up to 2 prompt revisions on dev, then proceed and name the weak classes. Consequences: every report says "agreement with Claude's reference labels", never "accuracy vs human labels"; agreement may be inflated because the same labeller wrote the taxonomy; Cohen's κ and Groq-vs-Gemini κ on test are reported as the independent check but don't gate; per-class scores are noisy (test RC-07: 4, RC-09: 5 rows). Error-analysis bucket "human labelling error" → "reference-label error"; only Minhaj may decide a gold label is wrong, never to match the model. prompt_v1 has no `confidence` field, so "accuracy by confidence" is unavailable unless v2 adds it.
 
 ### D-11 · Labelling tool — APPROVED
 - **Recommended:** Small Streamlit app: shows one narrative, taxonomy radio buttons, secondary, notes; saves to CSV after every row; hides all model output.
@@ -155,6 +157,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Why / trade-off:** This trades quota against per-item accuracy. Settle it on the dev split with one batch-1 vs batch-15 comparison. Keep each request under the per-minute token limit of whichever provider is in use.
 - **Needed by:** Day 2–3
 - **Outcome:** CHANGED by Minhaj, 2026-12-14. 10 complaints per request (not 15), shuffled, ID-tagged, response must return exactly the same IDs; batch-1 vs batch-10 compared on dev (Day 3).
+- **Day 3 update (APPROVED by Minhaj, 2026-12-14):** the batch-1 comparison would cost 80 Gemini requests (4 days of RPD 20), so it is replaced by **batch 10 vs batch 40 on dev**. Pre-registered rule: adopt batch 40 for test and production only if its dev macro-F1 is at most 0.03 below batch 10's; otherwise stay at 10 (and re-open D-07). Risk noted: longer requests are more exposed to the ~270 s connection drops seen on 2026-12-14.
 
 ### D-18 · Project name — APPROVED
 - **Recommended:** CardCause, subtitled "Root-Cause Analysis of CFPB Credit-Card Complaints". Repo: cardcause.
@@ -217,3 +220,9 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Alternatives:** (B) keep both and report their per-class scores as "too few rows to evaluate", while still counting them in macro-F1; (C) merge RC-04 into RC-12 instead.
 - **Downstream:** taxonomy.md v1.1 + categories.yaml, relabel the 5 affected gold rows by mapping, prompt_v1 category list.
 - **Outcome:** APPROVED by Minhaj, 2026-12-14, as recommended. Applied by mapping, not by re-reading: 5 primary and 7 secondary labels mapped (12 rows, noted "[D-25 mapped]"); 4 secondaries cleared because they became equal to the primary. prompt_v1 rule 2 now points at the merged RC-11. New gold totals: RC-01 31, RC-02 30, RC-06 27, RC-12 25, RC-11 20, RC-08 19, RC-05 18, RC-03 12, RC-09 10, RC-07 8.
+
+### D-26 · Label cache key for repeat runs — APPROVED (raised Day 3, 2026-12-14)
+- **Finding:** PLAN §8.2 keys core.labels on (complaint_id, prompt_version, model). The D-22 second dev run and the D-17 batch comparison use the same prompt and model, so the cache would skip them.
+- **Recommended:** add a `run_id` column; key (complaint_id, prompt_version, model, run_id). Production labelling uses run_id `main`; gold-split experiments use descriptive ids (`dev-b10`, `dev-b40-r1`, `dev-b40-r2`). `labels_final` reads run_id `main` only. Every run is kept, nothing is recomputed silently.
+- **Alternative:** keep core.labels as planned and store experiment runs in a separate core.label_runs table.
+- **Outcome:** APPROVED by Minhaj, 2026-12-14, as recommended.

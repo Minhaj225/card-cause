@@ -4,7 +4,7 @@
 UV  := uv run
 PY  := $(UV) python -m
 
-.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test test lint format all
+.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate test lint format all
 
 help:
 	@echo "make setup      create .venv, install deps, create .env and folders"
@@ -16,6 +16,8 @@ help:
 	@echo "make label-app     start the Streamlit gold-labelling app"
 	@echo "make taxonomy      taxonomy/categories.yaml from the APPROVED taxonomy.md"
 	@echo "make smoke-test    one 5-row reading-pack batch per provider (PROVIDER=gemini)"
+	@echo "make classify-gold  label a gold split (SPLIT=dev PROMPT=v1 BATCH=10 RUN=dev-b10 CONFIRM=yes)"
+	@echo "make validate       metrics for a run (SPLIT PROMPT BATCH RUN, VS=<other run_id>)"
 	@echo "make test       pytest"
 	@echo "make lint       ruff check + format check"
 
@@ -48,6 +50,17 @@ taxonomy:
 
 smoke-test:
 	$(PY) rca.llm.smoke $(if $(PROVIDER),--provider $(PROVIDER),)
+
+# Day 3. Test split needs CONFIRM_TEST=yes (frozen prompt only; logged in test_runs.jsonl).
+GOLD_ARGS = --split $(or $(SPLIT),dev) $(if $(PROMPT),--prompt $(PROMPT),) \
+	$(if $(BATCH),--batch-size $(BATCH),) $(if $(RUN),--run-id $(RUN),) \
+	$(if $(CONFIRM_TEST),--confirm-test,)
+
+classify-gold:
+	$(PY) rca.classify gold $(GOLD_ARGS) $(if $(CONFIRM),--confirm,)
+
+validate:
+	$(PY) rca.validate $(GOLD_ARGS) $(foreach v,$(VS),--vs $(v))
 
 test:
 	$(UV) pytest

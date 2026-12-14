@@ -67,3 +67,15 @@ One client with two adapters: Gemini (Interactions API) and Groq (OpenAI-compati
 ### `src/rca/llm/smoke.py`
 Sends one 5-row batch of reading-pack rows (never gold) to each provider and writes `reports/metrics/smoke_test.json`.
 **Q:** What did the smoke test catch? **A:** Three things the docs didn't make clear. Gemini returns text under `steps[].content[]`, not `outputs`. Groq's Cloudflare front rejects Python's default User-Agent. Gemini latency under load ran to minutes, so the timeout moved to 300 s.
+
+## Day 3 modules
+
+### `sql/core/01_labels.sql` + `src/rca/classify.py`
+The batch labelling runner and its cache, `core.labels`, keyed by (complaint_id, prompt_version, model, run_id) (D-26). It picks the rows, skips any that already have an `ok` label, and shuffles the rest with seed 42 into batches (D-17). Each batch goes through the LLM client. The answer is checked for the exact ID set, valid taxonomy keys and evidence, and each complaint gets one row with its status. Items that fail inside a batch (missing or invalid) are retried once as single requests. An unusable answer (not JSON, unknown or duplicate ids) means the whole batch is re-sent once.
+**Design:** the shuffle depends only on the seed, so the two dev runs see identical batches and their κ measures model randomness alone. Batch-10 batches are slices of the batch-40 order. Runs over 50 rows refuse to start without `CONFIRM=yes` and print the quota estimate (rows ÷ batch → requests; measured tokens per complaint from llm_runs.csv → tokens). The test split needs `CONFIRM_TEST=yes` and is logged in test_runs.jsonl. A daily-quota stop keeps everything already written and exits 0. A batch that still fails after the client's 5 attempts (5xx, dropped connections) stops the whole run instead of spending the rest of the daily quota on an overloaded service. This was added after the first dev run on 2026-12-14.
+**Q:** How do you detect hallucinated evidence? **A:** After normalising whitespace, the quote must appear verbatim in the narrative (case-sensitive; with "...", every piece must appear). The share of quotes not found is reported as a hallucination indicator.
+
+### `src/rca/validate.py`
+Metrics for one run against the gold reference labels: accuracy and macro-F1 with 95% bootstrap CIs (2,000 resamples), weighted F1, per-class P/R/F1, a confusion matrix (JSON + PNG), Cohen's κ, the evidence-not-found rate, run-vs-run agreement (`VS=`), and on test the issue→root-cause baseline learned on dev. On dev it also writes every disagreement to `reports/error_analysis/` for error analysis.
+**Design:** metrics are written in numpy, with no scikit-learn, and are checked against a hand-computed toy example. Every output carries the D-24 note: the reference labels are Claude's (197) and Minhaj's (3), so the numbers are agreement, not human-benchmarked accuracy.
+**Q:** Why macro-F1 as the headline and not accuracy? **A:** Accuracy is dominated by the big classes. Macro-F1 averages the classes equally, so a root cause the model never gets right pulls the score down even if it's rare, and rare causes can still be what a stakeholder needs to fix.

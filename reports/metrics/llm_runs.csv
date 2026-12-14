@@ -9,3 +9,12 @@ ts_utc,provider,model,prompt_version,purpose,n_items,status,input_tokens,output_
 2026-12-14T12:20:01+00:00,gemini,gemini-3.8-flash,v1,smoke,5,Transient,0,0,0,0,270687,network error: RemoteDisconnected
 2026-12-14T12:24:35+00:00,gemini,gemini-3.8-flash,v1,smoke,5,Transient,0,0,0,0,270330,network error: RemoteDisconnected
 2026-12-14T12:26:07+00:00,gemini,gemini-3.8-flash,v1,smoke,5,ok,3066,336,0,3402,83443,
+2026-12-14T14:24:44+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,11480,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-14T14:26:25+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,99215,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-14T14:27:55+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,85595,network error: RemoteDisconnected
+2026-12-14T14:30:09+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,ok,4351,806,0,5157,125842,
+2026-12-14T14:30:14+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,5640,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-14T14:30:26+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,9826,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-14T14:30:37+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,6765,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-14T14:30:53+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,7872,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-14T14:31:10+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,1099,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."

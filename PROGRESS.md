@@ -2,6 +2,23 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
+## Session 4 — Day 3, part 1 (2026-12-14, Fedora)
+
+**Done**
+- Decisions: D-07 APPROVED (option A: 3,000-row random sample, Gemini at batch 40 if D-17 passes); D-17 updated (batch 10 vs 40 on dev; adopt 40 only if dev macro-F1 ≤ 0.03 below batch 10); D-10 APPROVED (0.70 / 0.75, reworded as agreement with the reference labels, D-24); D-26 APPROVED (`run_id` in the label cache key).
+- `sql/core/01_labels.sql` (core.labels), `src/rca/classify.py` (seeded batches, cache, ID-set check, whole-batch resend, single-item retry, TPM split, evidence check, >50-row and test-split guards, quota stop, and a stop when the service fails after 5 attempts), `src/rca/validate.py` (accuracy/macro-F1 with bootstrap CI, weighted F1, per-class, confusion PNG, κ, run-vs-run κ, issue baseline, dev error list, test_runs.jsonl). `make classify-gold`, `make validate`. settings: prompt_version v1, max_output_tokens 8192.
+- Tests: 73 passed (classify + validate added, hand-computed F1/κ). Ruff clean.
+- **Dev run `dev-b10` started, then stopped: Gemini overloaded.** 16 Gemini requests logged today (llm_runs.csv): 2 ok, 13 Transient (503 "high demand" / RemoteDisconnected), 1 LLMError; plus 1 request interrupted when I stopped the run (not logged). Batch 1 ok after 4 attempts (4,351 in / 806 out tokens, 125,842 ms). Batch 2 failed all 5 attempts. core.labels: 10 dev rows ok (10/10 evidence found), 10 api_error. Stopped by hand after the same failure twice (CLAUDE.md §2.3); the runner now stops on its own in that case.
+- No dev metrics yet (10 rows is too few to validate). No test row was sent.
+
+**Blocked:** Gemini free-tier capacity (503s), not our quota. The guard counts every attempt, so today's quota is spent.
+
+**Next (Fedora, after 13:30 IST = Gemini reset at 08:00 UTC):** `make classify-gold SPLIT=dev BATCH=10 RUN=dev-b10 CONFIRM=yes` resumes (70 rows, 7 requests), then `BATCH=40 RUN=dev-b40-r1` and `RUN=dev-b40-r2` (2 requests each), then `make validate SPLIT=dev BATCH=40 RUN=dev-b40-r1 VS=dev-b40-r2 VS=dev-b10` and `make validate ... RUN=dev-b10`; apply the D-17 rule; error analysis on dev. If 503s persist on a second day, stop and re-open D-07/D-06 (options: other Gemini model, wait).
+
+**HUMAN (optional):** in AI Studio, check how many gemini-3.8-flash requests Google counted today. If failed (503) attempts don't count, the guard can count only successful requests, which gives more retries per day.
+
+**Files touched:** DECISIONS.md, PROGRESS.md, Makefile, config/settings.yaml, sql/core/01_labels.sql, src/rca/{classify,validate}.py, tests/{test_classify,test_validate}.py, docs/WALKTHROUGH.md, reports/metrics/llm_runs.csv.
+
 ## Session 3 — Day 2, part 2 (2026-12-14, Fedora)
 
 **Done**
