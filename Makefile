@@ -9,8 +9,8 @@ PY  := $(UV) python -m
 help:
 	@echo "make setup      create .venv, install deps, create .env and folders"
 	@echo "make download   download archive ZIPs (ONLY='16' for a subset) + MANIFEST.csv"
-	@echo "make ingest     load ZIPs into raw.complaints, build stg.complaints   [after schema approval]"
-	@echo "make profile    profile.json + profiling notebook                    [after schema approval]"
+	@echo "make ingest     load ZIPs into raw.complaints, build stg.complaints "
+	@echo "make profile    profile.json + profiling notebook                  "
 	@echo "make test       pytest"
 	@echo "make lint       ruff check + format check"
 
@@ -23,10 +23,11 @@ download:
 	$(PY) rca.download $(if $(ONLY),--only $(ONLY),)
 
 ingest:
-	@echo "ingest is not built yet: waiting for the Day-1 schema approval" && exit 1
+	$(PY) rca.ingest
 
 profile:
-	@echo "profile is not built yet: waiting for the Day-1 schema approval" && exit 1
+	$(PY) rca.profile
+	$(UV) jupyter nbconvert --to notebook --execute --inplace notebooks/01_profiling.ipynb
 
 test:
 	$(UV) pytest

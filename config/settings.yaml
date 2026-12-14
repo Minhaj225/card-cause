@@ -44,11 +44,13 @@ window:
   end: 2026-07-31          # last full month = Jul 2026
   stored_until: 2026-08-14 # export 21, partial month
 
-# D-01: credit card only. Exact labels are filled in from the data after the Day-1
-# schema check (do not guess them).
+# D-01: credit card only. Labels confirmed from export #16 and approved 2026-12-14.
+# "Prepaid card" is a separate product, so it is excluded by the product list. The legacy
+# combined label "Credit card or prepaid card" was not in export #16; profiling checks the
+# other exports for it.
 product_filter:
-  products: []             # [TBD: confirmed from export #16 inspection]
-  exclude_sub_products: [] # [TBD: prepaid sub-products, confirmed from data]
+  products: ["Credit card"]
+  exclude_sub_products: [] # none needed while the legacy combined label is absent
 
 # Filled in from Day 2 onwards (D-06, D-07, D-08, D-17). Null = not decided yet.
 llm:

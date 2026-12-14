@@ -24,7 +24,9 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-15 | Memo format | PROPOSED | — | — |
 | D-16 | Build OS | **APPROVED** | Fedora for everything except Power BI; Windows only for Day 5B and Day 6B; sync via GitHub repo (private until Day 7). | 2026-12-14 |
 | D-17 | Batch size per LLM request | PROPOSED | — | — |
-| D-19 | Raw/staging row scope (archive holds all complaints, not only narrative rows) | PROPOSED | — | — |
+| D-19 | Raw/staging row scope | **APPROVED** | raw = all rows/products as-is + source_file; stg = credit-card rows with and without narrative + has_narrative; gold/labelling draw from has_narrative only. | 2026-12-14 |
+| D-20 | Narrative window end (right-censoring found on Day 1) | PROPOSED | — | — |
+| D-21 | Volume basis for trends (all complaints vs narrative subset) | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -157,9 +159,23 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 1 (before repo creation)
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. Name CardCause, subtitle "Root-Cause Analysis of CFPB Credit-Card Complaints", repo `cardcause`; local folder renamed `card-cause` → `cardcause`. Rationale: names domain + method in one word; fits D-01 if it stays credit-card only. GitHub name availability to be checked before repo creation.
 
-### D-19 · Raw/staging row scope — PROPOSED (raised Day 1, 2026-12-14)
+### D-19 · Raw/staging row scope — APPROVED (raised Day 1, 2026-12-14)
 - **Finding:** Export #16 holds *every* complaint received in March 2026 (all products), not only rows with narratives: 614,945 rows, of which 21,640 have a narrative. Credit card: 8,325 rows, 3,362 with a narrative. The columns `Consumer consent provided?` and `Consumer disputed?` are not in the file.
 - **Recommended:** `raw.complaints` = every row and column as-is + `source_file` (all products). `stg.complaints` = credit-card rows (D-01), **with and without** narratives, carrying `has_narrative`. The gold set, reading pack and labelling frame draw only from `has_narrative = true`. The all-complaints monthly totals for the §12.3 artifact check then come from the archive itself, and the live API (D-03 addition) becomes an optional cross-check.
 - **Alternatives:** (a) raw holds credit-card rows only (smaller DB, loses in-file totals for other products); (b) stg holds narrative rows only (simpler, but loses the narrative-coverage denominator and the in-file spike check).
 - **Downstream:** README Data/Limitations section (narrative subset vs all complaints); `has_narrative` replaces the consent-field sanity check from §7.3.
+- **Outcome:** APPROVED by Minhaj, 2026-12-14, together with the export #16 schema (16 columns, comma CSV, UTF-8) and the D-01 product filter = Product "Credit card" (sub-products "General-purpose credit card or charge card" and "Store credit card"); legacy combined label to be handled if found in other exports. Rationale: keeps in-file denominators for narrative coverage and the §12.3 artifact check.
+
+### D-20 · Narrative window end — PROPOSED (raised Day 1, 2026-12-14; D-02 condition triggered)
+- **Finding (reports/metrics/profile.json):** exports split cleanly by date received (0 rows outside each file's named months; 0 duplicate IDs). But credit-card narratives are right-censored at the end: volume is flat (May–Jul 2026 at 1.00 / 0.94 / 1.02 × the May 2025–Apr 2026 median) while narrative counts fall (0.86 / 0.81 / 0.52 ×). Weekly coverage drops through July 2026 (32% → 26% → 12% → 7%) to 0% in August. Export 21 holds all of August (to 31 Aug, 667,140 rows) but only 1 narrative in total, 0 for credit card.
+- **Recommended (C):** shift the window one month earlier to **Jul 2024 – Jun 2026** (24 full months, 12-month YoY intact) by adding export 6, after checking that its file name/coverage includes July 2024. July 2026 and export 21 are kept in raw for volume context only.
+- **Alternatives:** (A) keep Aug 2024 start and end narratives at Jun 2026 (23 months, YoY on 11 months, no extra download); (B) keep Jul 2026 and up-weight its narratives to the month's total volume (risk: narratives published later may differ systematically, e.g. slower company responses, biasing July's root-cause mix).
+- **Downstream:** settings.yaml window, `make download` adds export 6, is_full_month, README Data/Limitations (publication-lag note).
+- **Outcome:** —
+
+### D-21 · Volume basis for trends — PROPOSED (raised Day 1, 2026-12-14)
+- **Finding:** narrative coverage of credit-card complaints varies month to month even away from the edges (e.g. Feb 2026 0.27 vs 0.40–0.53 in neighbouring months; profile.json `monthly`). Counting narratives would show coverage changes as complaint trends.
+- **Recommended:** total and per-company **volume** = all credit-card complaints (structured fields, D-19 keeps them in stg); root-cause **mix** = shares estimated from the labelled narrative subset; estimated root-cause volume = month total × share. Labelling-frame weights post-stratified by month (rows in month ÷ labelled in month), replacing the single 1/f weight in D-07.
+- **Alternatives:** narrative counts × 1/f (as in the plan), simpler but bakes coverage swings into the trends.
+- **Downstream:** D-07 weighting, mart definitions, D-13 spike rule (spike measured on all complaints), §12.3 artifact check becomes in-file.
 - **Outcome:** —
