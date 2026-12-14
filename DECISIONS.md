@@ -12,21 +12,22 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-03 | Data source | **APPROVED** | CFPB FOIA narratives archive ZIPs (exports 7–20 + 21 stored) as sole narrative source; live CFPB API used only for structured-field totals in the §12.3 spike check. | 2026-12-14 |
 | D-04 | Analytical store | **APPROVED** | DuckDB, single file `db/complaints.duckdb` (Python package, project-local); read CSVs directly from ZIPs, no extraction. | 2026-12-14 |
 | D-05 | Tooling | **APPROVED** | uv + pyproject.toml + uv.lock; Python pinned to 3.13 (project-local .venv); Jupyter; Ruff; pytest; Makefile. | 2026-12-14 |
-| D-06 | LLM provider and model (free tier only) | PROPOSED | — | — |
+| D-06 | LLM provider and model (free tier only) | **APPROVED** | Gemini free tier as sole labeller for final labels; start gemini-3.8-flash (stable), compare gemini-3.5-flash-lite on dev only if quota is tight; Groq openai/gpt-oss-120b as fallback + gold-set second opinion; one provider-agnostic client. | 2026-12-14 |
 | D-07 | Labelling scope (sized to the free quota) | PROPOSED | — | — |
-| D-08 | Gold set design | PROPOSED | — | — |
-| D-09 | Taxonomy shape | PROPOSED | — | — |
+| D-08 | Gold set design | **APPROVED** | 200 narratives, simple random (seed 42) from Jul 2024 – Jun 2026, 80 dev / 120 test; 30 dev rows blind re-label ≥2 days later; reading pack disjoint from gold. | 2026-12-14 |
+| D-09 | Taxonomy shape | **APPROVED** | One required primary root cause + optional secondary; 10–12 categories incl. "Other / insufficient information"; categories drafted from Minhaj's reading notes. | 2026-12-14 |
 | D-10 | Acceptance threshold | PROPOSED | — | — |
-| D-11 | Labelling tool | PROPOSED | — | — |
+| D-11 | Labelling tool | **APPROVED** | Streamlit app: one narrative, taxonomy radio buttons, secondary, notes; saves CSV after every row; never shows model output. | 2026-12-14 |
 | D-12 | Power BI environment and handoff | PROPOSED | — | — |
 | D-13 | Spike selection rule | PROPOSED | — | — |
-| D-14 | What gets committed | PROPOSED | — | — |
+| D-14 | What gets committed | **APPROVED** | Commit code, SQL, prompts, taxonomy, gold set with narratives, docs/reading_pack.md, metrics JSON, figures, Parquet < 50 MB; never raw ZIPs or DuckDB. | 2026-12-14 |
 | D-15 | Memo format | PROPOSED | — | — |
 | D-16 | Build OS | **APPROVED** | Fedora for everything except Power BI; Windows only for Day 5B and Day 6B; sync via GitHub repo (private until Day 7). | 2026-12-14 |
-| D-17 | Batch size per LLM request | PROPOSED | — | — |
+| D-17 | Batch size per LLM request | **CHANGED** | 10 complaints per request (not 15), shuffled, ID-tagged, response must return exactly the same IDs; batch-1 vs batch-10 compared on dev (Day 3). | 2026-12-14 |
 | D-19 | Raw/staging row scope | **APPROVED** | raw = all rows/products as-is + source_file; stg = credit-card rows with and without narrative + has_narrative; gold/labelling draw from has_narrative only. | 2026-12-14 |
 | D-20 | Narrative window end | **CHANGED** | Window moved to Jul 2024 – Jun 2026 (24 full months) by adding export 6 (option C); Jul 2026 + export 21 kept in raw only. | 2026-12-14 |
 | D-21 | Volume basis for trends | **APPROVED** | Volume = all credit-card complaints; root-cause mix from labelled narratives; weights post-stratified by month. | 2026-12-14 |
+| D-22 | Temperature and thinking level (Gemini 3.6+ ignores temperature) | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -68,12 +69,12 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 1
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. uv (0.11.28 present) with pyproject.toml + uv.lock; `.python-version` = 3.13 (system /usr/bin/python3.13, no download); project-local `.venv/` (gitignored), nothing system-wide; Ruff + pytest configured in pyproject.toml; Jupyter for read-and-plot notebooks; Makefile targets run via `uv run`. If a dependency lacks 3.13 support, stop and ask. Rationale: lock-file reproducibility, fast installs; 3.13 avoids wheel lag on 3.14.
 
-### D-06 · LLM provider and model (free tier only) — PROPOSED
+### D-06 · LLM provider and model (free tier only) — APPROVED
 - **Recommended:** Gemini API free tier, a stable Flash (or Flash-Lite) model, with JSON-schema structured output, as the single labeller for all final labels. Groq free plan (e.g. openai/gpt-oss-120b) as a fallback and as a second opinion on the gold set. Both sit behind one provider-agnostic client.
 - **Alternatives:** Groq as primary (tight token limits); local model through Ollama on Fedora (no quotas, but slow on a laptop CPU and usually less accurate); Gemini Flash-Lite vs Flash (higher limits vs better accuracy, which the dev split decides).
 - **Why / trade-off:** Gemini's free tier is likely to allow the most complaints per day. Groq's 200K tokens/day is enough for gold-set runs. Free-tier data may be used by the provider, which is fine for public CFPB text. Confirm model IDs and read the limits in AI Studio / the Groq console on the day.
 - **Needed by:** Day 2
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. Gemini free tier as sole labeller for final labels; start gemini-3.8-flash (stable), compare gemini-3.5-flash-lite on dev only if quota is tight; Groq openai/gpt-oss-120b as fallback + gold-set second opinion; one provider-agnostic client.
 
 ### D-07 · Labelling scope (sized to the free quota) — PROPOSED
 - **Recommended:** On Day 3, measure tokens per batched request and read the current daily limits. Then label a simple random sample with one sampling fraction f, sized to fit in ≤ 4 days of free quota (expected a few thousand rows; never less than ~3,000 without asking). Weight counts by 1/f. If the full population fits in 4 days, label everything.
@@ -82,19 +83,19 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 3
 - **Outcome:** —
 
-### D-08 · Gold set design — PROPOSED
+### D-08 · Gold set design — APPROVED
 - **Recommended:** 200 rows, simple random sample from the window (seed 42), split 80 dev / 120 test. Plus 30 dev rows re-labelled blind 2+ days later to measure intra-rater κ.
 - **Alternatives:** 150 rows; stratified by CFPB issue to cover rare classes (biases headline accuracy).
 - **Why / trade-off:** A random sample keeps accuracy honest for the real class mix. The dev/test split stops the prompt from being overfitted to the reported metric. The re-label shows how consistent the human labels are, which is the ceiling for the model.
 - **Needed by:** Day 2
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. 200 narratives, simple random (seed 42) from Jul 2024 – Jun 2026, 80 dev / 120 test; 30 dev rows blind re-label ≥2 days later; reading pack disjoint from gold.
 
-### D-09 · Taxonomy shape — PROPOSED
+### D-09 · Taxonomy shape — APPROVED
 - **Recommended:** One primary root cause (required) + optional secondary. 10–12 categories including "Other / insufficient information".
 - **Alternatives:** Multi-label; hierarchical (parent/child).
 - **Why / trade-off:** Single-label keeps metrics, shares and DAX simple. The secondary label keeps nuance without complicating the main analysis.
 - **Needed by:** Day 2
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. One required primary root cause + optional secondary; 10–12 categories incl. "Other / insufficient information"; categories drafted from Minhaj's reading notes.
 
 ### D-10 · Acceptance threshold — PROPOSED
 - **Recommended:** Proceed if test macro-F1 ≥ 0.70 and accuracy ≥ 0.75. Otherwise allow up to 2 revision rounds on dev, then proceed and report the result honestly with the weak classes named.
@@ -103,12 +104,12 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 3
 - **Outcome:** —
 
-### D-11 · Labelling tool — PROPOSED
+### D-11 · Labelling tool — APPROVED
 - **Recommended:** Small Streamlit app: shows one narrative, taxonomy radio buttons, secondary, notes; saves to CSV after every row; hides all model output.
 - **Alternatives:** CLI prompt loop; label in a spreadsheet.
 - **Why / trade-off:** Faster and less error-prone than a spreadsheet, and makes a good screenshot. A CLI works if Streamlit is undesirable.
 - **Needed by:** Day 2
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. Streamlit app: one narrative, taxonomy radio buttons, secondary, notes; saves CSV after every row; never shows model output.
 
 ### D-12 · Power BI environment and handoff — PROPOSED
 - **Recommended:** Free Power BI Desktop on Minhaj's Windows OS. Claude Code (on Fedora) exports the star schema as Parquet files and writes measures.dax, a model spec and a click-by-click build guide. Minhaj builds the .pbix. No Publish to web (it needs a paid Pro/PPU licence): ship the .pbix, screenshots and video instead.
@@ -124,12 +125,12 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 4
 - **Outcome:** —
 
-### D-14 · What gets committed — PROPOSED
+### D-14 · What gets committed — APPROVED
 - **Recommended:** Commit code, SQL, prompts, taxonomy, gold set (with narratives), metrics JSON, figures and Parquet exports if < 50 MB. Never commit raw ZIPs or the DuckDB file.
 - **Alternatives:** Exclude narratives from the gold-set file (IDs only).
 - **Why / trade-off:** Narratives are public-domain per CFPB, and keeping them lets reviewers reproduce the validation. Keep the repo small.
 - **Needed by:** Day 2
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. Commit code, SQL, prompts, taxonomy, gold set with narratives, docs/reading_pack.md, metrics JSON, figures, Parquet < 50 MB; never raw ZIPs or DuckDB.
 
 ### D-15 · Memo format — PROPOSED
 - **Recommended:** Markdown → PDF (pandoc or a simple HTML-to-PDF step), one page.
@@ -145,12 +146,12 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 1
 - **Outcome:** APPROVED by Minhaj, 2026-12-14 (recorded in PLAN.html §1B). Rationale: native Python/make/POSIX tooling for the build; Windows only where Power BI Desktop requires it.
 
-### D-17 · Batch size per LLM request — PROPOSED
+### D-17 · Batch size per LLM request — CHANGED
 - **Recommended:** 15 complaints per request, shuffled, each tagged with its complaint_id. The response must be a JSON array with exactly the same IDs. Use the same batch size for validation and production.
 - **Alternatives:** 10 (safer accuracy, more requests); 20 (fewer requests, more risk of mixing items up); 1 (most accurate, burns quota).
 - **Why / trade-off:** This trades quota against per-item accuracy. Settle it on the dev split with one batch-1 vs batch-15 comparison. Keep each request under the per-minute token limit of whichever provider is in use.
 - **Needed by:** Day 2–3
-- **Outcome:** —
+- **Outcome:** CHANGED by Minhaj, 2026-12-14. 10 complaints per request (not 15), shuffled, ID-tagged, response must return exactly the same IDs; batch-1 vs batch-10 compared on dev (Day 3).
 
 ### D-18 · Project name — APPROVED
 - **Recommended:** CardCause, subtitled "Root-Cause Analysis of CFPB Credit-Card Complaints". Repo: cardcause.
@@ -179,3 +180,10 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Alternatives:** narrative counts × 1/f (as in the plan), simpler but bakes coverage swings into the trends.
 - **Downstream:** D-07 weighting, mart definitions, D-13 spike rule (spike measured on all complaints), §12.3 artifact check becomes in-file.
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. Rationale: narrative coverage varies by month, so counting narratives would turn coverage swings into fake trends.
+
+### D-22 · Temperature and thinking level — PROPOSED (raised Day 2, 2026-12-14)
+- **Finding (Gemini docs, 2026-12-14):** "Gemini 4 and Gemini 3.6+ models ignore custom values for temperature, top_p, and top_k", so the plan's temperature-0 cannot be set on gemini-3.8-flash. Thinking is on by default (medium for 3.8-flash; settable low/medium/high via `thinking_level`), and thinking tokens count against the free quota.
+- **Recommended:** keep gemini-3.8-flash at default sampling and set `thinking_level: low` to save quota. Get reproducibility from the cache (each label computed once, never silently recomputed). Measure run-to-run agreement once: run the dev split twice and report κ between the runs. Compare thinking low vs medium on dev only if accuracy misses the D-10 bar. The README says "single cached run, measured run-to-run κ" instead of "temperature 0".
+- **Alternatives:** (B) an older model that still honours temperature (e.g. gemini-2.5-flash-lite; weaker, and temperature support needs confirming); (C) Groq gpt-oss-120b as primary at temperature 0 (tight token limits; conflicts with D-06).
+- **Downstream:** settings.yaml (`thinking_level`, drop `temperature`), quota estimate (thinking tokens), README Method, one extra dev run on Day 3.
+- **Outcome:** —

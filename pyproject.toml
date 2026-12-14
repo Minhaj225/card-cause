@@ -10,6 +10,7 @@ dependencies = [
     "pandas>=2.2",
     "pyarrow>=17",
     "matplotlib>=3.9",
+    "streamlit>=1.68.0",
 ]
 
 [dependency-groups]

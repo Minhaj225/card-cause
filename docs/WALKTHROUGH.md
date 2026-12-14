@@ -36,3 +36,15 @@ Runs the §7.4 checklist and writes `reports/metrics/profile.json`; the notebook
 
 ### `tests/test_staging.py`
 A synthetic ZIP runs through the real ingest and SQL (dedupe, window, product filter, flags, reload skip, header guard), plus invariants on the real DB when it exists.
+
+## Day 2
+
+### `src/rca/sampling.py`
+Draws the 200-row gold sample (80 dev / 120 test) and then the 100-row reading pack from the remaining narrative rows (seed 42); writes `labels/gold_candidates.csv` and `docs/reading_pack.md`.
+**Design:** sampling in Python with `random.Random(seed)` over IDs sorted first, so the draw doesn't depend on database row order; gold is drawn first and the reading pack excludes it.
+**Q:** Why must the reading pack be disjoint from the gold set? **A:** The taxonomy is drafted from the reading pack. If those narratives were also gold rows, the categories would be tuned to the evaluation data, and the accuracy would be optimistic.
+
+### `src/rca/gold_store.py` + `src/rca/label_app.py`
+Streamlit labelling tool (D-11) and its storage layer. One narrative at a time, with the same context the model gets; required primary, optional secondary, notes; every save rewrites the CSV atomically (temp file + rename).
+**Design:** nothing pre-selected, model output never read, items in a fixed shuffled order so dev/test are interleaved; a `relabel` round labels 30 dev rows blind for intra-rater κ.
+**Q:** How do you stop yourself from biasing the gold labels? **A:** I labelled before seeing any model output, the tool has no default choice, and the re-label round hides my first labels so the κ measures real consistency.

@@ -2,6 +2,24 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
+## Session 2 — Day 2, part 1 (2026-12-14, Fedora)
+
+**Done**
+- GATE 1 approved. D-06, D-08, D-09, D-11, D-14 APPROVED; D-17 CHANGED to batch size 10. settings.yaml updated (model gemini-3.8-flash, fallback groq openai/gpt-oss-120b, batch 10, gold 200 = 80/120).
+- Provider docs checked 2026-12-14: Gemini stable Flash = gemini-3.8-flash / 3.6-flash; free-tier limits only in AI Studio; Groq's published table is Developer-plan limits, so free limits must come from the console. Gemini 3.6+ ignores temperature → D-22 PROPOSED.
+- `make reading-pack` → docs/reading_pack.md (100 narratives); `make gold-sample` → labels/gold_candidates.csv (200: 80 dev / 120 test); 0 overlap.
+- Streamlit labelling app (`make label-app`, `ROUND=relabel` for the blind re-label); headless AppTest run: no pre-selection, save + advance OK.
+- Tests: 20 passed (sampling + gold store added). Ruff clean.
+
+**Waiting on Minhaj (HUMAN)**
+- Read docs/reading_pack.md and write a "why it happened" note under each narrative.
+- Decide D-22.
+- Create free API keys (AI Studio without billing; Groq free plan) → .env; read current free-tier limits for gemini-3.8-flash and openai/gpt-oss-120b.
+
+**Next:** draft taxonomy from Minhaj's notes (Day 2 step 3) → approval → taxonomy/categories.yaml → Minhaj labels 200 rows. In parallel, once D-22 is decided: prompt_v1 + schema + LLM client with fake-response tests, then the smoke test (needs keys).
+
+**Files touched:** DECISIONS.md, PROGRESS.md, config/settings.yaml, Makefile, pyproject.toml, uv.lock, src/rca/{sampling,gold_store,label_app}.py, tests/{test_sampling,test_gold_store}.py, docs/{reading_pack,WALKTHROUGH}.md, labels/gold_candidates.csv.
+
 ## Session 1 — Day 1 (2026-12-14, Fedora) — GATE 1 ready for review
 
 **Done**
@@ -25,7 +43,7 @@ NEXT SESSION: Fedora
 9. Issues: 15 issues present; largest "Problem with a purchase shown on your statement" (21,781 narratives) with a rising share (fig 05); no issue appears or disappears abruptly.
 10. Nulls (narrative rows): tags and company_public_response are mostly empty; core fields complete. Consent/disputed columns are not in the archive.
 
-**Open for Minhaj (GATE 1):** confirm the scope still makes sense (benchmark the top companies + "Others", given 49 companies with ≥100 narratives).
+**GATE 1: APPROVED by Minhaj, 2026-12-14.** Scope confirmed (benchmark the top companies + "Others").
 
 **Next:** Day 2 (decisions D-06, D-08, D-09, D-11, D-14, D-17): reading pack, taxonomy from Minhaj's notes, gold sample, labelling app, prompt v1, LLM client.
 

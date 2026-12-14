@@ -55,10 +55,14 @@ product_filter:
 
 # Filled in from Day 2 onwards (D-06, D-07, D-08, D-17). Null = not decided yet.
 llm:
-  provider: null
-  model: null
-  prompt_version: null
-  batch_size: null
+  # D-06. Model IDs checked on the provider docs 2026-12-14; re-confirm in the console.
+  provider: gemini
+  model: gemini-3.8-flash
+  fallback_provider: groq
+  fallback_model: openai/gpt-oss-120b
+  prompt_version: null     # set when prompt_v1 exists
+  batch_size: 10           # D-17 (CHANGED to 10)
+  temperature: 0
   limits:                  # read from the console on the day; never from memory
     rpm: null
     rpd: null
@@ -66,7 +70,8 @@ llm:
     tpd: null
 
 sampling:
-  gold_size: null          # D-08
-  gold_dev: null
-  gold_test: null
+  gold_size: 200           # D-08
+  gold_dev: 80
+  gold_test: 120
+  relabel_size: 30         # dev rows, blind, >= 2 days later
   reading_pack_size: 100
