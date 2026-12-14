@@ -15,7 +15,7 @@ NEXT SESSION: Fedora
 
 **Next (Fedora, after 13:30 IST = Gemini reset at 08:00 UTC):** `make classify-gold SPLIT=dev BATCH=10 RUN=dev-b10 CONFIRM=yes` resumes (70 rows, 7 requests), then `BATCH=40 RUN=dev-b40-r1` and `RUN=dev-b40-r2` (2 requests each), then `make validate SPLIT=dev BATCH=40 RUN=dev-b40-r1 VS=dev-b40-r2 VS=dev-b10` and `make validate ... RUN=dev-b10`; apply the D-17 rule; error analysis on dev. If 503s persist on a second day, stop and re-open D-07/D-06 (options: other Gemini model, wait).
 
-**HUMAN (optional):** in AI Studio, check how many gemini-3.8-flash requests Google counted today. If failed (503) attempts don't count, the guard can count only successful requests, which gives more retries per day.
+**AI Studio check (Minhaj, 2026-12-14):** 10 requests in the last hour, 19 in the last 24 h (this key is used only by this project). The last hour matches the dev run exactly (9 logged attempts + 1 interrupted), so **failed 503 / dropped attempts count against RPD**. Our log has 16 + 1 interrupted = 17, i.e. Google counted 2 more than we logged (unexplained). Fix: the client now logs an interrupted request as `Interrupted`, so the guard counts it. The guard keeps counting every attempt; a real daily 429 still stops cleanly. Retries per batch (max_retries 4 = 5 attempts) are expensive under RPD 20: consider lowering it next session if 503s continue.
 
 **Files touched:** DECISIONS.md, PROGRESS.md, Makefile, config/settings.yaml, sql/core/01_labels.sql, src/rca/{classify,validate}.py, tests/{test_classify,test_validate}.py, docs/WALKTHROUGH.md, reports/metrics/llm_runs.csv.
 

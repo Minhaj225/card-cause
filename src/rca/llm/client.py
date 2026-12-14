@@ -428,4 +428,10 @@ class LLMClient:
                 if isinstance(e, LLMError):
                     raise
                 raise LLMError(f"response is not JSON: {e}") from e
+            except KeyboardInterrupt:
+                # The request may already count at the provider (AI Studio counted an
+                # interrupted request on 2026-12-14), so it must count in our daily guard too.
+                ms = int((time.monotonic() - t0) * 1000)
+                self._log(meta, "Interrupted", Usage(), ms, "stopped by user mid-request")
+                raise
         raise AssertionError("unreachable")

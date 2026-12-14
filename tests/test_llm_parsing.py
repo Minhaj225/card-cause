@@ -275,3 +275,15 @@ def test_throttle_waits_for_rpm_window():
         th.wait(0)
         th.record(0)
     assert slept and abs(sum(slept) - 60) < 1e-6
+
+
+def test_interrupted_request_is_logged_for_the_daily_guard(tmp_path):
+    def transport(url, headers, body, timeout):
+        raise KeyboardInterrupt
+
+    cfg = {"max_output_tokens": 10, "limits": {"gemini": {"rpd": 20}}}
+    c = LLMClient("gemini", "m", cfg, transport=transport, log_path=tmp_path / "log.csv",
+                  sleep=lambda s: None, key="k")  # fmt: skip
+    with pytest.raises(KeyboardInterrupt):
+        c.complete("s", "u", {}, purpose="t", n_items=1)
+    assert c.used_last_24h() == (1, 0)
