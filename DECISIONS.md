@@ -1,0 +1,157 @@
+# DECISIONS.md — Decision register
+
+Mirrors §4 of `PLAN.html`. Every entry is **PROPOSED** until Minhaj approves it explicitly (CLAUDE.md §2.1).
+Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED` (a different option chosen).
+
+## Summary
+
+| ID | Decision | Status | Choice | Date |
+|---|---|---|---|---|
+| D-01 | Product scope | **APPROVED** | Credit card only; handle "Credit card" and legacy "Credit card or prepaid card" labels; drop prepaid sub-products. Exact labels confirmed from data. | 2026-12-14 |
+| D-02 | Date window | **APPROVED** | Aug 2024 – Jul 2026 (24 full months), exports 7–20; store 1–14 Aug 2026 (export 21) but exclude from trends. Conditional on Day-1 edge-month check. | 2026-12-14 |
+| D-03 | Data source | **APPROVED** | CFPB FOIA narratives archive ZIPs (exports 7–20 + 21 stored) as sole narrative source; live CFPB API used only for structured-field totals in the §12.3 spike check. | 2026-12-14 |
+| D-04 | Analytical store | **APPROVED** | DuckDB, single file `db/complaints.duckdb` (Python package, project-local); read CSVs directly from ZIPs, no extraction. | 2026-12-14 |
+| D-05 | Tooling | **APPROVED** | uv + pyproject.toml + uv.lock; Python pinned to 3.13 (project-local .venv); Jupyter; Ruff; pytest; Makefile. | 2026-12-14 |
+| D-06 | LLM provider and model (free tier only) | PROPOSED | — | — |
+| D-07 | Labelling scope (sized to the free quota) | PROPOSED | — | — |
+| D-08 | Gold set design | PROPOSED | — | — |
+| D-09 | Taxonomy shape | PROPOSED | — | — |
+| D-10 | Acceptance threshold | PROPOSED | — | — |
+| D-11 | Labelling tool | PROPOSED | — | — |
+| D-12 | Power BI environment and handoff | PROPOSED | — | — |
+| D-13 | Spike selection rule | PROPOSED | — | — |
+| D-14 | What gets committed | PROPOSED | — | — |
+| D-15 | Memo format | PROPOSED | — | — |
+| D-16 | Build OS | **APPROVED** | Fedora for everything except Power BI; Windows only for Day 5B and Day 6B; sync via GitHub repo (private until Day 7). | 2026-12-14 |
+| D-17 | Batch size per LLM request | PROPOSED | — | — |
+| D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
+
+---
+
+## Entries
+
+### D-01 · Product scope — APPROVED
+- **Recommended:** Credit card complaints only.
+- **Alternatives:** Checking/savings; Debt collection; Mortgage.
+- **Why / trade-off:** Matches the stakeholder brief, has rich narratives, and a manageable number of companies. CFPB product labels changed over time (older data has a combined "Credit card or prepaid card" label), so the filter must handle both labels and drop prepaid sub-products. Claude Code confirms the exact labels from the data.
+- **Needed by:** Day 1
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. Credit-card complaints only; filter handles both the current and legacy combined label and drops prepaid sub-products; exact labels to be confirmed from the first ZIP and reported back before the filter is written. Rationale: matches the stakeholder brief and the CardCause name; rich narratives; manageable issuer set for benchmarking.
+
+### D-02 · Date window — APPROVED
+- **Recommended:** Aug 2024 – Jul 2026 (24 full months). Store 1–14 Aug 2026 but exclude it from trend metrics.
+- **Alternatives:** 18 months (Feb 2025 – Jul 2026).
+- **Why / trade-off:** 24 months gives 12 months of real YoY comparison. With 18 months, YoY only covers 6 months. The cost is more rows to label (see D-07).
+- **Needed by:** Day 1
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. Window Aug 2024 – Jul 2026 (exports 7–20, 665.3 MB per server Content-Length on 2026-12-14); export 21 (1–14 Aug 2026) stored, excluded from trend metrics. Condition: Day-1 profiling checks date_received per source ZIP; if exports are split by publication date (edge spill-over or right-censoring of the last months), stop and raise a new decision (e.g. add export 6, or end the window earlier). Rationale: 12 months of real YoY comparison; labelling cost is bounded by D-07 anyway.
+
+### D-03 · Data source — APPROVED
+- **Recommended:** CFPB FOIA narratives archive ZIPs (exports 7–20 for the recommended window).
+- **Alternatives:** Third-party mirrors (e.g. Kaggle snapshots). Not recommended: unclear provenance and date coverage.
+- **Why / trade-off:** Official, public-domain, and the only official source of narratives now (§1). The format inside the ZIPs must be confirmed first.
+- **Needed by:** Day 1
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. Sole narrative source: official CFPB FOIA archive ZIPs from files.consumerfinance.gov (exports 7–20; 21 stored, excluded from trends). Smallest ZIP (#16) inspected first and schema confirmed with Minhaj before ingest code. Addition: live CFPB complaint API (free, no key) used once on Day 4 for structured-field monthly totals only, for the §12.3 'spike present in all complaints' artifact check. Rationale: official, public-domain provenance; API cross-check makes the spike finding defensible.
+
+### D-04 · Analytical store — APPROVED
+- **Recommended:** DuckDB (single file `db/complaints.duckdb`).
+- **Alternatives:** PostgreSQL in Docker.
+- **Why / trade-off:** Nothing to set up, reads CSV/ZIP/Parquet directly, fast window functions, and exports Parquet for Power BI. Postgres shows ops skill but adds setup with no analytical benefit here. The SQL stays mostly portable either way.
+- **Needed by:** Day 1
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. DuckDB as a project-local Python dependency (no system install), single file `db/complaints.duckdb` (gitignored). Read source CSVs directly from the ZIPs to avoid extracting to disk (8.8 GB free on /home). Rationale: zero setup, fast window functions, native Parquet export for Power BI; SQL stays mostly portable.
+
+### D-05 · Tooling — APPROVED
+- **Recommended:** uv + pyproject.toml; Jupyter; Ruff; pytest; Makefile.
+- **Alternatives:** venv + pip + requirements.txt.
+- **Why / trade-off:** Fast, lock-file based reproducibility. A plain venv also works if uv is unavailable.
+- **Needed by:** Day 1
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. uv (0.11.28 present) with pyproject.toml + uv.lock; `.python-version` = 3.13 (system /usr/bin/python3.13, no download); project-local `.venv/` (gitignored), nothing system-wide; Ruff + pytest configured in pyproject.toml; Jupyter for read-and-plot notebooks; Makefile targets run via `uv run`. If a dependency lacks 3.13 support, stop and ask. Rationale: lock-file reproducibility, fast installs; 3.13 avoids wheel lag on 3.14.
+
+### D-06 · LLM provider and model (free tier only) — PROPOSED
+- **Recommended:** Gemini API free tier, a stable Flash (or Flash-Lite) model, with JSON-schema structured output, as the single labeller for all final labels. Groq free plan (e.g. openai/gpt-oss-120b) as a fallback and as a second opinion on the gold set. Both sit behind one provider-agnostic client.
+- **Alternatives:** Groq as primary (tight token limits); local model through Ollama on Fedora (no quotas, but slow on a laptop CPU and usually less accurate); Gemini Flash-Lite vs Flash (higher limits vs better accuracy, which the dev split decides).
+- **Why / trade-off:** Gemini's free tier is likely to allow the most complaints per day. Groq's 200K tokens/day is enough for gold-set runs. Free-tier data may be used by the provider, which is fine for public CFPB text. Confirm model IDs and read the limits in AI Studio / the Groq console on the day.
+- **Needed by:** Day 2
+- **Outcome:** —
+
+### D-07 · Labelling scope (sized to the free quota) — PROPOSED
+- **Recommended:** On Day 3, measure tokens per batched request and read the current daily limits. Then label a simple random sample with one sampling fraction f, sized to fit in ≤ 4 days of free quota (expected a few thousand rows; never less than ~3,000 without asking). Weight counts by 1/f. If the full population fits in 4 days, label everything.
+- **Alternatives:** Stratified-by-month sample; spread a full-population run over 1–2 weeks; local Ollama for the bulk.
+- **Why / trade-off:** A uniform fraction keeps shares unbiased and makes volume scaling simple. At monthly grain, a few thousand rows give stable shares for the main root causes, while very small companies will be noisy (benchmark only the top-N companies). The 4-day cap keeps the 7-day plan realistic.
+- **Needed by:** Day 3
+- **Outcome:** —
+
+### D-08 · Gold set design — PROPOSED
+- **Recommended:** 200 rows, simple random sample from the window (seed 42), split 80 dev / 120 test. Plus 30 dev rows re-labelled blind 2+ days later to measure intra-rater κ.
+- **Alternatives:** 150 rows; stratified by CFPB issue to cover rare classes (biases headline accuracy).
+- **Why / trade-off:** A random sample keeps accuracy honest for the real class mix. The dev/test split stops the prompt from being overfitted to the reported metric. The re-label shows how consistent the human labels are, which is the ceiling for the model.
+- **Needed by:** Day 2
+- **Outcome:** —
+
+### D-09 · Taxonomy shape — PROPOSED
+- **Recommended:** One primary root cause (required) + optional secondary. 10–12 categories including "Other / insufficient information".
+- **Alternatives:** Multi-label; hierarchical (parent/child).
+- **Why / trade-off:** Single-label keeps metrics, shares and DAX simple. The secondary label keeps nuance without complicating the main analysis.
+- **Needed by:** Day 2
+- **Outcome:** —
+
+### D-10 · Acceptance threshold — PROPOSED
+- **Recommended:** Proceed if test macro-F1 ≥ 0.70 and accuracy ≥ 0.75. Otherwise allow up to 2 revision rounds on dev, then proceed and report the result honestly with the weak classes named.
+- **Alternatives:** Higher bar (0.80); no fixed bar.
+- **Why / trade-off:** A pre-registered bar stops you moving the goalposts. The threshold numbers are a judgement call for Minhaj.
+- **Needed by:** Day 3
+- **Outcome:** —
+
+### D-11 · Labelling tool — PROPOSED
+- **Recommended:** Small Streamlit app: shows one narrative, taxonomy radio buttons, secondary, notes; saves to CSV after every row; hides all model output.
+- **Alternatives:** CLI prompt loop; label in a spreadsheet.
+- **Why / trade-off:** Faster and less error-prone than a spreadsheet, and makes a good screenshot. A CLI works if Streamlit is undesirable.
+- **Needed by:** Day 2
+- **Outcome:** —
+
+### D-12 · Power BI environment and handoff — PROPOSED
+- **Recommended:** Free Power BI Desktop on Minhaj's Windows OS. Claude Code (on Fedora) exports the star schema as Parquet files and writes measures.dax, a model spec and a click-by-click build guide. Minhaj builds the .pbix. No Publish to web (it needs a paid Pro/PPU licence): ship the .pbix, screenshots and video instead.
+- **Alternatives:** Tableau Public (free and publishes publicly, but Power BI matches the target JDs better).
+- **Why / trade-off:** Power BI Desktop is Windows-only, and Claude Code cannot click through its UI. Parquet keeps types and avoids an ODBC driver for DuckDB.
+- **Needed by:** Day 5
+- **Outcome:** —
+
+### D-13 · Spike selection rule — PROPOSED
+- **Recommended:** Among full months, the largest absolute MoM increase in total complaints, with ≥ 30% relative increase as a sanity floor. If none qualifies, use the largest increase within a single root cause.
+- **Alternatives:** Largest relative increase; z-score against a rolling baseline.
+- **Why / trade-off:** Absolute change is what a complaints team must staff for. Relative change rewards tiny bases.
+- **Needed by:** Day 4
+- **Outcome:** —
+
+### D-14 · What gets committed — PROPOSED
+- **Recommended:** Commit code, SQL, prompts, taxonomy, gold set (with narratives), metrics JSON, figures and Parquet exports if < 50 MB. Never commit raw ZIPs or the DuckDB file.
+- **Alternatives:** Exclude narratives from the gold-set file (IDs only).
+- **Why / trade-off:** Narratives are public-domain per CFPB, and keeping them lets reviewers reproduce the validation. Keep the repo small.
+- **Needed by:** Day 2
+- **Outcome:** —
+
+### D-15 · Memo format — PROPOSED
+- **Recommended:** Markdown → PDF (pandoc or a simple HTML-to-PDF step), one page.
+- **Alternatives:** Word/Docs.
+- **Why / trade-off:** Version-controlled and reproducible alongside the analysis.
+- **Needed by:** Day 6
+- **Outcome:** —
+
+### D-16 · Build OS — APPROVED
+- **Choice:** Fedora for everything except Power BI; Windows only for Day 5B and Day 6B. Sync through a GitHub repo (private until Day 7). Claude Code announces every switch in advance (§2.3a).
+- **Alternatives:** Everything on Windows (no switching, but no native make or POSIX shell).
+- **Why / trade-off:** See §1B. Power BI Desktop is Windows-only, and everything else is easier on Linux.
+- **Needed by:** Day 1
+- **Outcome:** APPROVED by Minhaj, 2026-12-14 (recorded in PLAN.html §1B). Rationale: native Python/make/POSIX tooling for the build; Windows only where Power BI Desktop requires it.
+
+### D-17 · Batch size per LLM request — PROPOSED
+- **Recommended:** 15 complaints per request, shuffled, each tagged with its complaint_id. The response must be a JSON array with exactly the same IDs. Use the same batch size for validation and production.
+- **Alternatives:** 10 (safer accuracy, more requests); 20 (fewer requests, more risk of mixing items up); 1 (most accurate, burns quota).
+- **Why / trade-off:** This trades quota against per-item accuracy. Settle it on the dev split with one batch-1 vs batch-15 comparison. Keep each request under the per-minute token limit of whichever provider is in use.
+- **Needed by:** Day 2–3
+- **Outcome:** —
+
+### D-18 · Project name — APPROVED
+- **Recommended:** CardCause, subtitled "Root-Cause Analysis of CFPB Credit-Card Complaints". Repo: cardcause.
+- **Alternatives:** ComplaintLens (works for any product); RootSignal (focuses on the method).
+- **Why / trade-off:** "Card" + "Cause" names the domain and the method in one memorable word. The subtitle keeps it searchable and clear to recruiters. Check that the GitHub repo name is free before creating it.
+- **Needed by:** Day 1 (before repo creation)
+- **Outcome:** APPROVED by Minhaj, 2026-12-14. Name CardCause, subtitle "Root-Cause Analysis of CFPB Credit-Card Complaints", repo `cardcause`; local folder renamed `card-cause` → `cardcause`. Rationale: names domain + method in one word; fits D-01 if it stays credit-card only. GitHub name availability to be checked before repo creation.

@@ -1,0 +1,69 @@
+# CardCause — project configuration (PLAN §2.4). Code reads this via src/rca/config.py.
+# Nothing here is a free-tier limit from memory: LLM limits stay null until Minhaj
+# reads them from AI Studio / the Groq console (PLAN §2.2).
+
+project:
+  name: CardCause
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  manifest: data/raw/MANIFEST.csv
+  db: db/complaints.duckdb
+  sql_dir: sql
+  metrics_dir: reports/metrics
+  figures_dir: reports/figures
+
+# D-03: CFPB FOIA narratives archive. D-02: exports 7–20 form the window; 21 is stored
+# but excluded from trends.
+source:
+  archive_page: https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/
+  base_url: https://files.consumerfinance.gov/f/documents
+  exports:
+    7: CCDB_Export_7_August_2024_through_October_2024.zip
+    8: CCDB_Export_8_November_2024_through_December_2024.zip
+    9: CCDB_Export_9_January_2025_through_February_2025.zip
+    10: CCDB_Export_10_March_2025_through_April_2025.zip
+    11: CCDB_Export_11_May_2025_through_June_2025.zip
+    12: CCDB_Export_12_July_2025_through_August_2025.zip
+    13: CCDB_Export_13_September_2025_through_October_2025.zip
+    14: CCDB_Export_14_November_2025_through_December_2025.zip
+    15: CCDB_Export_15_January_2026_through_February_2026.zip
+    16: CCDB_Export_16_March_2026.zip
+    17: CCDB_Export_17_April_2026.zip
+    18: CCDB_Export_18_May_2026.zip
+    19: CCDB_Export_19_June_2026.zip
+    20: CCDB_Export_20_July_2026.zip
+    21: CCDB_Export_21_August_2026.zip
+
+# D-02: analysis window (trend months). Rows after window_end are stored, flagged,
+# and excluded from trends.
+window:
+  start: 2024-08-01
+  end: 2026-07-31          # last full month = Jul 2026
+  stored_until: 2026-08-14 # export 21, partial month
+
+# D-01: credit card only. Exact labels are filled in from the data after the Day-1
+# schema check (do not guess them).
+product_filter:
+  products: []             # [TBD: confirmed from export #16 inspection]
+  exclude_sub_products: [] # [TBD: prepaid sub-products, confirmed from data]
+
+# Filled in from Day 2 onwards (D-06, D-07, D-08, D-17). Null = not decided yet.
+llm:
+  provider: null
+  model: null
+  prompt_version: null
+  batch_size: null
+  limits:                  # read from the console on the day; never from memory
+    rpm: null
+    rpd: null
+    tpm: null
+    tpd: null
+
+sampling:
+  gold_size: null          # D-08
+  gold_dev: null
+  gold_test: null
+  reading_pack_size: 100

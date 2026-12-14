@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAN — Consumer Complaint Root-Cause Analysis</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#ffffff; --ink:#1d1d1b; --muted:#5f5e58; --line:#e4e1d8;
+    --accent:#1f5f8b; --accent-soft:#e7f0f7; --warn:#9a4b00; --warn-soft:#fff3e3;
+    --ok:#2f6b3a; --ok-soft:#e9f4ea; --stop:#8b1f2a; --stop-soft:#fbeaec;
+    --code:#f3f1ec; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+  .layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+  nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:22px 18px;background:#f5f3ee}
+  nav .brand{font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:4px}
+  nav .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+  nav a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:4px 8px;border-radius:6px}
+  nav a:hover{background:var(--accent-soft);color:var(--accent)}
+  nav .grp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 8px 4px}
+  main{padding:40px 56px 120px;max-width:1100px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  h2{font-size:22px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:28px 0 8px}
+  h4{font-size:15px;margin:20px 0 6px}
+  p{margin:8px 0 12px}
+  .lede{color:var(--muted);font-size:16px;max-width:780px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+  .pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #cfe0ec}
+  table{border-collapse:collapse;width:100%;margin:10px 0 18px;background:var(--panel);font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:#f1efe9;font-weight:600}
+  code{font-family:var(--mono);font-size:13px;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:12.8px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;white-space:pre}
+  pre code{background:none;padding:0}
+  .callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+  .callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+  .callout.stop{border-color:var(--stop);background:var(--stop-soft)}
+  .callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .callout strong:first-child{display:block;margin-bottom:2px}
+  .status{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap}
+  .proposed{background:var(--warn-soft);color:var(--warn);border:1px solid #f0d2a8}
+  .gate{background:var(--stop-soft);color:var(--stop);border:1px solid #efc6cb}
+  .tag{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:4px;background:#efede6;color:var(--muted)}
+  .human{background:#f3e8fb;color:#5b2a86}
+  .cc{background:var(--accent-soft);color:var(--accent)}
+  ul,ol{padding-left:22px} li{margin:3px 0}
+  .day{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;margin:18px 0}
+  .day h3{margin-top:16px}
+  .copywrap{position:relative}
+  .copybtn{position:absolute;top:8px;right:8px;font:600 12px/1 inherit;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .copybtn:hover{background:var(--accent-soft)}
+  .small{font-size:13px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}nav{position:static;height:auto}main{padding:24px}.grid2{grid-template-columns:1fr}}
+  @media print{nav{display:none}.layout{display:block}.copybtn{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">PLAN.html</div>
+  <div class="sub">CardCause (name pending D-18) · v1.2 · 2026-12-14</div>
+  <div class="grp">Start here</div>
+  <a href="#overview">0. Overview</a>
+  <a href="#critical">1. Critical data finding</a>
+  <a href="#free">1A. Zero-cost stack</a>
+  <a href="#os">1B. Where to build (OS)</a>
+  <a href="#cc-rules">2. Instructions to Claude Code</a>
+  <a href="#startup">3. Startup prompt</a>
+  <div class="grp">Design</div>
+  <a href="#decisions">4. Decision register</a>
+  <a href="#architecture">5. Architecture &amp; pipeline</a>
+  <a href="#repo">6. Repository layout</a>
+  <a href="#data">7. Data spec</a>
+  <a href="#schema">8. Database schema</a>
+  <div class="grp">Build</div>
+  <a href="#days">9. Day-by-day build</a>
+  <a href="#llm">10. LLM labelling spec</a>
+  <a href="#validation">11. Validation protocol</a>
+  <a href="#rca">12. Spike RCA method</a>
+  <a href="#powerbi">13. Power BI spec</a>
+  <div class="grp">Deliver</div>
+  <a href="#memo">14. Decision memo</a>
+  <a href="#readme">15. README outline</a>
+  <a href="#resume">16. Resume bullets</a>
+  <a href="#quality">17. Quality gates &amp; tests</a>
+  <a href="#risks">18. Risks &amp; fallbacks</a>
+  <a href="#ethics">19. Ethics &amp; disclaimers</a>
+  <a href="#refs">20. References</a>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<section id="overview">
+<h1>Consumer Complaint Root-Cause Analysis</h1>
+<p class="lede">Baseline plan and build specification. This file is the single source of truth for the project. Claude Code reads it, works through it one gate at a time, and asks the owner (Minhaj) to approve each crucial design decision before building on it.</p>
+<div class="meta">
+  <span class="pill">Python · SQL · DuckDB</span><span class="pill">Free-tier LLM (Gemini Flash / Groq)</span><span class="pill">Power BI Desktop · DAX</span><span class="pill">₹0 budget, no subscriptions</span><span class="pill">Fedora build + Windows for Power BI</span><span class="pill">Target: Data Analyst / fresher roles</span>
+</div>
+
+<h3>One-paragraph brief (the imagined stakeholder)</h3>
+<div class="callout">
+<strong>Stakeholder: Head of Complaints, a US credit-card issuer.</strong>
+"Our complaint volume moves month to month, but the CFPB's <em>issue</em> field only tells us what the consumer ticked on a form, not why the problem happened. I need to know which <em>root causes</em> (operational failures on our side) drive complaints, which of them are growing, how we compare with peer issuers, and which root causes are tied to untimely responses. Give me three fixes I can fund next quarter, ranked, each backed by a number."
+</div>
+
+<h3>What gets built</h3>
+<table>
+<tr><th>Deliverable</th><th>Description</th></tr>
+<tr><td>Data pipeline</td><td>Ingest CFPB complaint records with narratives → DuckDB raw/staging → profiling.</td></tr>
+<tr><td>Root-cause taxonomy</td><td>10–12 categories with definitions, inclusion/exclusion rules and examples (<code>taxonomy/taxonomy.md</code>).</td></tr>
+<tr><td>Gold set</td><td>150–200 narratives <strong>hand-labelled by Minhaj</strong> (<code>labels/gold_set.csv</code>).</td></tr>
+<tr><td>LLM classifier</td><td>Temperature-0, JSON-schema-constrained prompt; versioned; results cached in a <code>labels</code> table; requests, tokens and latency logged (₹0 on free tiers).</td></tr>
+<tr><td>Validation</td><td>Accuracy, macro-F1, per-class P/R, confusion matrix, Cohen's κ, bootstrap CI on a held-out test split.</td></tr>
+<tr><td>SQL marts</td><td>Volume/share by root cause × company × month; outcomes and timeliness by root cause; spike decomposition.</td></tr>
+<tr><td>RCA notebook</td><td>Largest MoM spike decomposed to a dominant driver, with a waterfall chart and qualitative evidence.</td></tr>
+<tr><td>Power BI report</td><td>Star schema, DAX measures, three pages (Executive, Root-cause drilldown, Company benchmark).</td></tr>
+<tr><td>Decision memo</td><td>1-page PDF with 3 prioritised recommendations, each tied to a number.</td></tr>
+<tr><td>Portfolio packaging</td><td>README, screenshots, 2-minute video, resume bullets with real numbers.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="critical">
+<h2>1. Critical data finding (read before anything else)</h2>
+<div class="callout stop">
+<strong>The live CFPB database no longer publishes complaint narratives.</strong>
+On <b>14 August 2026</b> the CFPB announced it would stop publishing consumer complaint narratives and the related visualisations in the Consumer Complaint Database. The structured fields (product, issue, company, response, timeliness, etc.) are still published, but the free-text narratives that this project classifies are gone from the live CSV and API.
+</div>
+<div class="callout ok">
+<strong>The narratives are still available, in an official archive.</strong>
+The CFPB FOIA Electronic Reading Room hosts the <em>"CFPB Consumer Complaint Database Narratives Archive"</em>, covering complaints received <b>1 Dec 2011 – 14 Aug 2026</b> and split into <b>21 ZIP exports</b>. The CFPB says it treats previously published narratives as public domain for FOIA purposes. <b>This archive is the project's data source.</b>
+</div>
+<p>Consequences for the plan (already reflected throughout this file):</p>
+<ul>
+  <li><b>Data source changes</b> from "bulk CSV or API" to the archive ZIPs. The live API is optional and only used, if at all, for a structured-field cross-check.</li>
+  <li><b>Window ends in mid-August 2026.</b> August 2026 is a partial month (1–14 Aug), so it must be <b>excluded from MoM/YoY</b> or it will show a false drop.</li>
+  <li><b>The format inside the ZIPs is not documented</b> on the archive page. Claude Code must download the smallest relevant ZIP first, inspect it (file type, columns, encoding, row counts) and confirm the schema with the owner before writing the ingestion code.</li>
+  <li><b>This is a good README talking point.</b> The project uses a dataset that has since been withdrawn from the live portal, which shows the analyst checked data provenance. The README's Data section must explain this.</li>
+  <li>The CFPB's stated reason (narratives are <em>unverified, one-sided allegations</em>) belongs in <b>Limitations</b> and shapes how findings are worded (see §19).</li>
+</ul>
+<p class="small">Verified on 2026-12-14. Links are in §20. Claude Code should re-open the archive page on Day 1 to confirm the file list has not changed.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="free">
+<h2>1A. Zero-cost stack (verified 2026-12-14)</h2>
+<div class="callout stop">
+<strong>Hard constraint: this project spends ₹0.</strong>
+No subscriptions, no paid API tiers, no trials that need a card. Never link a billing account to the Google AI Studio project or the Groq organisation. On Google this matters twice: linking billing can create charges, and it also changes how your data is handled (see the Gemini row).
+</div>
+<table>
+<tr><th style="width:16%">Component</th><th style="width:34%">Free option and what was verified</th><th>Implication for this plan</th></tr>
+<tr><td><b>Data</b></td><td>The CFPB database is public open data with no key and no login. <b>But</b> the live CSV/API no longer carry narratives (§1). The FOIA narratives archive is also free.</td><td>Use the archive ZIPs (free). The live API is optional, for structured fields only.</td></tr>
+<tr><td><b>Database</b></td><td>DuckDB, PostgreSQL and Docker Engine on Linux are free and open source.</td><td>DuckDB (D-04). No Docker needed.</td></tr>
+<tr><td><b>LLM: Gemini (primary)</b></td><td>The Gemini API has a free tier with lower rate limits. Limits are per <b>project</b> (not per key), vary by model, and are shown in Google AI Studio rather than as fixed public numbers. Daily request quotas reset at midnight Pacific time (13:30 IST). On the free ("unpaid") tier, Google uses your prompts and responses to improve its products, and human reviewers may read them.</td><td>Acceptable here because the narratives are already public. Never send anything private. Read the exact model limits from AI Studio on Day 2 and put them in <code>config/settings.yaml</code>. Preview/experimental models have tighter limits, so prefer a stable Flash or Flash-Lite model.</td></tr>
+<tr><td><b>LLM: Groq (backup / cross-check)</b></td><td>Free plan, no card needed. Published sample limits for <code>openai/gpt-oss-120b</code> and <code>gpt-oss-20b</code>: <b>30 RPM, 1,000 RPD, 8K TPM, 200K TPD</b>. Limits apply per organisation, and cached tokens don't count toward them.</td><td><b>The token limits, not the request limits, are what stop you.</b> At ~6–7K tokens per batched request, 200K TPD ≈ 25–30 requests/day, and 8K TPM ≈ 1 request/minute. That's only a few hundred complaints a day per model, so Groq can't label the full population alone.</td></tr>
+<tr><td><b>Power BI</b></td><td>Power BI Desktop is free (Windows only). Creating a <b>Publish to web</b> embed code requires a Pro or PPU licence, which is paid.</td><td>Skip publishing. Ship the <code>.pbix</code>, screenshots and a 2-minute video on GitHub instead (§9, Day 6).</td></tr>
+<tr><td><b>Everything else</b></td><td>Python, uv, Jupyter, Streamlit, Ruff, pytest, pandoc, Git/GitHub public repos, OBS Studio (screen recording), YouTube unlisted / GitHub for the video.</td><td>All free.</td></tr>
+</table>
+
+<h3>Capacity planning (why the sample size changes)</h3>
+<p>Two approaches from the brief, plus two more:</p>
+<ol>
+  <li><b>Batch 10–20 complaints per request</b> instead of one per request (D-17). The taxonomy prompt (~1–2K tokens) is then paid once per batch instead of once per complaint, roughly a 3–5× token saving.</li>
+  <li><b>Spread labelling over several days.</b> The runner stops cleanly when the daily quota runs out and resumes from the cache the next day.</li>
+  <li><b>Size the labelling sample to the free quota (D-07).</b> 24 months of credit-card narratives is likely tens of thousands of rows, more than a few days of free quota can cover. A uniform random sample of a few thousand rows, weighted by 1/f, still gives unbiased shares and trends at monthly grain. The exact size is computed on Day 3 from <i>measured</i> tokens per complaint and the <i>actual</i> limits in your console.</li>
+  <li><b>Use one model for all final labels.</b> Mixing Gemini and Groq labels in the analysis table would make differences between models look like differences in the data. Groq is a fallback (if Gemini's free tier changes) and a second-opinion check on the gold set.</li>
+</ol>
+<div class="callout warn">
+<strong>Batching can lower accuracy. Validate the setup you will actually run.</strong>
+With 15 complaints in one request, the model can mix up items, drop one, or let one narrative influence the label of the next. So:
+<ul>
+<li>every item carries its <code>complaint_id</code>, and the response must return exactly the same set of IDs;</li>
+<li>items are shuffled within each batch;</li>
+<li>the gold-set validation runs with <b>the same batch size</b> as production.</li>
+</ul>
+Also run the 80 dev rows at batch size 1 versus 15 once, and record the difference in <code>what_didnt_work.md</code>.
+</div>
+<p class="small">Free-tier limits change without notice. Claude Code reads the current numbers from the consoles on the day and never relies on the figures in this file.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="os">
+<h2>1B. Where to build: Fedora vs Windows</h2>
+<p><b>Decision D-16 (APPROVED by Minhaj, 2026-12-14): build on Fedora, and switch to Windows only for Power BI.</b></p>
+<table>
+<tr><th>Work</th><th>OS</th><th>Why</th></tr>
+<tr><td>Days 1–4 (data, labelling app, LLM, SQL, RCA), Day 6 memo, Day 7 polish</td><td><b>Fedora</b></td><td>Python, uv, DuckDB, <code>make</code>, curl and git work natively. Claude Code is most at home in a Linux shell. Long download and labelling runs are easier to leave running there.</td></tr>
+<tr><td>Day 5 (Power BI build), Day 6 screenshots and video</td><td><b>Windows</b></td><td>Power BI Desktop only runs on Windows. Nothing else is needed there.</td></tr>
+</table>
+<p><b>Handoff between the two:</b> push the repo to <b>GitHub</b> (a private repo is free and can be made public on Day 7). On Fedora, <code>make export-powerbi</code> writes the Parquet star schema into <code>powerbi/exports/</code>, which is committed (D-14). On Windows, <code>git pull</code> and open those files in Power BI Desktop. Then commit the <code>.pbix</code> and screenshots from Windows. If both OSes are on one machine (dual boot), a shared NTFS/exFAT data partition also works, but git is cleaner and leaves a history.</p>
+<h3>OS schedule, session by session</h3>
+<table>
+<tr><th>Session</th><th>OS</th><th>Switch needed?</th></tr>
+<tr><td>Day 1 – Day 4</td><td>Fedora</td><td>No</td></tr>
+<tr><td>Day 5, part A (export Parquet, write BUILD_GUIDE / measures / model spec, push)</td><td>Fedora</td><td>No. Run that day's labelling run first.</td></tr>
+<tr><td>Day 5, part B (build the .pbix, reconcile, push)</td><td><b>Windows</b></td><td><b>Yes: Fedora → Windows</b></td></tr>
+<tr><td>Day 6, part A (final marts/RCA/export, memo)</td><td>Fedora</td><td><b>Yes: Windows → Fedora</b></td></tr>
+<tr><td>Day 6, part B (refresh .pbix, screenshots, video, push)</td><td><b>Windows</b></td><td><b>Yes: Fedora → Windows</b></td></tr>
+<tr><td>Day 7 (polish, README, interview prep, go public)</td><td>Fedora</td><td><b>Yes: Windows → Fedora</b></td></tr>
+</table>
+<p class="small">Windows sessions are hands-on Power BI work driven by <code>BUILD_GUIDE.md</code>, so Claude Code doesn't need to run on Windows. Note any problem in <code>powerbi/WINDOWS_NOTES.md</code>, push it, and Claude Code fixes it in the next Fedora session.</p>
+<p><b>Alternative considered: everything on Windows.</b> This is workable (Claude Code, Python and uv run on Windows), and it means no rebooting. But <code>make</code> is not built in (use a <code>tasks.py</code> runner or <code>just</code> instead), paths and line endings need care, and the plan's shell commands assume a POSIX shell. Choose this only if switching OS is a real hassle.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="cc-rules">
+<h2>2. Instructions to Claude Code</h2>
+<p>These rules apply for the whole build. On Day 1 Claude Code copies them, unchanged, into <code>CLAUDE.md</code> at the repo root.</p>
+
+<h3>2.1 Working agreement: approval gates</h3>
+<div class="callout warn">
+<strong>Minhaj approves every crucial design decision before it is final.</strong>
+Every entry in the <a href="#decisions">Decision register (§4)</a> starts as <span class="status proposed">PROPOSED</span>. Before you build anything that depends on a decision:
+<ol>
+  <li>Present the decision: the recommended option, the alternatives, the trade-off in 2–4 lines, and what changes downstream.</li>
+  <li>Wait for an explicit answer. Do not treat silence as approval.</li>
+  <li>Record the outcome in <code>DECISIONS.md</code> (ID, choice, date, one-line rationale, status <code>APPROVED</code> / <code>CHANGED</code>).</li>
+  <li>If, during the build, you find that you need a new crucial decision that is not in §4, stop, add it as <code>D-xx</code> with status PROPOSED and ask. Crucial means it affects the data scope, metrics, labels, schema, cost, or anything that appears in the README, dashboard or memo.</li>
+</ol>
+Small implementation details (variable names, helper functions, plot styling) do not need approval. Mention them in the end-of-day summary.
+</div>
+
+<h3>2.2 Hard rules</h3>
+<table>
+<tr><th style="width:34%">Rule</th><th>Why / how</th></tr>
+<tr><td><b>Never invent, estimate or round up a number</b> in the README, memo, dashboard text or resume bullets.</td><td>Every figure must come from a file the pipeline produced (<code>reports/metrics/*.json</code>, mart tables). Cite the source file next to each number in a draft. If a number does not exist yet, leave <code>[TBD: source]</code>.</td></tr>
+<tr><td><b>Never create gold labels yourself.</b></td><td>The gold set must be Minhaj's own judgement. You build the labelling tool and the sampling, and Minhaj labels. Do not pre-fill, suggest or "assist" a label inside the tool. You may compute statistics on finished labels.</td></tr>
+<tr><td><b>Never show test-split gold rows to the prompt</b> (as few-shot examples or as hints).</td><td>That would leak the answers. Few-shot examples, if used, come only from the dev split or from hand-written synthetic examples.</td></tr>
+<tr><td><b>Look at test-split metrics only once per prompt version, and finalise using the dev split.</b></td><td>Iterate on dev. Run on test once you are freezing a version. Log every test run in <code>reports/metrics/test_runs.jsonl</code> so the number of looks is visible.</td></tr>
+<tr><td><b>Never call the LLM from the dashboard</b> or from the marts.</td><td>Labels are computed once, cached in <code>labels</code>, and everything downstream reads the table.</td></tr>
+<tr><td><b>Use free tiers only. Never spend money.</b></td><td>Never suggest or perform anything that links billing, starts a paid plan or trial, or needs a card. Have no paid fallback in code. If the free quota runs out, the runner stops and resumes after the reset. If a free tier disappears, stop and ask (see §18).</td></tr>
+<tr><td><b>Show a quota estimate before any LLM run of more than 50 rows</b> and wait for a "go".</td><td>Estimate = rows ÷ batch size → requests; requests × measured tokens per request → tokens. Compare these with the <i>current</i> RPM/RPD/TPM/TPD that Minhaj reads from AI Studio / the Groq console and enters in <code>config/settings.yaml</code>. Report how many days it needs. Never use limits from memory or from this file.</td></tr>
+<tr><td><b>Keep secrets out of git.</b></td><td>API keys go only in <code>.env</code>. Commit <code>.env.example</code>. Add <code>data/</code>, <code>*.duckdb</code> and <code>.env</code> to <code>.gitignore</code> before the first commit.</td></tr>
+<tr><td><b>Make every step reproducible.</b></td><td>Each step is a script or <code>make</code> target that runs end to end on a clean checkout. Notebooks only read tables and plot. Heavy logic lives in <code>src/</code>.</td></tr>
+<tr><td><b>Make every step idempotent and resumable.</b></td><td>Downloads resume. LLM labelling skips rows already in <code>labels</code> for the same <code>(complaint_id, prompt_version, model)</code>.</td></tr>
+<tr><td><b>Explain as you go.</b></td><td>Minhaj must be able to explain every file in an interview. For each module, add a short entry to <code>docs/WALKTHROUGH.md</code>: what it does, the key design choice, and one likely interview question with its answer.</td></tr>
+<tr><td><b>Ask before any git push, repo creation, or publishing.</b></td><td>Local commits are fine. Commit at the end of each gate with a clear message.</td></tr>
+<tr><td><b>Don't hard-code model names or rate limits.</b></td><td>The model ID and limits come from <code>config/settings.yaml</code> / <code>.env</code>. Confirm the current free-tier model IDs with the provider's docs/console when you set them up. Prefer stable models over preview ones.</td></tr>
+<tr><td><b>Send only public data to free-tier LLMs.</b></td><td>Free-tier prompts may be used by the provider and read by human reviewers. Send only the CFPB narrative, its ID, product/issue context and the taxonomy. Never send file paths, env values or anything personal.</td></tr>
+</table>
+
+<h3>2.3 Cadence</h3>
+<ul>
+  <li>Work <b>one day-block at a time</b> (§9). At the start of each block, list the decisions it depends on and confirm they are approved.</li>
+  <li>At the end of each block: run the tests, update <code>PROGRESS.md</code> (done / blocked / next, with files touched), make a local commit, and give Minhaj a ≤10-line summary plus a list of anything he must do by hand.</li>
+  <li>Tasks marked <span class="tag human">HUMAN</span> are for Minhaj (reading, labelling, Power BI clicks, recording the video). Prepare everything he needs, then pause.</li>
+  <li>If a step fails twice for the same reason, stop and report. Don't keep trying variations.</li>
+</ul>
+
+<h3>2.3a OS switch notices (D-16: Fedora for the build, Windows only for Power BI)</h3>
+<div class="callout warn">
+<strong>Tell Minhaj in advance whenever the next session needs a different OS.</strong>
+<ol>
+  <li><b>Every end-of-session summary ends with this line:</b> <code>NEXT SESSION: Fedora</code> or <code>NEXT SESSION: ⚠ SWITCH TO WINDOWS</code> (or <code>⚠ SWITCH BACK TO FEDORA</code>). Also write it at the top of <code>PROGRESS.md</code>.</li>
+  <li><b>Give a heads-up one session ahead.</b> At the end of Day 4, warn that Day 5 starts on Fedora and switches to Windows partway through. Repeat the warning at the start of Day 5 and before Day 6.</li>
+  <li><b>Before any switch to Windows</b>, finish and confirm all of these:
+    <ul>
+      <li>that day's <code>make classify-all</code> run is done (labelling only runs on Fedora);</li>
+      <li>tests pass, everything is committed, and it's pushed to GitHub (with Minhaj's OK);</li>
+      <li>a short <b>Windows checklist</b> is printed: what to pull, which files to open, which steps of <code>BUILD_GUIDE.md</code> to do, what to commit and push back, and when to come back to Fedora.</li>
+    </ul></li>
+  <li><b>On returning to Fedora</b>, start with <code>git pull</code>, read <code>powerbi/WINDOWS_NOTES.md</code>, and fix anything reported there before continuing.</li>
+  <li>Never move a Fedora-only task (downloads, LLM labelling, SQL builds) into a Windows session, and never schedule an extra switch without saying so.</li>
+</ol>
+The schedule is in §1B.
+</div>
+
+<h3>2.4 Engineering conventions</h3>
+<ul>
+  <li>Python ≥ 3.11. Type hints on public functions. Ruff for lint and format. pytest for tests.</li>
+  <li>SQL lives in <code>.sql</code> files under <code>sql/</code>, executed by a small runner, not as inline strings scattered through the Python.</li>
+  <li>Logging with the standard <code>logging</code> module, not prints, in <code>src/</code>.</li>
+  <li>Configuration in <code>config/settings.yaml</code> (product filter, date window, paths, model, prompt version, sample sizes, seed = 42).</li>
+  <li>Figures saved to <code>reports/figures/</code> as PNG (and SVG where useful), named <code>NN_description.png</code>.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="startup">
+<h2>3. Startup prompt (paste into Claude Code)</h2>
+<p>Put <code>PLAN.html</code> in an empty project folder, open a terminal there, start Claude Code, and paste:</p>
+<div class="copywrap">
+<button class="copybtn" data-target="startup-text">Copy</button>
+<pre id="startup-text">You are building the project specified in ./PLAN.html. It is the single source of truth. Read it fully before doing anything.
+
+Your first session covers only the following. Stop after step 6 and wait for me.
+
+1. Read PLAN.html end to end. Then reply with:
+   a) a 10-line summary of the project in your own words,
+   b) any contradictions, gaps or risks you see in the plan,
+   c) the questions you need answered before Day 1 can start.
+2. Create CLAUDE.md at the repo root. Copy section 2 ("Instructions to Claude Code") into it unchanged, and add a pointer to PLAN.html. Follow CLAUDE.md for the rest of the project.
+3. Create DECISIONS.md with every entry from section 4 (Decision register), all with status PROPOSED except D-16 (APPROVED).
+4. D-16 is already APPROVED (Fedora for the build, Windows only for Power BI). Record it as such. Then walk me through D-18 (project name) and D-01 to D-05, ONE AT A TIME. For each one: your recommendation, the alternatives, the trade-off, and what it changes downstream. Wait for my answer, then record it in DECISIONS.md before moving to the next.
+5. Check my environment and report: OS (I plan to build on Fedora and use Windows only for Power BI, see section 1B), Python version, whether uv/pip, git, make and curl are available, and free disk space. Don't install anything system-wide without asking. If something is missing, give me the dnf command and let me run it.
+6. Re-open the CFPB narratives archive page (link in section 20) and confirm that the ZIP list matches section 7.2. Do not download anything yet. Tell me which ZIPs the approved window needs and their sizes, if the server reports them.
+
+Rules that apply from the very first message:
+- Don't invent numbers.
+- Don't create gold labels.
+- This project costs ₹0. Use free tiers only. Never link billing, start a trial, or add a paid fallback.
+- Don't run any LLM job over 50 rows without showing me a quota estimate (requests, tokens, days needed) and getting a "go".
+- Send only public CFPB data to free-tier LLMs.
+- Don't git push or publish anything without asking.
+- Every crucial decision needs my explicit approval.
+- End every session with "NEXT SESSION: Fedora" or "NEXT SESSION: ⚠ SWITCH TO WINDOWS / FEDORA", and warn me one session ahead of any switch (section 2.3a).</pre>
+</div>
+<p class="small">For later sessions, a short resume prompt: <code>Read CLAUDE.md, PROGRESS.md and DECISIONS.md, then continue PLAN.html from the next unfinished day-block. Start by listing the decisions that block depends on, and confirm which OS this session needs.</code></p>
+</section>
+
+<!-- ============================================================ -->
+<section id="decisions">
+<h2>4. Decision register</h2>
+<p>All entries are <span class="status proposed">PROPOSED</span> until Minhaj approves them. The recommendations are the planner's defaults, with reasons, not final choices. Claude Code mirrors this table in <code>DECISIONS.md</code> and updates the status there.</p>
+<table>
+<tr><th>ID</th><th>Decision</th><th>Recommended</th><th>Alternatives</th><th>Why / trade-off</th><th>Needed by</th></tr>
+<tr><td>D-01</td><td>Product scope</td><td><b>Credit card</b> complaints only.</td><td>Checking/savings; Debt collection; Mortgage.</td><td>Matches the stakeholder brief, has rich narratives, and a manageable number of companies. CFPB product labels changed over time (older data has a combined "Credit card or prepaid card" label), so the filter must handle both labels and drop prepaid sub-products. Claude Code confirms the exact labels from the data.</td><td>Day 1</td></tr>
+<tr><td>D-02</td><td>Date window</td><td><b>Aug 2024 – Jul 2026</b> (24 full months). Store 1–14 Aug 2026 but exclude it from trend metrics.</td><td>18 months (Feb 2025 – Jul 2026).</td><td>24 months gives 12 months of real YoY comparison. With 18 months, YoY only covers 6 months. The cost is more rows to label (see D-07).</td><td>Day 1</td></tr>
+<tr><td>D-03</td><td>Data source</td><td><b>CFPB FOIA narratives archive ZIPs</b> (exports 7–20 for the recommended window).</td><td>Third-party mirrors (e.g. Kaggle snapshots). Not recommended: unclear provenance and date coverage.</td><td>Official, public-domain, and the only official source of narratives now (§1). The format inside the ZIPs must be confirmed first.</td><td>Day 1</td></tr>
+<tr><td>D-04</td><td>Analytical store</td><td><b>DuckDB</b> (single file <code>db/complaints.duckdb</code>).</td><td>PostgreSQL in Docker.</td><td>Nothing to set up, reads CSV/ZIP/Parquet directly, fast window functions, and exports Parquet for Power BI. Postgres shows ops skill but adds setup with no analytical benefit here. The SQL stays mostly portable either way.</td><td>Day 1</td></tr>
+<tr><td>D-05</td><td>Tooling</td><td><b>uv</b> + <code>pyproject.toml</code>; Jupyter; Ruff; pytest; Makefile.</td><td>venv + pip + requirements.txt.</td><td>Fast, lock-file based reproducibility. A plain venv also works if uv is unavailable.</td><td>Day 1</td></tr>
+<tr><td>D-06</td><td>LLM provider and model (free tier only)</td><td><b>Gemini API free tier, a stable Flash (or Flash-Lite) model</b>, with JSON-schema structured output, as the single labeller for all final labels. <b>Groq free plan</b> (e.g. <code>openai/gpt-oss-120b</code>) as a fallback and as a second opinion on the gold set. Both sit behind one provider-agnostic client.</td><td>Groq as primary (tight token limits); local model through Ollama on Fedora (no quotas, but slow on a laptop CPU and usually less accurate); Gemini Flash-Lite vs Flash (higher limits vs better accuracy, which the dev split decides).</td><td>Gemini's free tier is likely to allow the most complaints per day. Groq's 200K tokens/day is enough for gold-set runs. Free-tier data may be used by the provider, which is fine for public CFPB text. Confirm model IDs and read the limits in AI Studio / the Groq console on the day.</td><td>Day 2</td></tr>
+<tr><td>D-07</td><td>Labelling scope (sized to the free quota)</td><td>On Day 3, measure tokens per batched request and read the current daily limits. Then label a <b>simple random sample with one sampling fraction f</b>, sized to fit in <b>≤ 4 days</b> of free quota (expected a few thousand rows; never less than ~3,000 without asking). Weight counts by 1/f. If the full population fits in 4 days, label everything.</td><td>Stratified-by-month sample; spread a full-population run over 1–2 weeks; local Ollama for the bulk.</td><td>A uniform fraction keeps shares unbiased and makes volume scaling simple. At monthly grain, a few thousand rows give stable shares for the main root causes, while very small companies will be noisy (benchmark only the top-N companies). The 4-day cap keeps the 7-day plan realistic.</td><td>Day 3</td></tr>
+<tr><td>D-08</td><td>Gold set design</td><td><b>200 rows, simple random sample</b> from the window (seed 42), split <b>80 dev / 120 test</b>. Plus 30 dev rows re-labelled blind 2+ days later to measure intra-rater κ.</td><td>150 rows; stratified by CFPB issue to cover rare classes (biases headline accuracy).</td><td>A random sample keeps accuracy honest for the real class mix. The dev/test split stops the prompt from being overfitted to the reported metric. The re-label shows how consistent the human labels are, which is the ceiling for the model.</td><td>Day 2</td></tr>
+<tr><td>D-09</td><td>Taxonomy shape</td><td><b>One primary root cause</b> (required) + optional secondary. 10–12 categories including <b>"Other / insufficient information"</b>.</td><td>Multi-label; hierarchical (parent/child).</td><td>Single-label keeps metrics, shares and DAX simple. The secondary label keeps nuance without complicating the main analysis.</td><td>Day 2</td></tr>
+<tr><td>D-10</td><td>Acceptance threshold</td><td>Proceed if <b>test macro-F1 ≥ 0.70 and accuracy ≥ 0.75</b>. Otherwise allow up to 2 revision rounds on dev, then proceed and report the result honestly with the weak classes named.</td><td>Higher bar (0.80); no fixed bar.</td><td>A pre-registered bar stops you moving the goalposts. The threshold numbers are a judgement call for Minhaj.</td><td>Day 3</td></tr>
+<tr><td>D-11</td><td>Labelling tool</td><td><b>Small Streamlit app</b>: shows one narrative, taxonomy radio buttons, secondary, notes; saves to CSV after every row; hides all model output.</td><td>CLI prompt loop; label in a spreadsheet.</td><td>Faster and less error-prone than a spreadsheet, and makes a good screenshot. A CLI works if Streamlit is undesirable.</td><td>Day 2</td></tr>
+<tr><td>D-12</td><td>Power BI environment and handoff</td><td><b>Free Power BI Desktop on Minhaj's Windows OS</b>. Claude Code (on Fedora) exports the star schema as <b>Parquet</b> files and writes <code>measures.dax</code>, a model spec and a click-by-click build guide. Minhaj builds the .pbix. <b>No Publish to web</b> (it needs a paid Pro/PPU licence): ship the .pbix, screenshots and video instead.</td><td>Tableau Public (free and publishes publicly, but Power BI matches the target JDs better).</td><td>Power BI Desktop is Windows-only, and Claude Code cannot click through its UI. Parquet keeps types and avoids an ODBC driver for DuckDB.</td><td>Day 5</td></tr>
+<tr><td>D-13</td><td>Spike selection rule</td><td>Among full months, the <b>largest absolute MoM increase in total complaints</b>, with ≥ 30% relative increase as a sanity floor. If none qualifies, use the largest increase within a single root cause.</td><td>Largest relative increase; z-score against a rolling baseline.</td><td>Absolute change is what a complaints team must staff for. Relative change rewards tiny bases.</td><td>Day 4</td></tr>
+<tr><td>D-14</td><td>What gets committed</td><td>Commit code, SQL, prompts, taxonomy, gold set (with narratives), metrics JSON, figures and Parquet exports if &lt; 50 MB. <b>Never commit</b> raw ZIPs or the DuckDB file.</td><td>Exclude narratives from the gold-set file (IDs only).</td><td>Narratives are public-domain per CFPB, and keeping them lets reviewers reproduce the validation. Keep the repo small.</td><td>Day 2</td></tr>
+<tr><td>D-15</td><td>Memo format</td><td><b>Markdown → PDF</b> (pandoc or a simple HTML-to-PDF step), one page.</td><td>Word/Docs.</td><td>Version-controlled and reproducible alongside the analysis.</td><td>Day 6</td></tr>
+<tr><td>D-16 <span class="status" style="background:var(--ok-soft);color:var(--ok);border:1px solid #bfdcc3">APPROVED</span></td><td>Build OS</td><td><b>Fedora for everything except Power BI; Windows only for Day 5B and Day 6B.</b> Sync through a GitHub repo (private until Day 7). Claude Code announces every switch in advance (§2.3a).</td><td>Everything on Windows (no switching, but no native <code>make</code> or POSIX shell).</td><td>See §1B. Power BI Desktop is Windows-only, and everything else is easier on Linux.</td><td>Day 1</td></tr>
+<tr><td>D-17</td><td>Batch size per LLM request</td><td><b>15 complaints per request</b>, shuffled, each tagged with its complaint_id. The response must be a JSON array with exactly the same IDs. Use the same batch size for validation and production.</td><td>10 (safer accuracy, more requests); 20 (fewer requests, more risk of mixing items up); 1 (most accurate, burns quota).</td><td>This trades quota against per-item accuracy. Settle it on the dev split with one batch-1 vs batch-15 comparison. Keep each request under the per-minute token limit of whichever provider is in use.</td><td>Day 2–3</td></tr>
+<tr><td>D-18</td><td>Project name</td><td><b>CardCause</b>, subtitled "Root-Cause Analysis of CFPB Credit-Card Complaints". Repo: <code>cardcause</code>.</td><td><b>ComplaintLens</b> (works for any product); <b>RootSignal</b> (focuses on the method).</td><td>"Card" + "Cause" names the domain and the method in one memorable word. The subtitle keeps it searchable and clear to recruiters. Check that the GitHub repo name is free before creating it.</td><td>Day 1 (before repo creation)</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="architecture">
+<h2>5. Architecture and pipeline</h2>
+<pre>
+ CFPB FOIA narratives archive (ZIP exports 7–20)
+          │  make download   (resumable, checksum log)
+          ▼
+ data/raw/*.zip ──► make ingest ──► DuckDB: raw.complaints  (all columns, as-is, + source_file)
+                                         │
+                                         ▼  sql/staging/*.sql
+                                  stg.complaints  (typed, filtered to product + window,
+                                                   has_narrative flag, cleaned company names)
+                                         │
+             ┌───────────────────────────┼─────────────────────────────┐
+             ▼                           ▼                             ▼
+   make profile                 make gold-sample               make sample-population
+   notebooks/01_profiling      labels/gold_candidates.csv      stg.labelling_frame (D-07)
+                                         │ HUMAN: Streamlit labelling
+                                         ▼
+                                labels/gold_set.csv (dev/test)
+                                         │
+                prompts/prompt_vN.txt + prompts/schema.json + taxonomy/taxonomy.md
+                                         │
+                                         ▼  make classify-gold / make validate
+                               reports/metrics/validation_vN.json + confusion matrix
+                                         │  (approved prompt version frozen)
+                                         ▼  make classify-all  (quota estimate → "go"; multi-day, resumable)
+                                  core.labels  (cached, keyed by id+prompt_version+model)
+                                         │
+                                         ▼  sql/marts/*.sql
+          mart.monthly_root_cause · mart.company_root_cause · mart.outcomes_root_cause
+          mart.spike_decomposition · star schema (fact_complaint + dims)
+                     │                                   │
+                     ▼                                   ▼
+        notebooks/03_rca.ipynb (waterfall)     make export-powerbi → powerbi/exports/*.parquet
+                     │                                   │  HUMAN: build .pbix from guide
+                     ▼                                   ▼
+             reports/memo.md → memo.pdf         powerbi/complaints_rca.pbix + screenshots
+</pre>
+
+<h3>5.1 Make targets</h3>
+<table>
+<tr><th>Target</th><th>Does</th></tr>
+<tr><td><code>make setup</code></td><td>Create env, install deps, copy <code>.env.example</code> → <code>.env</code> if missing, create folders.</td></tr>
+<tr><td><code>make download</code></td><td>Download the archive ZIPs for the approved window into <code>data/raw/</code> (resumable). Log file sizes and SHA-256 to <code>data/raw/MANIFEST.csv</code>.</td></tr>
+<tr><td><code>make ingest</code></td><td>Load the ZIPs into <code>raw.complaints</code>, then build <code>stg.complaints</code>.</td></tr>
+<tr><td><code>make profile</code></td><td>Write <code>reports/metrics/profile.json</code>, then execute the profiling notebook.</td></tr>
+<tr><td><code>make gold-sample</code></td><td>Draw 200 random rows (seed 42) with narratives, assign the dev/test split, and write <code>labels/gold_candidates.csv</code>.</td></tr>
+<tr><td><code>make label-app</code></td><td>Start the Streamlit labelling app.</td></tr>
+<tr><td><code>make classify-gold PROMPT=vN SPLIT=dev</code></td><td>Run the LLM on the gold split (cached).</td></tr>
+<tr><td><code>make validate PROMPT=vN SPLIT=dev|test</code></td><td>Compute metrics and plots. Test runs are appended to <code>test_runs.jsonl</code>.</td></tr>
+<tr><td><code>make estimate-quota</code></td><td>Print rows, batch size, requests, measured tokens per request, the configured free-tier limits, and the days needed.</td></tr>
+<tr><td><code>make classify-all</code></td><td>Label the labelling frame in batches. Requires <code>CONFIRM=yes</code>. Throttles to the RPM/TPM limits, stops cleanly when the daily quota is used up, and resumes from the cache on the next run.</td></tr>
+<tr><td><code>make label-status</code></td><td>Show labelled / remaining / failed counts and today's quota used.</td></tr>
+<tr><td><code>make marts</code></td><td>Build all mart tables and the star schema.</td></tr>
+<tr><td><code>make rca</code></td><td>Run the spike decomposition and execute the RCA notebook.</td></tr>
+<tr><td><code>make export-powerbi</code></td><td>Write the Parquet star schema plus a data dictionary.</td></tr>
+<tr><td><code>make memo</code></td><td>Render <code>reports/memo.md</code> → <code>memo.pdf</code>.</td></tr>
+<tr><td><code>make test</code> / <code>make lint</code></td><td>Run pytest / Ruff.</td></tr>
+<tr><td><code>make all</code></td><td>Run everything except the human steps and paid LLM calls (which reuse the cache).</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="repo">
+<h2>6. Repository layout</h2>
+<pre>
+cardcause/                     # name pending D-18
+├── PLAN.html                  # this file (source of truth)
+├── CLAUDE.md                  # copy of §2 + pointer to PLAN.html
+├── DECISIONS.md               # decision register with approval status
+├── PROGRESS.md                # end-of-day log
+├── README.md                  # portfolio README (§15)
+├── pyproject.toml / uv.lock
+├── Makefile
+├── .env.example               # GEMINI_API_KEY, GROQ_API_KEY, LLM_PROVIDER, LLM_MODEL (no billing anywhere)
+├── .gitignore                 # data/, db/*.duckdb, .env, __pycache__, .ipynb_checkpoints
+├── config/
+│   └── settings.yaml          # product filter, window, seed, sample sizes, paths, batch size, free-tier limits
+├── data/                      # (gitignored)
+│   ├── raw/                   # archive ZIPs + MANIFEST.csv
+│   └── interim/
+├── db/complaints.duckdb       # (gitignored)
+├── sql/
+│   ├── staging/01_stg_complaints.sql
+│   ├── marts/10_monthly_root_cause.sql
+│   ├── marts/11_company_root_cause.sql
+│   ├── marts/12_outcomes_root_cause.sql
+│   ├── marts/13_spike_decomposition.sql
+│   └── star/20_dim_*.sql, 21_fact_complaint.sql
+├── src/rca/
+│   ├── config.py   download.py   ingest.py   profile.py
+│   ├── sampling.py            # gold sample + population sample (D-07, D-08)
+│   ├── label_app.py           # Streamlit gold-labelling tool
+│   ├── llm/client.py          # Gemini + Groq adapters, retries, RPM/TPM throttle, daily-quota stop, token logging
+│   ├── llm/prompt.py          # loads prompt_vN + schema, builds messages
+│   ├── classify.py            # batch runner (D-17), cache, ID-set check, quota guard, evidence check
+│   ├── validate.py            # metrics, bootstrap CI, confusion matrix
+│   ├── marts.py               # SQL runner
+│   ├── spike.py               # MoM decomposition
+│   └── export_powerbi.py
+├── prompts/
+│   ├── prompt_v1.txt  prompt_v2.txt ...
+│   ├── schema.json
+│   └── CHANGELOG.md           # what changed per version and why
+├── taxonomy/taxonomy.md
+├── labels/
+│   ├── gold_candidates.csv
+│   ├── gold_set.csv
+│   └── relabel_30.csv
+├── notebooks/
+│   ├── 01_profiling.ipynb  02_validation.ipynb  03_rca.ipynb
+├── powerbi/
+│   ├── exports/*.parquet  data_dictionary.md
+│   ├── model_spec.md  measures.dax  theme.json  BUILD_GUIDE.md
+│   └── complaints_rca.pbix    # built by Minhaj
+├── reports/
+│   ├── metrics/*.json  test_runs.jsonl  llm_runs.csv
+│   ├── figures/
+│   ├── what_didnt_work.md
+│   └── memo.md / memo.pdf
+├── docs/
+│   ├── WALKTHROUGH.md         # per-file explanation + interview Q&amp;A
+│   ├── reading_pack.md        # 100 narratives for taxonomy drafting
+│   └── screenshots/
+└── tests/
+    ├── test_staging.py  test_sampling.py  test_llm_parsing.py
+    ├── test_metrics.py  test_spike.py  test_marts.py
+</pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="data">
+<h2>7. Data specification</h2>
+
+<h3>7.1 Source</h3>
+<p>The CFPB Consumer Complaint Database Narratives Archive (FOIA reading room) contains complaints received 1 Dec 2011 – 14 Aug 2026 that were previously published with narratives. It is split into 21 ZIP exports.</p>
+
+<h3>7.2 Archive files for the recommended window (D-02: Aug 2024 – Jul 2026)</h3>
+<table>
+<tr><th>#</th><th>Coverage</th><th>URL</th><th>Use</th></tr>
+<tr><td>7</td><td>Aug–Oct 2024</td><td><code>https://files.consumerfinance.gov/f/documents/CCDB_Export_7_August_2024_through_October_2024.zip</code></td><td>Window start</td></tr>
+<tr><td>8</td><td>Nov–Dec 2024</td><td><code>…/CCDB_Export_8_November_2024_through_December_2024.zip</code></td><td>✔</td></tr>
+<tr><td>9</td><td>Jan–Feb 2025</td><td><code>…/CCDB_Export_9_January_2025_through_February_2025.zip</code></td><td>✔</td></tr>
+<tr><td>10</td><td>Mar–Apr 2025</td><td><code>…/CCDB_Export_10_March_2025_through_April_2025.zip</code></td><td>✔</td></tr>
+<tr><td>11</td><td>May–Jun 2025</td><td><code>…/CCDB_Export_11_May_2025_through_June_2025.zip</code></td><td>✔</td></tr>
+<tr><td>12</td><td>Jul–Aug 2025</td><td><code>…/CCDB_Export_12_July_2025_through_August_2025.zip</code></td><td>✔</td></tr>
+<tr><td>13</td><td>Sep–Oct 2025</td><td><code>…/CCDB_Export_13_September_2025_through_October_2025.zip</code></td><td>✔</td></tr>
+<tr><td>14</td><td>Nov–Dec 2025</td><td><code>…/CCDB_Export_14_November_2025_through_December_2025.zip</code></td><td>✔</td></tr>
+<tr><td>15</td><td>Jan–Feb 2026</td><td><code>…/CCDB_Export_15_January_2026_through_February_2026.zip</code></td><td>✔</td></tr>
+<tr><td>16</td><td>Mar 2026</td><td><code>…/CCDB_Export_16_March_2026.zip</code></td><td>✔</td></tr>
+<tr><td>17</td><td>Apr 2026</td><td><code>…/CCDB_Export_17_April_2026.zip</code></td><td>✔</td></tr>
+<tr><td>18</td><td>May 2026</td><td><code>…/CCDB_Export_18_May_2026.zip</code></td><td>✔</td></tr>
+<tr><td>19</td><td>Jun 2026</td><td><code>…/CCDB_Export_19_June_2026.zip</code></td><td>✔</td></tr>
+<tr><td>20</td><td>Jul 2026</td><td><code>…/CCDB_Export_20_July_2026.zip</code></td><td>Window end</td></tr>
+<tr><td>21</td><td>Aug 2026 (to 14 Aug)</td><td><code>…/CCDB_Export_21_August_2026.zip</code></td><td>Optional; excluded from trends</td></tr>
+</table>
+<p class="small">"…" = <code>https://files.consumerfinance.gov/f/documents</code>. For the 18-month alternative, use exports 9–20 and drop January 2025.</p>
+
+<h3>7.3 Expected fields (verify against the actual files)</h3>
+<p>The live database has historically published these fields. The archive is expected to match, but <b>Claude Code must confirm the real column names on Day 1</b> and update this table in <code>docs/data_dictionary.md</code>.</p>
+<table>
+<tr><th>Field (expected)</th><th>Use in this project</th></tr>
+<tr><td>Complaint ID</td><td>Primary key; dedupe across exports</td></tr>
+<tr><td>Date received</td><td>Time axis (month grain)</td></tr>
+<tr><td>Product / Sub-product</td><td>Scope filter (D-01)</td></tr>
+<tr><td>Issue / Sub-issue</td><td>Consumer-selected category. Compared against the LLM root cause, not replaced by it.</td></tr>
+<tr><td>Consumer complaint narrative</td><td>LLM input. PII is already redacted by the CFPB as "XXXX".</td></tr>
+<tr><td>Company</td><td>Benchmark dimension; clean and standardise names</td></tr>
+<tr><td>Company public response</td><td>Optional context</td></tr>
+<tr><td>Company response to consumer</td><td>Outcome (e.g. closed with explanation / monetary relief / non-monetary relief)</td></tr>
+<tr><td>Timely response?</td><td>Timeliness KPI</td></tr>
+<tr><td>State, ZIP code, Tags, Submitted via</td><td>Optional slicers / profiling</td></tr>
+<tr><td>Date sent to company</td><td>Optional: lag analysis</td></tr>
+<tr><td>Consumer consent provided?</td><td>Should be "Consent provided" for all narrative rows. Use as a sanity check.</td></tr>
+<tr><td>Consumer disputed?</td><td>Likely empty in recent years. Profile it, then drop.</td></tr>
+</table>
+
+<h3>7.4 Profiling checklist (Day 1)</h3>
+<ul>
+  <li>Row counts per ZIP, per month, overall. Duplicate Complaint IDs across exports.</li>
+  <li>Null rate per column. Narrative coverage (% non-empty) per month and per company.</li>
+  <li>Narrative length distribution (characters and estimated tokens): p50, p90, p99, max. Decide truncation, if any (log it as a decision if needed).</li>
+  <li>Exact product / sub-product labels present, and how they changed across the window.</li>
+  <li>Company count and concentration (top-10 share). Name variants that need cleaning.</li>
+  <li>Issue distribution and how it shifts across the window (form changes can create fake trends).</li>
+  <li>Partial-month check for the first and last month.</li>
+  <li>Output: <code>reports/metrics/profile.json</code> + <code>notebooks/01_profiling.ipynb</code> + a 10-bullet summary in <code>PROGRESS.md</code>.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="schema">
+<h2>8. Database schema</h2>
+<h3>8.1 Schemas</h3>
+<p><code>raw</code> (as loaded) → <code>stg</code> (typed and filtered) → <code>core</code> (labels, gold) → <code>mart</code> (aggregates) → <code>star</code> (Power BI model).</p>
+
+<h3>8.2 Key tables</h3>
+<pre>
+stg.complaints
+  complaint_id BIGINT PK, date_received DATE, month DATE (first of month),
+  product TEXT, sub_product TEXT, issue TEXT, sub_issue TEXT,
+  narrative TEXT, has_narrative BOOLEAN, narrative_chars INT,
+  company_raw TEXT, company TEXT (cleaned), state TEXT,
+  submitted_via TEXT, company_response TEXT, timely_response BOOLEAN,
+  date_sent_to_company DATE, is_full_month BOOLEAN, source_file TEXT
+
+core.gold_labels
+  complaint_id BIGINT, split TEXT ('dev'|'test'), root_cause TEXT,
+  secondary_root_cause TEXT NULL, labeller_notes TEXT, labelled_at TIMESTAMP,
+  label_round TEXT ('primary'|'relabel')
+
+core.labels                         -- LLM cache, never recomputed silently
+  complaint_id BIGINT, prompt_version TEXT, provider TEXT, model TEXT,
+  batch_id TEXT, batch_size INT, position_in_batch INT,
+  root_cause TEXT, secondary_root_cause TEXT NULL, confidence TEXT,
+  evidence_span TEXT, evidence_found BOOLEAN, rationale TEXT,
+  request_input_tokens INT, request_output_tokens INT, latency_ms INT,   -- per batch, repeated
+  status TEXT ('ok'|'schema_error'|'missing_in_batch'|'api_error'|'blocked'), raw_response JSON,
+  created_at TIMESTAMP,
+  PRIMARY KEY (complaint_id, prompt_version, model)
+
+core.labelling_frame                -- rows chosen for full labelling (D-07)
+  complaint_id BIGINT, sample_weight DOUBLE
+
+core.labels_final (VIEW)            -- approved prompt_version + model only, status='ok'
+</pre>
+
+<h3>8.3 Star schema (for Power BI)</h3>
+<table>
+<tr><th>Table</th><th>Grain / columns</th></tr>
+<tr><td><b>fact_complaint</b></td><td>One row per labelled complaint: complaint_id, date_key, company_key, root_cause_key, product_key, issue, sub_issue, company_response, timely_response (bool), is_monetary_relief (bool), sample_weight, confidence, is_full_month.</td></tr>
+<tr><td><b>dim_date</b></td><td>Continuous calendar covering the window: date, date_key, year, month_num, month_name, year_month, month_start, is_full_month. Mark as the date table in Power BI.</td></tr>
+<tr><td><b>dim_company</b></td><td>company_key, company (cleaned), company_raw_variants, peer_group (Top-10 by volume vs Others).</td></tr>
+<tr><td><b>dim_root_cause</b></td><td>root_cause_key, root_cause, short_label, definition, sort_order, colour.</td></tr>
+<tr><td><b>dim_product</b></td><td>product_key, product, sub_product.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="days">
+<h2>9. Day-by-day build</h2>
+<p>Each block ends with a <span class="status gate">GATE</span>: a check Minhaj signs off before the next block starts. <span class="tag cc">CC</span> = Claude Code, <span class="tag human">HUMAN</span> = Minhaj.</p>
+
+<div class="day">
+<h3>Day 1: Brief, data and profiling <span class="tag">Fedora</span></h3>
+<p><b>Decisions first:</b> D-16, D-01, D-02, D-03, D-04, D-05.</p>
+<ol>
+  <li><span class="tag cc">CC</span> Scaffold the repo (§6), <code>pyproject.toml</code>, Makefile, <code>.gitignore</code>, <code>.env.example</code>, <code>config/settings.yaml</code>, <code>git init</code>.</li>
+  <li><span class="tag cc">CC</span> Write the stakeholder brief into the README (from §0).</li>
+  <li><span class="tag cc">CC</span> Download the <b>smallest single-month export first</b> (e.g. #16). Inspect the file type, delimiter, encoding, columns and a few rows. <b>Report the schema to Minhaj and confirm it before writing the ingest code.</b></li>
+  <li><span class="tag cc">CC</span> <code>make download</code> for the full window. Write <code>MANIFEST.csv</code>.</li>
+  <li><span class="tag cc">CC</span> <code>make ingest</code>: load all files into <code>raw.complaints</code> (add <code>source_file</code>), dedupe on Complaint ID, and build <code>stg.complaints</code> with the D-01 filter.</li>
+  <li><span class="tag cc">CC</span> <code>make profile</code>: run the checklist in §7.4.</li>
+  <li><span class="tag cc">CC</span> Tests: staging row counts, no duplicate IDs, window bounds, product filter, partial-month flag.</li>
+</ol>
+<p><b>Done when:</b> brief in README; <code>raw</code> and <code>stg</code> tables; profiling notebook and <code>profile.json</code>.</p>
+<div class="callout warn"><strong>GATE 1</strong>Minhaj reviews the profiling summary: row counts, narrative coverage, product labels, length distribution. He confirms the scope still makes sense (for example, enough narratives per month for the smaller companies to matter).</div>
+</div>
+
+<div class="day">
+<h3>Day 2: Taxonomy, gold set and prompt <span class="tag">Fedora</span></h3>
+<p><b>Decisions first:</b> D-06, D-08, D-09, D-11, D-14, D-17.</p>
+<p><span class="tag human">HUMAN</span> Create a free Gemini API key in Google AI Studio and a free Groq API key (no card on either). Put them in <code>.env</code>. Copy the free-tier RPM/TPM/RPD (and TPD where shown) for the chosen models into <code>config/settings.yaml</code>.</p>
+<ol>
+  <li><span class="tag cc">CC</span> Build <code>docs/reading_pack.md</code>: 100 random narratives (seed 42), <b>disjoint from the gold sample</b>, showing ID, issue, company and narrative.</li>
+  <li><span class="tag human">HUMAN</span> Read all 100. Write rough notes on <em>why</em> each problem happened (the failure mode on the company side, not the consumer's form choice).</li>
+  <li><span class="tag cc">CC</span> From Minhaj's notes (not on its own), propose a draft taxonomy in <code>taxonomy/taxonomy.md</code>, using the template below. <span class="tag human">HUMAN</span> Edit and approve it. <b>Approving the taxonomy is a decision gate.</b></li>
+  <li><span class="tag cc">CC</span> <code>make gold-sample</code> → 200 rows, split 80 dev / 120 test (D-08). Build the Streamlit labelling app (D-11).</li>
+  <li><span class="tag human">HUMAN</span> Label all 200 rows (about 2–3 hours). Do <b>not</b> look at any model output first.</li>
+  <li><span class="tag cc">CC</span> Write <code>prompts/prompt_v1.txt</code> and <code>prompts/schema.json</code> (§10, batched format). Write the client with Gemini and Groq adapters, retries, RPM/TPM throttling, a daily-quota stop, and token logging. Add unit tests for response parsing using recorded fake responses, including a batch with a missing ID and a batch with an extra ID.</li>
+  <li><span class="tag cc">CC</span> Run a smoke test: one batch of 5 <b>reading-pack</b> rows (not gold rows) on each provider, to confirm the keys, schema and token counts work.</li>
+  <li><span class="tag cc">CC</span> Schedule the 30-row blind re-label (dev rows only) for Day 4 or later.</li>
+</ol>
+<h4>Taxonomy template (one block per category)</h4>
+<pre>
+## RC-03 · Fee or interest charged unexpectedly
+Definition: The consumer was charged a fee or interest they did not expect or believe was not owed.
+Include: late fees after a payment was made on time; interest after a promo period ended without clear notice ...
+Exclude: disputed purchase transactions (→ RC-01); payments not credited (→ RC-04, if the fee is a consequence, choose RC-04)
+Tie-break rule: choose the earliest failure in the causal chain.
+Examples (dev split IDs only): 1234567, 2345678
+</pre>
+<p class="small">Starter ideas for a credit-card taxonomy, <b>to test against the reading pack, not adopt as they are</b>: unauthorised/fraudulent charge and dispute handling; billing or statement error; unexpected fee/interest; payment not processed/credited; credit limit change or account closure; rewards/promo terms not honoured; customer-service access and runaround; credit reporting of the card account; application/identity verification; hardship, collections and payment plans; other/insufficient information.</p>
+<p><b>Done when:</b> <code>taxonomy.md</code> approved; <code>gold_set.csv</code> complete (200 rows); <code>prompt_v1.txt</code> + <code>schema.json</code> committed.</p>
+<div class="callout warn"><strong>GATE 2</strong>Taxonomy approved; all 200 gold rows labelled; class distribution of the gold set reviewed. If a category has fewer than 5 gold rows, decide whether to merge it.</div>
+</div>
+
+<div class="day">
+<h3>Day 3: LLM validation and labelling (labelling continues into Days 4–6) <span class="tag">Fedora</span></h3>
+<p><b>Decisions first:</b> D-07, D-10, D-17 (confirm the batch size after the comparison).</p>
+<ol>
+  <li><span class="tag cc">CC</span> <code>make classify-gold PROMPT=v1 SPLIT=dev</code> at the D-17 batch size, then <code>make validate</code> on dev. Run the dev split once more at batch size 1 and record the accuracy difference.</li>
+  <li><span class="tag cc">CC</span> Error analysis: list every dev error with the narrative excerpt, gold label, predicted label and evidence span. Group the errors by cause (taxonomy ambiguity / prompt gap / genuinely ambiguous narrative / human labelling error).</li>
+  <li><span class="tag human">HUMAN</span> + <span class="tag cc">CC</span> Revise the taxonomy definitions or the prompt (v2, at most v3). Record the reasons in <code>prompts/CHANGELOG.md</code> and <code>reports/what_didnt_work.md</code>. If Minhaj decides a gold label was wrong, fix it in <code>gold_set.csv</code> with a note. <b>Never change a gold label just to match the model.</b></li>
+  <li><span class="tag cc">CC</span> Freeze the prompt version (decision gate). Run on the <b>test split once</b>. Report the metrics (§11).</li>
+  <li><span class="tag cc">CC</span> Optional second opinion: run the frozen prompt on the test split with the Groq model too, and report the agreement between the two models (κ). This goes in the README as a robustness check. It does not replace the primary labels.</li>
+  <li><span class="tag cc">CC</span> Build <code>core.labelling_frame</code> per D-07. Run <code>make estimate-quota</code>, show requests, tokens and days needed, and wait for "go".</li>
+  <li><span class="tag cc">CC</span> <code>make classify-all CONFIRM=yes</code>. It runs until the daily quota is used up, then stops cleanly. <b>Re-run it once a day</b> (after 13:30 IST, when Gemini's daily quota resets) until it's done, while Days 4–5 continue on the rows labelled so far. Monitor the error rate. If schema or missing-ID errors exceed 2%, stop and report. Retry rows that fail inside a batch individually.</li>
+</ol>
+<p><b>Done when:</b> validation notebook; first share of <code>core.labels</code> populated; a "what didn't work" note; requests, tokens and latency logged in <code>reports/llm_runs.csv</code>.</p>
+<div class="callout warn"><strong>GATE 3</strong>Test metrics reviewed against D-10; batch-size effect reviewed; quota plan agreed. Before Day 4's final numbers and Day 5's export: label coverage ≥ 98% of the frame with status 'ok'.</div>
+<p class="small">Days 4–5 can be built on a partial label table, since the marts and Power BI simply refresh. <b>Final figures in the RCA, memo and README are only computed after labelling is complete.</b></p>
+</div>
+
+<div class="day">
+<h3>Day 4: SQL marts and spike RCA <span class="tag">Fedora</span></h3>
+<p><b>Decisions first:</b> D-13.</p>
+<ol>
+  <li><span class="tag cc">CC</span> Build the marts (all use <code>sample_weight</code> and full months only for trends):
+    <ul>
+      <li><code>mart.monthly_root_cause</code>: month × root cause: weighted count, share, MoM Δ and %, YoY Δ and %.</li>
+      <li><code>mart.company_root_cause</code>: company × root cause × month: weighted count, share within company, share vs peer average (index).</li>
+      <li><code>mart.outcomes_root_cause</code>: root cause: timely %, untimely count, monetary-relief %, non-monetary-relief %, closed-with-explanation %.</li>
+      <li><code>mart.issue_vs_root_cause</code>: crosstab of CFPB issue × LLM root cause, to show what the root-cause view adds.</li>
+      <li><code>mart.spike_decomposition</code>: see §12.</li>
+    </ul></li>
+  <li><span class="tag cc">CC</span> Run the spike RCA (§12): waterfall/decomposition chart, driver table, and 15 random narratives from the driver cell for qualitative evidence.</li>
+  <li><span class="tag human">HUMAN</span> Do the 30-row blind re-label (<code>labels/relabel_30.csv</code>). <span class="tag cc">CC</span> computes intra-rater κ.</li>
+  <li><span class="tag cc">CC</span> Tests: marts reconcile to the staging totals (weighted); shares sum to 100% per month; decomposition contributions sum to the total Δ.</li>
+</ol>
+<p><b>Done when:</b> mart tables; RCA notebook with the decomposition chart and a 3-sentence finding.</p>
+<div class="callout warn"><strong>GATE 4</strong>Minhaj reads the RCA finding and agrees that it is supported by the numbers and the narratives, and is not a data artifact (§12.3).</div>
+<div class="callout"><strong>OS heads-up (end of Day 4)</strong>Claude Code tells Minhaj: "Day 5 starts on Fedora, then needs a switch to Windows for the Power BI build. Make sure Windows has git and about 1 GB free, and install Power BI Desktop there beforehand if you can."</div>
+</div>
+
+<div class="day">
+<h3>Day 5: Power BI <span class="tag">Fedora → Windows</span></h3>
+<p><b>Decisions first:</b> D-12.</p>
+<h4>Part A: Fedora</h4>
+<ol>
+  <li><span class="tag cc">CC</span> Do today's <code>make classify-all</code> run first (labelling only happens on Fedora).</li>
+  <li><span class="tag cc">CC</span> <code>make export-powerbi</code> → Parquet star schema + <code>data_dictionary.md</code>.</li>
+  <li><span class="tag cc">CC</span> Write <code>powerbi/model_spec.md</code> (tables, relationships, cardinality, filter direction), <code>measures.dax</code> (§13.2), <code>theme.json</code>, and <code>BUILD_GUIDE.md</code>: numbered click-by-click steps (Get Data → Parquet, relationships, mark the date table, create measures, build each page visual by visual).</li>
+  <li><span class="tag cc">CC</span> Write a reconciliation checklist (<code>powerbi/RECONCILE.md</code>): 5 numbers from the marts that must match the report exactly (e.g. total complaints, top root-cause share, spike month MoM %).</li>
+  <li><span class="tag cc">CC</span> Run the tests, commit, push (with OK), print the Windows checklist, and end with <code>NEXT SESSION: ⚠ SWITCH TO WINDOWS</code>.</li>
+</ol>
+<h4>Part B: Windows <span class="tag">⚠ switch</span></h4>
+<ol>
+  <li><span class="tag human">HUMAN</span> Install the free Power BI Desktop (Microsoft Store or the Microsoft download page; no sign-in is needed to build reports), then <code>git clone</code>/<code>git pull</code> the repo.</li>
+  <li><span class="tag human">HUMAN</span> Build the .pbix by following <code>BUILD_GUIDE.md</code>. Check every number in <code>RECONCILE.md</code>. Write anything that doesn't match in <code>powerbi/WINDOWS_NOTES.md</code>.</li>
+  <li><span class="tag human">HUMAN</span> Commit the .pbix and the notes, push, then switch back to Fedora.</li>
+</ol>
+<p><b>Done when:</b> <code>.pbix</code> committed; measures listed in the README; reconciliation passed.</p>
+<div class="callout warn"><strong>GATE 5</strong>All 5 reconciliation numbers match; the three pages render; the headline sentence is driven by a measure, not hard-coded text.</div>
+</div>
+
+<div class="day">
+<h3>Day 6: Memo, screenshots, video <span class="tag">Fedora → Windows</span></h3>
+<p class="small">Part A (Fedora): the first bullet below; it starts with <code>git pull</code> and the WINDOWS_NOTES fixes, and ends with <code>NEXT SESSION: ⚠ SWITCH TO WINDOWS</code>. Part B (Windows): the second bullet. Then switch back to Fedora for Day 7.</p>
+<p><b>Decisions first:</b> D-15.</p>
+<ol>
+  <li><span class="tag cc">CC</span> (Fedora, after labelling is 100% done) Re-run <code>make marts rca export-powerbi</code> so the final numbers are used. Draft <code>reports/memo.md</code> (§14). Every number is tagged with its source table/file in an HTML comment. Render it to PDF and check it fits on one page.</li>
+  <li><span class="tag human">HUMAN</span> (Windows) Refresh the .pbix from the final Parquet files and re-check the reconciliation. Take 3–4 screenshots (annotate the key insight on each). Record a 2-minute video with free OBS Studio (script in §14.2), and upload it as an unlisted YouTube video, or commit it if it's under GitHub's file-size limit. <span class="tag cc">CC</span> writes the script and the annotation text.</li>
+  <li><b>No Publish to web.</b> Creating the embed code needs a paid Pro/PPU licence. The public face of the dashboard is the README screenshots, the video, and the downloadable .pbix.</li>
+</ol>
+<p><b>Done when:</b> <code>memo.pdf</code>; screenshots in <code>docs/screenshots/</code>; video link; final .pbix committed.</p>
+</div>
+
+<div class="day">
+<h3>Day 7: Buffer, polish and explainability <span class="tag">Fedora (⚠ switch back)</span></h3>
+<ol>
+  <li><span class="tag cc">CC</span> Clean the code: lint, remove dead code, run <code>make all</code> from a clean checkout, make all tests pass.</li>
+  <li><span class="tag cc">CC</span> Finalise the README (§15) and <code>docs/WALKTHROUGH.md</code>.</li>
+  <li><span class="tag cc">CC</span> Run a 20-question mock interview on the project, from <code>WALKTHROUGH.md</code>. <span class="tag human">HUMAN</span> answers. CC flags weak answers.</li>
+  <li><span class="tag cc">CC</span> Fill in the resume bullets (§16) <b>only</b> from <code>reports/metrics/</code>, listing the source of each number.</li>
+  <li><span class="tag human">HUMAN</span> Approve making the repo public. CC pushes only after that approval.</li>
+</ol>
+<p><b>Done when:</b> repo public; bullets final; Minhaj can explain every file.</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="llm">
+<h2>10. LLM labelling specification</h2>
+<h3>10.1 Settings</h3>
+<ul>
+  <li>Temperature 0. Native structured output / JSON-schema mode if the provider supports it, otherwise strict JSON with validation and one retry.</li>
+  <li>System prompt contains: the role, the full taxonomy (definitions, include/exclude, tie-break rule), output rules, and 3–6 few-shot examples <b>from the dev split or synthetic only</b>. Put it first so it can benefit from prompt caching where the provider offers it.</li>
+  <li>User message contains a <b>batch of D-17 size</b> (default 15): a JSON array of items <code>{"id", "issue", "narrative"}</code>, shuffled. "XXXX" redactions are left as they are. The CFPB issue is <em>context only</em>, with an instruction not to copy it as the root cause, and to judge each item independently.</li>
+  <li>Keep every request under the provider's per-minute token limit. If a batch would exceed it (long narratives), split it into smaller batches automatically.</li>
+  <li>Truncation: only if the profiling p99 is extreme. Keep the first N and last M characters and flag <code>truncated=true</code>.</li>
+</ul>
+<h3>10.2 Output schema (<code>prompts/schema.json</code>), one object per complaint, returned as an array</h3>
+<pre>
+{ "type": "object", "required": ["results"], "additionalProperties": false,
+  "properties": { "results": { "type": "array", "items": { "$ref": "#/$defs/label" } } },
+  "$defs": { "label":
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "root_cause", "secondary_root_cause", "confidence", "evidence_span", "rationale"],
+  "properties": {
+    "id":                   { "type": "string", "description": "complaint_id copied exactly from the input item" },
+    "root_cause":           { "type": "string", "enum": ["RC-01", "RC-02", "...", "RC-99_OTHER"] },
+    "secondary_root_cause": { "type": ["string", "null"], "enum": ["RC-01", "...", null] },
+    "confidence":           { "type": "string", "enum": ["high", "medium", "low"] },
+    "evidence_span":        { "type": "string", "maxLength": 300,
+                              "description": "Exact verbatim substring of the narrative that supports root_cause" },
+    "rationale":            { "type": "string", "maxLength": 240 }
+  }
+} } }
+</pre>
+<p class="small">Gemini and Groq each support structured/JSON output, but their supported JSON-Schema subsets differ. Claude Code adapts the schema per provider (e.g. enums or nullable types may need rewriting) and always re-validates locally with <code>jsonschema</code>.</p>
+<h3>10.3 Guards</h3>
+<ul>
+  <li><b>Evidence check:</b> after normalising whitespace, verify that <code>evidence_span</code> is a substring of the narrative. Store <code>evidence_found</code>. Report the not-found rate as a hallucination indicator.</li>
+  <li><b>ID-set check:</b> the returned IDs must equal the sent IDs. Missing items → <code>missing_in_batch</code>, re-queued as single-item requests. Unknown or duplicate IDs → reject the whole batch and re-send it once.</li>
+  <li><b>Quota guard (replaces any money budget):</b> track requests and tokens per minute and per day locally, and throttle below the configured limits. When a 429 says the <i>daily</i> quota is exhausted, save progress, print "resume after reset", and exit 0. There is no paid fallback and no switching to another provider mid-run (that would mix models).</li>
+  <li><b>Retries:</b> exponential backoff on per-minute 429s and 5xx errors, honouring the retry-after header, at most 5 attempts, then <code>status='api_error'</code>. If a safety filter blocks an item (complaints sometimes describe fraud or threats), mark it <code>blocked</code>, retry it once alone, then leave it for the "Other / insufficient information" check. Never retry in a loop.</li>
+  <li><b>Concurrency:</b> sequential by default. The free-tier RPM/TPM limits are the real ceiling.</li>
+  <li><b>Versioning:</b> any change to the prompt text, schema or taxonomy creates a new <code>prompt_version</code>. Old labels are kept.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="validation">
+<h2>11. Validation protocol</h2>
+<table>
+<tr><th>Metric</th><th>Computed on</th><th>Notes</th></tr>
+<tr><td>Accuracy, with a 95% bootstrap CI (2,000 resamples)</td><td>dev (iteration), test (final)</td><td>The CI matters because n=120 is small. Always report it.</td></tr>
+<tr><td>Macro-F1 (headline), weighted-F1</td><td>dev, test</td><td>Macro-F1 treats rare root causes as equally important.</td></tr>
+<tr><td>Per-class precision / recall / support</td><td>test</td><td>Name the weakest 2 classes in the README.</td></tr>
+<tr><td>Confusion matrix (counts + row-normalised)</td><td>test</td><td>Saved to <code>reports/figures/</code>.</td></tr>
+<tr><td>Cohen's κ (LLM vs human)</td><td>test</td><td>Agreement corrected for chance.</td></tr>
+<tr><td>Intra-rater κ (human vs human re-label)</td><td>30 dev rows</td><td>The human-consistency ceiling. Put it in context: the model cannot reliably beat a noisy gold set.</td></tr>
+<tr><td>Accuracy by confidence level</td><td>test</td><td>Checks whether "high" confidence actually means higher accuracy.</td></tr>
+<tr><td>Evidence-not-found rate</td><td>all labelled rows</td><td>Hallucination indicator.</td></tr>
+<tr><td>Requests and tokens per 1k complaints, days of free quota used, p50/p95 latency per batch</td><td>full run</td><td>From <code>llm_runs.csv</code>. Total money spent: ₹0.</td></tr>
+<tr><td>Batch-size effect (batch 1 vs D-17 size)</td><td>dev</td><td>Accuracy and macro-F1 difference, reported in "What didn't work" / Method.</td></tr>
+<tr><td>Cross-model agreement (Gemini vs Groq), optional</td><td>test</td><td>κ between the two models; a robustness check only.</td></tr>
+<tr><td>Baseline comparison</td><td>test</td><td>A trivial baseline, mapping CFPB issue → the most common root cause for that issue, learned on dev. This shows what the LLM adds.</td></tr>
+</table>
+<p>All of these are written to <code>reports/metrics/validation_&lt;version&gt;_&lt;split&gt;.json</code>, which is the only source for these numbers in the README and resume.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="rca">
+<h2>12. Spike root-cause analysis method</h2>
+<h3>12.1 Pick the spike</h3>
+<p>Apply D-13 on weighted monthly totals, using full months only. Show the time series with the chosen month highlighted.</p>
+<h3>12.2 Decompose it</h3>
+<ol>
+  <li>Total Δ = complaints(m) − complaints(m−1).</li>
+  <li>Root-cause contribution: Δ_r = count(r, m) − count(r, m−1). Check that Σ Δ_r = total Δ.</li>
+  <li>Take the top contributing root cause and decompose it by company: Δ_{r,c}.</li>
+  <li>If one (root cause, company) cell explains ≥ 50% of the total Δ, that is the driver. Otherwise report the top cells that together explain ≥ 70%.</li>
+  <li>Optionally drill further within the driver cell by sub-issue, state or submitted-via.</li>
+  <li>Chart: a waterfall from the m−1 total to the m total, with bars for the top 5 cells and "all other".</li>
+</ol>
+<h3>12.3 Rule out artifacts before claiming a cause</h3>
+<ul>
+  <li>Is the spike present in <b>all</b> complaints for the product, not only in those with narratives? (Narrative consent rates can shift.)</li>
+  <li>Did the CFPB form, product or issue labels change that month?</li>
+  <li>Is it a duplicate or bulk-submission pattern (many near-identical narratives)? Check for near-duplicate text in the driver cell.</li>
+  <li>Does it persist into m+1, or is it a one-month blip?</li>
+  <li>Read 15 random narratives from the driver cell. Summarise the common theme in 2 sentences, quoting at most one short redacted excerpt.</li>
+</ul>
+<h3>12.4 Finding format</h3>
+<pre>
+In [Month YYYY], [product] complaints rose [X]% MoM (+[N]). [Root cause] at [Company] accounted for [Y]% of the increase;
+narratives in this cell most often describe [theme]. [Artifact checks: passed / caveat].
+</pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="powerbi">
+<h2>13. Power BI specification</h2>
+<h3>13.1 Model</h3>
+<ul>
+  <li>Import mode from Parquet. Star schema (§8.3). Single-direction 1:* relationships from each dim to <code>fact_complaint</code>.</li>
+  <li>Mark <code>dim_date</code> as the date table. Sort <code>month_name</code> by <code>month_num</code>.</li>
+  <li>Hide the key columns from report view. Put measures in a dedicated <code>_Measures</code> table.</li>
+  <li>Use <b>weighted</b> measures throughout if D-07 sampling is used.</li>
+</ul>
+<h3>13.2 DAX measures (<code>measures.dax</code>)</h3>
+<pre>
+Complaints =
+    SUMX ( fact_complaint, fact_complaint[sample_weight] )
+
+Complaints (Full Months) =
+    CALCULATE ( [Complaints], dim_date[is_full_month] = TRUE () )
+
+Complaints PM =
+    CALCULATE ( [Complaints (Full Months)], DATEADD ( dim_date[date], -1, MONTH ) )
+
+MoM % =
+    DIVIDE ( [Complaints (Full Months)] - [Complaints PM], [Complaints PM] )
+
+Complaints PY =
+    CALCULATE ( [Complaints (Full Months)], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+YoY % =
+    DIVIDE ( [Complaints (Full Months)] - [Complaints PY], [Complaints PY] )
+
+Root Cause Share % =
+    DIVIDE ( [Complaints], CALCULATE ( [Complaints], REMOVEFILTERS ( dim_root_cause ) ) )
+
+Peer Share % =
+    CALCULATE ( [Root Cause Share %], REMOVEFILTERS ( dim_company ) )
+
+Share Index vs Peers =
+    DIVIDE ( [Root Cause Share %], [Peer Share %] )
+
+Timely Response % =
+    DIVIDE ( CALCULATE ( [Complaints], fact_complaint[timely_response] = TRUE () ), [Complaints] )
+
+Untimely Complaints =
+    CALCULATE ( [Complaints], fact_complaint[timely_response] = FALSE () )
+
+Monetary Relief % =
+    DIVIDE ( CALCULATE ( [Complaints], fact_complaint[is_monetary_relief] = TRUE () ), [Complaints] )
+
+Top Root Cause =
+    VAR t = TOPN ( 1, VALUES ( dim_root_cause[root_cause] ), [Complaints], DESC )
+    RETURN MAXX ( t, dim_root_cause[root_cause] )
+
+Headline =
+    VAR rc = [Top Root Cause]
+    VAR sh = CALCULATE ( [Root Cause Share %], dim_root_cause[root_cause] = rc )
+    RETURN rc & " is the top root cause at " & FORMAT ( sh, "0.0%" ) & " of complaints in the selected period."
+</pre>
+<p class="small">Claude Code checks every measure against the corresponding mart number (reconciliation, Gate 5). Weighted counts display as whole numbers.</p>
+
+<h3>13.3 Pages</h3>
+<table>
+<tr><th>Page</th><th>Layout</th></tr>
+<tr><td><b>1 · Executive summary</b></td><td>Headline sentence card at the top (the <code>Headline</code> measure). KPI cards: Complaints, MoM %, YoY %, Timely Response %. Monthly trend line with the spike month annotated. Root-cause bar chart (share %). Slicers: date range, company peer group.</td></tr>
+<tr><td><b>2 · Root-cause drilldown</b></td><td>Root-cause × month matrix with conditional formatting (share %). Small multiples of the trend per root cause. Outcomes table: timely %, monetary relief %, untimely count per root cause. CFPB issue × root cause heatmap. Drill-through to a table of sample complaints (ID, date, company, evidence span).</td></tr>
+<tr><td><b>3 · Company benchmark</b></td><td>Company × root-cause share matrix with the Share Index vs Peers (diverging colours around 1.0). Scatter: volume vs timely response %. Company slicer. A note on the missing denominators (§19).</td></tr>
+</table>
+<p>Design: one accent colour plus a neutral palette, consistent root-cause colours across all pages (from <code>dim_root_cause[colour]</code>), titles phrased as findings, not labels.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="memo">
+<h2>14. Decision memo and video</h2>
+<h3>14.1 Memo template (1 page)</h3>
+<pre>
+TO: Head of Complaints, [credit-card issuer]     FROM: Minhaj     DATE: [date]
+RE: Where our complaints come from, and three fixes to fund next quarter
+
+Bottom line (2 sentences): [top root cause] drives [X]% of complaints; [spike finding].
+
+What we found
+ • Root-cause mix: [top 3 with shares]
+ • Trend: [fastest-growing root cause, YoY %]
+ • Spike: [one-line RCA finding]
+ • Outcomes: [root cause with the worst timely % / highest untimely count]
+
+Recommendations (ranked)
+ 1. [Action] — targets [root cause], [X]% of complaints / [N] untimely responses. Success metric: [...]
+ 2. [Action] — evidence: [...]
+ 3. [Action] — evidence: [...]
+
+How we know (3 lines): [N] narratives, [window]; LLM labels validated on a hand-labelled test set (macro-F1 [X], 95% CI [a–b]).
+Limits: unverified one-sided complaints, no customer-base denominators, consent-based narrative subset, US only.
+</pre>
+<h3>14.2 Two-minute video script outline</h3>
+<ol>
+  <li>0:00–0:15: the problem and the stakeholder.</li>
+  <li>0:15–0:40: data (including the narrative-withdrawal story) and the pipeline diagram.</li>
+  <li>0:40–1:05: taxonomy + gold set + validation metrics (show the confusion matrix).</li>
+  <li>1:05–1:40: dashboard walkthrough: headline, drilldown, spike.</li>
+  <li>1:40–2:00: three recommendations and what you'd do next.</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<section id="readme">
+<h2>15. README outline</h2>
+<table>
+<tr><th>Section</th><th>What goes in it</th></tr>
+<tr><td>Headline finding</td><td>Two sentences: the top root cause, its share, and the recommended action. This is the first thing a reader sees.</td></tr>
+<tr><td>Business problem and stakeholder</td><td>Who would use this and what decision it informs.</td></tr>
+<tr><td>Data</td><td>CFPB narratives archive (and why: narratives withdrawn from the live portal on 14 Aug 2026); date range; product filter; sample size; limitations (unverified, no denominators, consent subset, US scope).</td></tr>
+<tr><td>Method</td><td>Pipeline diagram; taxonomy; LLM prompt design; <b>gold-set validation with metrics, CI and confusion matrix</b>; human consistency κ; batch-size effect; free-tier usage (requests, tokens, days) and the data-use note; baseline comparison.</td></tr>
+<tr><td>Analysis</td><td>Root-cause mix, trends, spike RCA, company comparison, issue-vs-root-cause crosstab.</td></tr>
+<tr><td>Dashboard</td><td>Screenshots plus video and .pbix link; list of DAX measures.</td></tr>
+<tr><td>Recommendations</td><td>Three actions, each with its evidence.</td></tr>
+<tr><td>What didn't work</td><td>Categories merged, prompt failures, edge cases, gold labels corrected (and why).</td></tr>
+<tr><td>Reproduce</td><td>Setup commands, <code>make</code> targets, free Gemini/Groq key setup (no billing), how to resume labelling after a quota reset, folder map. Cost: ₹0.</td></tr>
+<tr><td>Disclaimer</td><td>Independent portfolio analysis; not affiliated with the CFPB or any company named (§19).</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="resume">
+<h2>16. Resume bullet templates</h2>
+<div class="callout stop"><strong>Fill every bracket only with numbers your analysis actually produced.</strong>Never estimate, round up or invent a figure. Claude Code lists the source file for each number when it fills them in.</div>
+<pre>
+Consumer Complaint Root-Cause Analysis | Python, SQL, LLM API, Power BI (DAX) | [MM/YYYY]
+- Built an LLM-assisted classification pipeline labelling [N] CFPB [product] complaint narratives into a
+  [K]-category root-cause taxonomy; validated against a [n]-row hand-labelled gold set ([accuracy / macro-F1 = X]).
+- Modelled complaints in SQL and a Power BI star schema with [k] DAX measures (MoM %, root-cause share,
+  timely-response rate); traced a [X]% month-over-month spike in [month] to [root cause] at [segment/company].
+- Wrote a 1-page decision memo with [3] prioritised fixes for an issuer's complaints team, targeting
+  [root cause] that accounted for [X]% of complaints [and Y% of untimely responses].
+</pre>
+<p class="small">Optional fourth bullet if the numbers support it: "Sourced narratives from the CFPB FOIA archive after their removal from the live database; labelled [N] complaints at zero cost on free-tier LLM APIs using [15]-item batched, resumable, quota-aware requests ([X] requests per 1k complaints)."</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="quality">
+<h2>17. Quality gates and tests</h2>
+<div class="grid2">
+<div>
+<h4>Automated tests (pytest)</h4>
+<ul>
+  <li>Staging: no duplicate IDs; dates within the window; only in-scope products; <code>is_full_month</code> correct.</li>
+  <li>Sampling: deterministic with seed; gold and reading pack disjoint; dev/test sizes exact.</li>
+  <li>LLM parsing: valid, invalid and partial JSON; enum violation; evidence check; missing/extra ID in a batch; quota guard exits cleanly on daily-quota 429.</li>
+  <li>Metrics: hand-computed toy example for F1/κ.</li>
+  <li>Marts: weighted totals reconcile; shares sum to 1 per month (±1e-9).</li>
+  <li>Spike: contributions sum to total Δ.</li>
+</ul>
+</div>
+<div>
+<h4>Definition of done (project)</h4>
+<ul>
+  <li><code>make all</code> runs on a clean clone (with cached labels).</li>
+  <li>All tests pass; Ruff clean.</li>
+  <li>Every number in the README/memo/bullets traces to a metrics file or mart.</li>
+  <li>All decisions in <code>DECISIONS.md</code> are APPROVED or CHANGED (none PROPOSED).</li>
+  <li><code>WALKTHROUGH.md</code> covers every file in <code>src/</code> and <code>sql/</code>.</li>
+  <li>No secrets, raw data or DuckDB file in git history.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="risks">
+<h2>18. Risks and fallbacks</h2>
+<table>
+<tr><th>Risk</th><th>Signal</th><th>Fallback</th></tr>
+<tr><td>Archive ZIP format differs from expectations, or is very large</td><td>Day 1 inspection</td><td>Stream-read with DuckDB; filter to product while loading; drop unused columns early.</td></tr>
+<tr><td>Archive page or file list changes</td><td>404s, different names</td><td>Re-open the archive page; record the actual files in MANIFEST; ask before changing the window.</td></tr>
+<tr><td>Too few narratives for smaller companies</td><td>Profiling</td><td>Benchmark only the top-N companies plus "Others".</td></tr>
+<tr><td>LLM accuracy below the D-10 bar</td><td>Test metrics</td><td>Merge confusable categories, add tie-break rules, try a stronger model on the dev split only, or report honestly with the weak classes named.</td></tr>
+<tr><td>Free quota too small for the planned sample</td><td><code>estimate-quota</code> &gt; 4 days</td><td>Smaller uniform sample (D-07), shorter system prompt (tighter definitions, fewer few-shot examples), slightly larger batches if dev accuracy holds, or Flash-Lite if dev accuracy is comparable.</td></tr>
+<tr><td>Free tier changed or removed mid-project</td><td>New 429 patterns, a terms/pricing page change</td><td>Stop and ask. Options: relabel the remaining rows with the Groq model (only if <i>all</i> final labels can come from one model), or a local Ollama model on Fedora (₹0, slower), re-validated on the gold set. Never move to a paid tier.</td></tr>
+<tr><td>Batching hurts accuracy</td><td>Batch-1 vs batch-15 gap on dev</td><td>Smaller batches (D-17) plus a smaller sample; document the trade-off.</td></tr>
+<tr><td>Spike is a data artifact</td><td>§12.3 checks</td><td>Say so in the README (a good analyst finding in itself) and analyse the next-largest spike.</td></tr>
+<tr><td>No Windows machine for Power BI</td><td>Day 1 environment check</td><td>College lab / VM; otherwise Tableau Public with the same star schema (re-approve D-12).</td></tr>
+<tr><td>No public live dashboard link</td><td>By design (Publish to web needs a paid licence)</td><td>README screenshots + 2-minute video + downloadable .pbix. Say in the README that the .pbix opens in the free Power BI Desktop.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section id="ethics">
+<h2>19. Ethics, limitations and disclaimers</h2>
+<ul>
+  <li><b>Unverified allegations.</b> Narratives are consumers' one-sided accounts and are not verified by the CFPB. Phrase findings as "complaints describe…" or "complaints attributed to…", never as "Company X did…".</li>
+  <li><b>No denominators.</b> There is no customer-base or account count, so a large issuer will have more complaints. Use shares and peer indices, not raw counts, when comparing companies.</li>
+  <li><b>Selection bias.</b> Narratives exist only where the consumer consented to publication, so the narrative subset may differ from all complaints.</li>
+  <li><b>Scope.</b> US only, one product, one window ending 14 Aug 2026.</li>
+  <li><b>Privacy.</b> The CFPB has already redacted the data ("XXXX"). Do not try to re-identify anyone. Quote at most short excerpts in public materials.</li>
+  <li><b>Free-tier data use.</b> On Gemini's free tier, Google may use prompts and responses to improve its products, and human reviewers may read them. This is acceptable only because every narrative sent is already public. State this in the README's Method section.</li>
+  <li><b>Disclaimer text</b> (README footer and dashboard): "Independent portfolio analysis of public CFPB data. Not affiliated with or endorsed by the CFPB or any company named. The stakeholder is hypothetical."</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="refs">
+<h2>20. References (verified 2026-12-14)</h2>
+<ul>
+  <li>CFPB Narratives Archive (FOIA reading room): <code>https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/</code></li>
+  <li>CFPB Consumer Complaint Database (live, structured fields): <code>https://www.consumerfinance.gov/data-research/consumer-complaints/</code></li>
+  <li>CFPB complaint API docs: <code>https://cfpb.github.io/ccdb5-api</code></li>
+  <li>Announcement coverage (14 Aug 2026): <code>https://infobytes.orrick.com/2026-08-20/cfpb-ceases-publication-of-complaint-narratives-and-visualizations/</code> · <code>https://www.consumerfinancemonitor.com/2026/08/18/cfpb-ends-publication-of-consumer-complaint-narratives-and-data-visualizations/</code></li>
+  <li>CFPB data-use page (field descriptions): <code>https://www.consumerfinance.gov/complaint/data-use/</code></li>
+</ul>
+<ul>
+  <li>Gemini API rate limits (per project; RPD reset at midnight Pacific; per-model limits in AI Studio): <code>https://ai.google.dev/gemini-api/docs/rate-limits</code></li>
+  <li>Gemini API pricing / free tier: <code>https://ai.google.dev/gemini-api/docs/pricing</code></li>
+  <li>Gemini API Additional Terms (how data is used for Unpaid Services): <code>https://ai.google.dev/gemini-api/terms</code></li>
+  <li>Groq rate limits: <code>https://console.groq.com/docs/rate-limits</code></li>
+  <li>Power BI licences and the Publish-to-web requirement: <code>https://learn.microsoft.com/en-us/power-bi/fundamentals/end-user-features</code></li>
+</ul>
+<p class="small">The exact free-tier model IDs, limits and structured-output docs: Claude Code checks these on the day (rules in §2.2). Never rely on numbers in this file.</p>
+</section>
+
+</main>
+</div>
+<script>
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-target'));
+      var text = el ? el.innerText : '';
+      function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500); }
+      try {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } catch (e) { fallback(); }
+      function fallback(){
+        try { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); done(); }
+        catch (e2) { btn.textContent = 'Select & copy manually'; }
+      }
+    });
+  });
+</script>
+</body>
+</html>

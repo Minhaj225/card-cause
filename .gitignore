@@ -1,0 +1,31 @@
+# --- Data and database: never committed (PLAN §2.2, §6, D-14) ---
+data/
+db/*.duckdb
+db/*.duckdb.wal
+db/*.tmp
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python / tooling ---
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
