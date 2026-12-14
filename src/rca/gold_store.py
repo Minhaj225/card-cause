@@ -28,6 +28,7 @@ LABEL_COLUMNS = [
     "labeller_notes",
     "labelled_at",
     "label_round",
+    "labeller",  # D-24: who made the label (minhaj via the app, or claude)
 ]
 CANDIDATES = ROOT / "labels" / "gold_candidates.csv"
 CATEGORIES = ROOT / "taxonomy" / "categories.yaml"
@@ -64,7 +65,10 @@ def load_queue(round_: str, candidates: Path = CANDIDATES, seed: int = 42, n_rel
 def load_labels(path: Path) -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame(columns=LABEL_COLUMNS)
-    return pd.read_csv(path, dtype={"secondary_root_cause": "string", "labeller_notes": "string"})
+    df = pd.read_csv(path, dtype={"secondary_root_cause": "string", "labeller_notes": "string"})
+    if "labeller" not in df.columns:  # files written before D-24 came only from the app
+        df["labeller"] = "minhaj"
+    return df
 
 
 def save_label(
@@ -75,6 +79,7 @@ def save_label(
     secondary: str | None,
     notes: str,
     round_: str,
+    labeller: str = "minhaj",
 ) -> pd.DataFrame:
     """Insert or replace one label and write the CSV atomically. Returns the new table."""
     if not root_cause:
@@ -91,6 +96,7 @@ def save_label(
         "labeller_notes": (notes or "").strip(),
         "labelled_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "label_round": round_,
+        "labeller": labeller,
     }
     df = pd.concat([df, pd.DataFrame([row])], ignore_index=True).sort_values("complaint_id")
     tmp = path.with_suffix(".tmp")

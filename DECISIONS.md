@@ -29,7 +29,8 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-21 | Volume basis for trends | **APPROVED** | Volume = all credit-card complaints; root-cause mix from labelled narratives; weights post-stratified by month. | 2026-12-14 |
 | D-22 | Temperature and thinking level (Gemini 3.6+ ignores temperature) | **APPROVED** | gemini-3.8-flash at default sampling, `thinking_level: low`; reproducibility from the label cache; dev split run twice to report run-to-run κ. | 2026-12-14 |
 | D-23 | Who writes the reading-pack notes | **CHANGED** | At Minhaj's instruction Claude wrote the 100 notes (marked "Claude draft, D-23"); Minhaj reviews the notes and must approve the taxonomy; gold labels stay Minhaj's own. | 2026-12-14 |
-| D-24 | Who labels the gold set | **APPROVED** | Option A: Minhaj labels all 200 gold rows himself in `make label-app`. | 2026-12-14 |
+| D-24 | Who labels the gold set | **CHANGED** | Option C: Claude labelled 197 gold rows and Minhaj's 3 earlier labels kept (`labeller` column). No human benchmark; README states it. | 2026-12-14 |
+| D-25 | Merge categories with < 5 gold rows (RC-04: 3, RC-10: 2) | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -205,4 +206,14 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
   - (C) Claude labels all 200. Then no human benchmark exists. Accuracy would only mean "Gemini agrees with Claude", the README must say exactly that, and "hand-labelled" claims are dropped from the README, memo and resume.
   - (D) A smaller human gold set of 150 (D-08 allows 150–200; about 1.5–2 h), labelled by Minhaj.
 - **Downstream:** labels/gold_set.csv provenance column; README Method and Validation text; resume bullets; D-10 interpretation.
-- **Outcome:** APPROVED by Minhaj, 2026-12-14: option A. Gold stays a human benchmark; §2.2 unchanged.
+- **Outcome:** APPROVED by Minhaj, 2026-12-14: option A. Later the same day CHANGED to option C at Minhaj's instruction ("It is taking too much time, you label all 200"), after he had labelled 3 rows.
+- **What was done:** Claude read each of the 197 remaining narratives in full and labelled them with the approved taxonomy v1.0. Claude didn't look at any model output, and the dev/test split was hidden while labelling. Every row has a `labeller` column (claude / minhaj) and a note on close calls.
+- **Consequences, which must be kept:** (1) Validation metrics measure Gemini-vs-Claude agreement, not accuracy against a human. Every README, memo, dashboard and resume statement says so, and "hand-labelled" claims are not allowed. (2) The blind re-label (intra-rater κ) is dropped: Claude has already seen these rows, so a re-label wouldn't be blind. (3) The taxonomy, the reading-pack notes and the gold labels all come from the same labeller, which may make agreement look higher than a human gold set would. The Groq second-opinion run on the gold set (D-06) is the independent check that remains.
+- **§2.2 rule "Never create gold labels yourself":** overridden by Minhaj for this project. The exception is recorded here.
+
+### D-25 · Merge categories with fewer than 5 gold rows — PROPOSED (GATE 2, 2026-12-14)
+- **Finding (labels/gold_set.csv):** RC-04 (credit-reporting error) has 3 rows (2 dev, 1 test), and RC-10 (partner/third-party handoff) has 2 (0 dev, 2 test). Every other category has 8 or more.
+- **Recommended:** merge RC-10 into RC-02, renamed "Merchant or partner dispute/refund mishandled" (both RC-10 rows are refunds stuck between the parties in the payment chain). Merge RC-04 into RC-11, renamed "Customer-service, communication or account-records failure" (the RC-04 rows are records not corrected). Result: 10 categories, still within D-09's 10–12.
+- **Alternatives:** (B) keep both and report their per-class scores as "too few rows to evaluate", while still counting them in macro-F1; (C) merge RC-04 into RC-12 instead.
+- **Downstream:** taxonomy.md v1.1 + categories.yaml, relabel the 5 affected gold rows by mapping, prompt_v1 category list.
+- **Outcome:** —

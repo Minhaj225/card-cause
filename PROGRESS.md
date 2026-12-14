@@ -20,8 +20,11 @@ NEXT SESSION: Fedora
 - D-24 APPROVED: option A, Minhaj labels all 200 gold rows.
 - **Finding for Day 3 (D-07):** Gemini RPD 20 × batch 10 = at most 200 complaints/day, so ~3,000 rows would need ~15 days. D-07 must be re-decided on Day 3 with measured tokens.
 
-**Waiting on Minhaj (HUMAN)**
-- Label all 200 gold rows with `make label-app` (no model output first).
+- D-24 CHANGED to option C at Minhaj's request: Claude labelled 197 gold rows (Minhaj's 3 kept; `labeller` column added to gold_store). README discloses that there's no human benchmark. Blind re-label dropped.
+- GATE 2 class distribution (labels/gold_set.csv, total dev+test): RC-01 31, RC-02 28, RC-06 27, RC-12 25, RC-08 19, RC-05 18, RC-11 17, RC-03 12, RC-09 10, RC-07 8, RC-04 3, RC-10 2. 45 rows have a secondary label.
+
+**Waiting on Minhaj**
+- D-25: merge RC-04 and RC-10 (fewer than 5 gold rows each)? Then GATE 2 can close.
 
 **Next:** after the taxonomy is approved and the labels are done: GATE 2 review (class distribution, merge any category with < 5 gold rows), then Day 3 (D-07, D-10, D-17).
 

@@ -27,7 +27,7 @@ the complaint volume and timeliness risk each root cause carries.
 |---|---|
 | Data pipeline | CFPB complaint records with narratives → DuckDB raw/staging → profiling |
 | Root-cause taxonomy | 10–12 categories with definitions, inclusion/exclusion rules and examples |
-| Gold set | Narratives hand-labelled by the author, split into dev and test |
+| Gold set | 200 narratives (80 dev / 120 test) labelled by Claude, an AI assistant, using the approved taxonomy (D-24); 3 of them were labelled by the author. Accuracy therefore measures agreement between the classifier and Claude's labels, not a human benchmark. |
 | LLM classifier | Temperature-0, JSON-schema-constrained prompt; versioned; cached; ₹0 on free tiers |
 | Validation | Accuracy, macro-F1, per-class P/R, confusion matrix, Cohen's κ, bootstrap CI |
 | SQL marts | Volume/share by root cause × company × month; outcomes and timeliness; spike decomposition |
