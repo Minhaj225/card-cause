@@ -29,6 +29,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-21 | Volume basis for trends | **APPROVED** | Volume = all credit-card complaints; root-cause mix from labelled narratives; weights post-stratified by month. | 2026-12-14 |
 | D-22 | Temperature and thinking level (Gemini 3.6+ ignores temperature) | **APPROVED** | gemini-3.8-flash at default sampling, `thinking_level: low`; reproducibility from the label cache; dev split run twice to report run-to-run κ. | 2026-12-14 |
 | D-23 | Who writes the reading-pack notes | **CHANGED** | At Minhaj's instruction Claude wrote the 100 notes (marked "Claude draft, D-23"); Minhaj reviews the notes and must approve the taxonomy; gold labels stay Minhaj's own. | 2026-12-14 |
+| D-24 | Who labels the gold set | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -195,3 +196,13 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Safeguards kept:** the reading pack is disjoint from the gold set (no gold row was read or labelled); the taxonomy is still a decision gate that Minhaj edits and approves; the 200 gold labels stay Minhaj's own judgement (§2.2).
 - **Trade-off:** faster, but the taxonomy reflects Claude's reading first. Minhaj should skim the notes before approving and be ready to explain the categories in an interview.
 - **Outcome:** CHANGED at Minhaj's instruction, 2026-12-14.
+
+### D-24 · Who labels the gold set — PROPOSED (raised Day 2, 2026-12-14)
+- **Context:** Minhaj asked Claude to do the HUMAN tasks, including the 200 gold labels. §2.2 says "Never create gold labels yourself", because the gold set is the human benchmark that every accuracy figure is measured against.
+- **Recommended (A):** Minhaj labels all 200 (about 2–3 h in `make label-app`). The README and resume can then honestly say "validated against 200 hand-labelled complaints".
+- **Alternatives:**
+  - (B) Minhaj labels only the 120 test rows (about 1.5 h) and Claude labels the 80 dev rows, marked `labeller=claude`. Dev is used only to tune the prompt. Every reported metric stays on human labels. The blind re-label moves to 30 test rows.
+  - (C) Claude labels all 200. Then no human benchmark exists. Accuracy would only mean "Gemini agrees with Claude", the README must say exactly that, and "hand-labelled" claims are dropped from the README, memo and resume.
+  - (D) A smaller human gold set of 150 (D-08 allows 150–200; about 1.5–2 h), labelled by Minhaj.
+- **Downstream:** labels/gold_set.csv provenance column; README Method and Validation text; resume bullets; D-10 interpretation.
+- **Outcome:** —

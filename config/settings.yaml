@@ -75,10 +75,10 @@ llm:
       rpd: null
       tpm: null
       tpd: null
-    groq:
+    groq:  # rpd/tpm read from x-ratelimit-* response headers for this key, 2026-12-14
       rpm: null
-      rpd: null
-      tpm: null
+      rpd: 100
+      tpm: 8000
       tpd: null
 
 sampling:

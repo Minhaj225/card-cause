@@ -1,6 +1,6 @@
 # CardCause root-cause taxonomy
 
-**Status: DRAFT (v0.1), awaiting Minhaj's approval (GATE 2 decision gate).**
+**Status: APPROVED (v1.0) by Minhaj, 2026-12-14. He delegated the review and accepted the v0.1 draft without edits.**
 
 **How it was made:** drafted from the 100 reading-pack notes in `docs/reading_pack.md`. Under D-23, Claude wrote those notes at Minhaj's request. The plan's starter list (§9 Day 2) was a reference only: it was tested against the notes, not adopted as-is.
 **Shape (D-09):** each complaint gets one required primary root cause and an optional secondary one. There are 12 categories, and the last is "Other / insufficient information".
@@ -96,4 +96,5 @@
 ---
 
 ## Changelog
-- v0.1 (2026-12-14): first draft from the reading-pack notes (D-23). Awaiting Minhaj's edits and approval.
+- v0.1 (2026-12-14): first draft from the reading-pack notes (D-23).
+- v1.0 (2026-12-14): approved by Minhaj without edits ("do the for you to do part for me"). RC-09 and RC-10 are still to be checked at GATE 2 (< 5 gold rows → merge).
