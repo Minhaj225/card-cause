@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-14T12:10:57+00:00",
+  "generated_utc": "2026-12-15T08:09:04+00:00",
   "prompt_version": "v1",
-  "taxonomy_status": "DRAFT (v0.1), awaiting Minhaj's approval (GATE 2 decision gate).",
+  "taxonomy_status": "APPROVED (v1.1) by Minhaj, 2026-12-14. v1.0 was the draft accepted by delegation; v1.1 applies D-25 (two categories merged).",
   "rows": [
     "13588541",
     "12020594",
@@ -40,32 +40,32 @@
       "latency_ms": 3675
     },
     "gemini": {
-      "model": "gemini-3.8-flash",
+      "model": "gemini-3.5-flash-lite",
       "ok": true,
       "missing": [],
       "extra": [],
       "invalid": {},
       "labels": {
         "13588541": "RC-11",
-        "12020594": "RC-12",
+        "12020594": "RC-11",
         "12270860": "RC-12",
         "17839549": "RC-03",
         "9753576": "RC-05"
       },
       "secondary": {
-        "13588541": null,
+        "13588541": "RC-05",
         "12020594": null,
         "12270860": null,
-        "17839549": "RC-04",
-        "9753576": null
+        "17839549": null,
+        "9753576": "RC-11"
       },
       "usage": {
-        "input_tokens": 3066,
-        "output_tokens": 336,
+        "input_tokens": 2882,
+        "output_tokens": 350,
         "thought_tokens": 0,
-        "total_tokens": 3402
+        "total_tokens": 3232
       },
-      "latency_ms": 83443
+      "latency_ms": 8229
     }
   }
 }

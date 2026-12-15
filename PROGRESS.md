@@ -2,7 +2,7 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
-## Session 5 — Day 3, part 2 (2026-12-15, Fedora) — BLOCKED on D-06/D-07
+## Session 5 — Day 3, part 2 (2026-12-15, Fedora) — waiting for gemini-3.5-flash-lite limits
 
 **Done**
 - Guard check at 05:14 UTC: 16 Gemini requests in the rolling 24 h (llm_runs.csv) → 4 of RPD 20 free (fewer than the 11 needed). Planned around it: start at 08:01 UTC (Google's reset), resume as old entries drop out.
@@ -14,9 +14,12 @@ NEXT SESSION: Fedora
 
 **Blocked:** steps 5–7 (validation, D-17 rule, error analysis) need dev labels; no dev metrics exist. No test row was sent.
 
-**Waiting on Minhaj:** choose D-06/D-07 option. For C: read Groq's free-tier TPD (and RPM) for openai/gpt-oss-120b in the console and enter it in settings.yaml. For B: read the other model's limits in AI Studio.
+- **D-06 CHANGED (Minhaj): labeller → gemini-3.5-flash-lite** (stable per AI Studio docs, thinking_level supported, temperature ignored → D-22 unchanged). settings.yaml model switched; its limits set to null until read. Smoke test (5 reading-pack rows, no gold): ok on the first attempt, 5/5 ids, schema valid, 3,232 tokens, 8,229 ms (smoke_test.json, llm_runs.csv).
+- The 10 dev-b10 labels from 3.8-flash stay under their own model key; the new model starts dev-b10 from 0/80 (8 requests).
 
-**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, reports/metrics/llm_runs.csv.
+**Waiting on Minhaj:** read gemini-3.5-flash-lite free-tier RPM / RPD / TPM (TPD if shown) in AI Studio and give them to me (or enter them in settings.yaml → llm.limits.gemini). Then: re-size D-07, show estimates, run dev-b10, dev-b40-r1, dev-b40-r2, validate, D-17 rule, error analysis.
+
+**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, reports/metrics/{llm_runs.csv,smoke_test.json}.
 
 ## Session 4 — Day 3, part 1 (2026-12-14, Fedora)
 
