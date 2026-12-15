@@ -2,6 +2,22 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
+## Session 5 — Day 3, part 2 (2026-12-15, Fedora) — BLOCKED on D-06/D-07
+
+**Done**
+- Guard check at 05:14 UTC: 16 Gemini requests in the rolling 24 h (llm_runs.csv) → 4 of RPD 20 free (fewer than the 11 needed). Planned around it: start at 08:01 UTC (Google's reset), resume as old entries drop out.
+- `llm.max_retries` 4 → 2 (3 attempts per batch), because failed attempts count against RPD.
+- Guard estimates shown before running (dry run, no API call): dev-b10 70 rows / 7 requests / ~41,864 tokens; dev-b40-r1 and -r2 80 rows / 2 requests / ~47,844 tokens each (598 tokens/item measured).
+- **dev-b10 resumed at 08:01 UTC and stopped at once:** batch 1 got `HTTP 503 ... high demand` on all 3 attempts (llm_runs.csv). Second day of the same failure → stopped per CLAUDE.md §2.3. dev-b40 runs not started. Guard now: 19 of 20 in 24 h.
+- D-06 and D-07 re-opened in DECISIONS.md with options A (wait), B (other Gemini model), C (Groq primary, recommended if Groq TPD allows), D (smaller sample).
+- Tests: 74 passed. Ruff clean.
+
+**Blocked:** steps 5–7 (validation, D-17 rule, error analysis) need dev labels; no dev metrics exist. No test row was sent.
+
+**Waiting on Minhaj:** choose D-06/D-07 option. For C: read Groq's free-tier TPD (and RPM) for openai/gpt-oss-120b in the console and enter it in settings.yaml. For B: read the other model's limits in AI Studio.
+
+**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, reports/metrics/llm_runs.csv.
+
 ## Session 4 — Day 3, part 1 (2026-12-14, Fedora)
 
 **Done**
