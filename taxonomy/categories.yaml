@@ -5,8 +5,8 @@ categories:
   definition: The consumer reports a charge they (or the account holder) did not make
     or authorise, and the company's fraud or dispute handling failed. This includes
     a denial without real investigation, refusing the consumer's evidence, reversing
-    a provisional credit, not removing confirmed fraud, or a slow or careless response
-    such as card replacement.
+    a provisional credit on a charge the consumer did not authorise, not removing
+    confirmed fraud, or a slow or careless response such as card replacement.
   include: fraud claims denied with a canned reply; stolen or never-received card
     used for charges; authorized-user abuse (caregiver, employee) the issuer will
     not treat as fraud; charges beyond a one-time authorization; fraud response that
@@ -24,7 +24,7 @@ categories:
     by the merchant but not credited; recurring or subscription billing after cancel
     or pause; scams where the consumer authorised the payment; store-card return credits
     that never post; refunds a payment platform says it returned but the issuer can't
-    find.
+    find; a provisional credit reversed on a purchase the consumer made.
   exclude: transactions the consumer says they never authorised (→ RC-01).
 - key: RC-03
   label: Identity theft or account opened without consent
@@ -86,9 +86,10 @@ categories:
     and the company mishandled it: terms never provided, wrong information about plan
     status, SCRA protections not applied, or aggressive or misdirected collection
     contact.'
-  include: a hardship plan with no written terms; agents taking catch-up payments
-    without disclosing that the account was already closed; collection calls to someone
-    the company says is not authorised.
+  include: a hardship plan with no written terms; an agreed payment plan whose amount
+    or terms the company changed; agents taking catch-up payments without disclosing
+    that the account was already closed; collection calls to someone the company says
+    is not authorised.
   exclude: third-party debt-collector validation letters with no facts (→ RC-12).
 - key: RC-11
   label: Customer-service, communication or account-records failure
@@ -110,5 +111,7 @@ categories:
     problem is outside card servicing.
   include: templated credit-repair or statute-citing letters with no event; one-line
     complaints; debt-validation demands; complaints about marketing mail, network
-    content policy or unrelated topics.
+    content policy or unrelated topics; prepaid or gift cards; privacy or data-sharing
+    preferences; disputes aimed only at a credit bureau; legal theories with no servicing
+    event ("secured party creditor", UCC filings, arbitration demands).
   exclude: anything with enough facts to place in another category.

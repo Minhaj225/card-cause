@@ -34,3 +34,8 @@ ts_utc,provider,model,prompt_version,purpose,n_items,status,input_tokens,output_
 2026-12-15T08:14:17+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b40-r1,40,ok,14241,2846,0,17087,9052,
 2026-12-15T08:14:26+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b40-r2,40,ok,17855,2993,0,20848,8388,
 2026-12-15T08:14:36+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b40-r2,40,ok,14241,3003,0,17244,9714,
+2026-12-15T08:21:46+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,Transient,0,0,0,0,2017,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-15T08:21:52+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,Transient,0,0,0,0,4036,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-15T08:21:59+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,Transient,0,0,0,0,2860,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-15T08:32:14+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,ok,18144,2267,0,20411,10304,
+2026-12-15T08:32:27+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,ok,14530,2899,0,17429,12688,

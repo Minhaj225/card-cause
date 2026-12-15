@@ -203,3 +203,25 @@ def test_quota_stop_saves_progress():
 
 def test_test_split_refused_without_flag():
     assert main(["gold", "--split", "test"]) == 2
+
+
+def test_error_rate_stop_for_production_runs():
+    # every batch of 10 drops 1 id (10% > 2%); the rate is judged once 200 items are in
+    fc = FakeClient([lambda ids: answer(ids, drop=(ids[0],))] * 40)
+    con = duckdb.connect(":memory:")
+    spec = RunSpec("v1", "main", 10, "gemini", "m")
+    r = Runner(con, spec, fc, CATS, CFG, seed=42, now=lambda: datetime(2026, 1, 1),
+               max_error_rate=0.02)  # fmt: skip
+    s = r.run(rows(400))
+    assert s.stopped == "error_rate"
+    assert len(fc.calls) == 20  # 20 batches = 180 ok + 20 missing = 200 items, rate 10%
+
+
+def test_error_rate_ignored_without_limit():
+    fc = FakeClient([lambda ids: answer(ids, drop=(ids[0],))] * 30)
+    con, r = runner(fc)
+    assert r.run(rows(300)).stopped == ""
+
+
+def test_all_refused_unless_prompt_frozen():
+    assert main(["all", "--prompt", "not-frozen", "--estimate"]) == 2

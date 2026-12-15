@@ -1,7 +1,8 @@
 """Batch LLM labelling runner (PLAN §10, D-17, D-22, D-26).
 
 What it does, in order:
-1. Picks the complaints to label (today: a gold split; Day 3 step 6 adds the frame).
+1. Picks the complaints to label: a gold split (`gold`) or core.labelling_frame (`all`,
+   D-07 option C: every narrative in the window, run_id 'main').
 2. Skips every complaint that already has an 'ok' row in core.labels for the same
    (prompt_version, model, run_id) — the cache. Failed rows are retried on the next run.
 3. Shuffles the rest with the project seed and cuts them into batches of `batch_size`.
@@ -15,7 +16,8 @@ What it does, in order:
 
 Safety rails: runs over 50 rows refuse to start without --confirm (and print the quota
 estimate); the test split refuses without --confirm-test and every test run is appended to
-reports/metrics/test_runs.jsonl; a daily-quota stop saves progress and exits 0.
+reports/metrics/test_runs.jsonl; a daily-quota stop saves progress and exits 0; the `all`
+run stops when schema / missing-ID errors exceed 2% of items (PLAN §9 Day 3).
 """
 
 from __future__ import annotations
@@ -48,6 +50,9 @@ from rca.sql_runner import run_sql_file
 log = logging.getLogger(__name__)
 
 LABELS_SQL = ROOT / "sql" / "core" / "01_labels.sql"
+FRAME_SQL = ROOT / "sql" / "core" / "02_labelling_frame.sql"
+MAX_ERROR_RATE = 0.02  # PLAN §9 Day 3: stop if schema / missing-ID errors exceed 2%
+MIN_ITEMS_FOR_RATE = 200  # do not judge the rate on the first few batches
 CONFIRM_ROWS = 50  # PLAN §2.2: runs over 50 rows need an estimate and a "go"
 LABEL_COLUMNS = [
     "complaint_id", "prompt_version", "provider", "model", "run_id", "batch_id",
@@ -166,7 +171,7 @@ class RunSummary:
     pending: int = 0
     requests: int = 0
     statuses: Counter = field(default_factory=Counter)
-    stopped: str = ""  # "" = finished, "quota" = daily quota reached, "api_error" = service down
+    stopped: str = ""  # "" finished | "quota" | "api_error" (service down) | "error_rate"
 
 
 class Runner:
@@ -179,6 +184,7 @@ class Runner:
         cfg: dict[str, Any],
         seed: int,
         now: Callable[[], datetime] = lambda: datetime.now(UTC).replace(tzinfo=None),
+        max_error_rate: float | None = None,
     ):
         self.con, self.spec, self.client, self.cfg, self.seed, self.now = (
             con, spec, client, cfg, seed, now,
@@ -188,7 +194,17 @@ class Runner:
         self.schema = build_schema(categories)
         self.tpm = (cfg.get("limits") or {}).get(spec.provider, {}).get("tpm")
         self.summary = RunSummary()
+        self.max_error_rate = max_error_rate
         run_sql_file(con, LABELS_SQL)
+
+    def error_rate_exceeded(self) -> bool:
+        """Schema / missing-ID errors as a share of items answered (api_error excluded)."""
+        if self.max_error_rate is None:
+            return False
+        st = self.summary.statuses
+        errs = st["schema_error"] + st["missing_in_batch"]
+        items = errs + st["ok"]
+        return items >= MIN_ITEMS_FOR_RATE and errs / items > self.max_error_rate
 
     # -- cache
     def done_ids(self) -> set[int]:
@@ -339,6 +355,11 @@ class Runner:
             for n, b in enumerate(batches, 1):
                 log.info("batch %d/%d (%d items)", n, len(batches), len(b))
                 retry += self.run_batch(b, by_id, f"{self.spec.run_id}-{stamp}-{n:03d}")
+                if self.error_rate_exceeded():
+                    self.summary.stopped = "error_rate"
+                    log.error("schema / missing-ID errors above %.0f%%: stopping, report it",
+                              100 * self.max_error_rate)  # fmt: skip
+                    return self.summary
             for n, cid in enumerate(retry, 1):
                 log.info("single-item retry %d/%d (id %s)", n, len(retry), cid)
                 self.run_batch([cid], by_id, f"{self.spec.run_id}-{stamp}-r{n:03d}")
@@ -382,33 +403,47 @@ def append_test_run(record: dict[str, Any]) -> None:
 # ---------------------------------------------------------------- CLI
 
 
+def frame_ids(con: duckdb.DuckDBPyConnection) -> list[int]:
+    """(Re)build core.labelling_frame from stg and return its ids (D-07 option C)."""
+    run_sql_file(con, FRAME_SQL)
+    return [r[0] for r in con.execute("SELECT complaint_id FROM core.labelling_frame").fetchall()]
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     s = load_settings()
     llm = s["llm"]
     ap = argparse.ArgumentParser(description="Label complaints with the LLM (cached)")
-    ap.add_argument("target", choices=["gold"])
+    ap.add_argument("target", choices=["gold", "all"], help="gold split, or the labelling frame")
     ap.add_argument("--split", default="dev")
     ap.add_argument("--prompt", default=llm.get("prompt_version") or "v1")
     ap.add_argument("--batch-size", type=int, default=int(llm["batch_size"]))
-    ap.add_argument("--run-id", default=None, help="default: <split>-b<batch>")
+    ap.add_argument("--run-id", default=None, help="default: <split>-b<batch>, or 'main' for all")
     ap.add_argument("--provider", default=llm["provider"])
     ap.add_argument("--confirm", action="store_true", help="go for runs over 50 rows")
     ap.add_argument("--confirm-test", action="store_true", help="allow the test split")
+    ap.add_argument("--estimate", action="store_true", help="print the quota estimate and exit")
     a = ap.parse_args(argv)
 
-    if a.split == "test" and not a.confirm_test:
+    if a.target == "gold" and a.split == "test" and not a.confirm_test:
         log.error("test split refused: run on test only once a prompt version is frozen")
         return 2
+    if a.target == "all" and a.prompt != llm.get("frozen_prompt_version"):
+        log.error("`all` labels production rows: prompt %s is not the frozen version (%s)",
+                  a.prompt, llm.get("frozen_prompt_version"))  # fmt: skip
+        return 2
     model = llm["model"] if a.provider == llm["provider"] else llm["fallback_model"]
-    spec = RunSpec(a.prompt, a.run_id or f"{a.split}-b{a.batch_size}", a.batch_size,
-                   a.provider, model)  # fmt: skip
+    default_run = "main" if a.target == "all" else f"{a.split}-b{a.batch_size}"
+    spec = RunSpec(a.prompt, a.run_id or default_run, a.batch_size, a.provider, model)
     limits = (llm.get("limits") or {}).get(a.provider) or {}
 
     with duckdb.connect(str(project_path("db"))) as con:
         client = LLMClient(a.provider, model)
-        runner = Runner(con, spec, client, load_categories(), llm, int(s["project"]["seed"]))
-        ids = gold_ids(a.split)
+        runner = Runner(
+            con, spec, client, load_categories(), llm, int(s["project"]["seed"]),
+            max_error_rate=MAX_ERROR_RATE if a.target == "all" else None,
+        )  # fmt: skip
+        ids = frame_ids(con) if a.target == "all" else gold_ids(a.split)
         pending = len(set(ids) - runner.done_ids())
         est = quota_estimate(
             pending, a.batch_size,
@@ -416,6 +451,10 @@ def main(argv: list[str] | None = None) -> int:
         )  # fmt: skip
         used = client.used_last_24h()
         log.info("quota estimate: %s; used in last 24 h: %d requests", est, used[0])
+        if a.estimate:
+            print(json.dumps({"target": a.target, "run_id": spec.run_id, "frame_rows": len(ids),
+                              "used_last_24h_requests": used[0], **est}, indent=2))  # fmt: skip
+            return 0
         if pending > CONFIRM_ROWS:
             if not limits.get("rpd") and not limits.get("tpd"):
                 log.error("no daily limits in settings.yaml: runs over 50 rows are refused")
@@ -427,7 +466,7 @@ def main(argv: list[str] | None = None) -> int:
         summary = runner.run(fetch_rows(con, ids))
 
     log.info("run %s: %s", spec.run_id, summary)
-    if a.split == "test":
+    if a.target == "gold" and a.split == "test":
         append_test_run({
             "ts_utc": datetime.now(UTC).isoformat(timespec="seconds"), "event": "classify",
             "prompt_version": spec.prompt_version, "model": model, "run_id": spec.run_id,
@@ -437,6 +476,9 @@ def main(argv: list[str] | None = None) -> int:
         print("Provider kept failing (5xx / dropped connections). Progress saved: re-run later.")
     if summary.stopped == "quota":
         print("Daily free quota reached. Progress saved: resume after reset.")
+    if summary.stopped == "error_rate":
+        print("Schema / missing-ID errors above 2%: stopped. Report before re-running.")
+        return 1
     return 0
 
 

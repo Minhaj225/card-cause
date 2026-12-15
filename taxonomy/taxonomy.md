@@ -1,6 +1,6 @@
 # CardCause root-cause taxonomy
 
-**Status: APPROVED (v1.1) by Minhaj, 2026-12-14. v1.0 was the draft accepted by delegation; v1.1 applies D-25 (two categories merged).**
+**Status: APPROVED (v1.2) by Minhaj, 2026-12-15 (delegated: recommended options). v1.0 was the draft accepted by delegation; v1.1 applies D-25 (two categories merged); v1.2 applies the dev error analysis of prompt v1 (D-27).**
 
 **How it was made:** drafted from the 100 reading-pack notes in `docs/reading_pack.md`. Under D-23, Claude wrote those notes at Minhaj's request. The plan's starter list (§9 Day 2) was a reference only: it was tested against the notes, not adopted as-is.
 **Shape (D-09):** each complaint gets one required primary root cause and an optional secondary one. There are 10 categories (two keys were retired in v1.1 and are not reused), and the last is "Other / insufficient information".
@@ -11,15 +11,17 @@
 ## Global tie-break rules
 
 1. **Earliest failure in the causal chain.** For example, a late fee that follows a payment the company lost is RC-05, not RC-06.
-2. **Credit-report complaints go to their cause first.** If the narrative says why the report is wrong (identity theft → RC-03, lost payment → RC-05, dispute denied → RC-01/02), use that cause. Use RC-11 (account-records failure) only when the reporting itself is the failure and the narrative has account-specific facts.
-3. **Templates without facts → RC-12.** This covers credit-repair-style letters that cite statutes but describe no event ("late payments are inaccurate, verify or delete").
+2. **Templates without facts → RC-12 (checked first).** Ask: *what did the company do or fail to do?* If the narrative never says, use RC-12. This covers credit-repair-style letters that cite statutes but describe no event ("late payments are inaccurate, verify or delete"), and bare "these accounts are fraudulent, remove them" requests with no account facts.
+3. **Credit-report complaints go to their cause next.** If the narrative says what happened (identity theft with account facts → RC-03, lost payment → RC-05, dispute denied → RC-01/02), use that cause. Use RC-11 (account-records failure) only when the reporting itself is the failure and the narrative has account-specific facts.
 4. **RC-01 vs RC-02:** if the consumer says they did not make or authorise the transaction, use RC-01. If they made the purchase but dispute the goods, service or refund, use RC-02.
-5. **Secondary label:** use it only when a second, distinct failure is clearly stated (e.g. RC-01 primary + RC-11 when the issuer also never answered). Leave it empty otherwise.
+5. **RC-11 is a last resort.** If a payment, refund, dispute, hardship request or account decision failed, that is the root cause; poor service around it is RC-11 as secondary.
+6. **Hardship first.** If the consumer asked for hardship help or a payment plan, or an agreed plan's amount or terms were changed, use RC-09 before RC-05 or RC-06.
+7. **Secondary label:** use it only when a second, distinct failure is clearly stated (e.g. RC-01 primary + RC-11 when the issuer also never answered). Leave it empty otherwise.
 
 ---
 
 ## RC-01 · Unauthorized-charge or fraud claim mishandled
-**Definition:** The consumer reports a charge they (or the account holder) did not make or authorise, and the company's fraud or dispute handling failed. This includes a denial without real investigation, refusing the consumer's evidence, reversing a provisional credit, not removing confirmed fraud, or a slow or careless response such as card replacement.
+**Definition:** The consumer reports a charge they (or the account holder) did not make or authorise, and the company's fraud or dispute handling failed. This includes a denial without real investigation, refusing the consumer's evidence, reversing a provisional credit on a charge the consumer did not authorise, not removing confirmed fraud, or a slow or careless response such as card replacement.
 **Include:** fraud claims denied with a canned reply; stolen or never-received card used for charges; authorized-user abuse (caregiver, employee) the issuer will not treat as fraud; charges beyond a one-time authorization; fraud response that left the consumer without a card.
 **Exclude:** purchases the consumer did make but disputes on quality, delivery or refund (→ RC-02); new accounts opened in the consumer's name (→ RC-03).
 **Tie-break:** if the complaint is mainly about credit-report damage after a denied fraud claim, it stays RC-01 (earliest failure).
@@ -27,7 +29,7 @@
 
 ## RC-02 · Merchant or partner dispute/refund mishandled
 **Definition:** The consumer made the purchase, but the merchant did not deliver, refund or perform as promised, and the card company's dispute (chargeback) process sided with the merchant or stalled; or a refund or credit is stuck between the card issuer and a partner (retailer, payment platform), with each side pointing to the other.
-**Include:** non-delivery or wrong address; service not performed; refunds promised by the merchant but not credited; recurring or subscription billing after cancel or pause; scams where the consumer authorised the payment; store-card return credits that never post; refunds a payment platform says it returned but the issuer can't find.
+**Include:** non-delivery or wrong address; service not performed; refunds promised by the merchant but not credited; recurring or subscription billing after cancel or pause; scams where the consumer authorised the payment; store-card return credits that never post; refunds a payment platform says it returned but the issuer can't find; a provisional credit reversed on a purchase the consumer made.
 **Exclude:** transactions the consumer says they never authorised (→ RC-01).
 **Examples:** 14488718, 21755227, 20961145, 17392558, 22320099, 15041002, 19072417, 9949318
 
@@ -63,7 +65,7 @@
 
 ## RC-09 · Hardship, collections or payment-plan handling
 **Definition:** The consumer asked for hardship help or a payment plan, or was in collections, and the company mishandled it: terms never provided, wrong information about plan status, SCRA protections not applied, or aggressive or misdirected collection contact.
-**Include:** a hardship plan with no written terms; agents taking catch-up payments without disclosing that the account was already closed; collection calls to someone the company says is not authorised.
+**Include:** a hardship plan with no written terms; an agreed payment plan whose amount or terms the company changed; agents taking catch-up payments without disclosing that the account was already closed; collection calls to someone the company says is not authorised.
 **Exclude:** third-party debt-collector validation letters with no facts (→ RC-12).
 **Examples:** 17834325, 11216980
 
@@ -75,7 +77,7 @@
 
 ## RC-12 · Other / insufficient information
 **Definition:** The narrative does not say what failed on the company's side, or the problem is outside card servicing.
-**Include:** templated credit-repair or statute-citing letters with no event; one-line complaints; debt-validation demands; complaints about marketing mail, network content policy or unrelated topics.
+**Include:** templated credit-repair or statute-citing letters with no event; one-line complaints; debt-validation demands; complaints about marketing mail, network content policy or unrelated topics; prepaid or gift cards; privacy or data-sharing preferences; disputes aimed only at a credit bureau; legal theories with no servicing event ("secured party creditor", UCC filings, arbitration demands).
 **Exclude:** anything with enough facts to place in another category.
 **Examples:** 13390313, 16068199, 12295473, 16904129, 15534976, 11388340, 12213376, 12270860, 14869772
 
@@ -84,4 +86,5 @@
 ## Changelog
 - v0.1 (2026-12-14): first draft from the reading-pack notes (D-23).
 - v1.0 (2026-12-14): approved by Minhaj without edits ("do the for you to do part for me").
+- v1.2 (2026-12-15): D-27 (dev error analysis of prompt v1, approved by Minhaj's delegation). Tie-break: the RC-12 template test now comes before the credit-report rule; new rules "RC-11 last resort" and "hardship first". RC-01 provisional-credit wording limited to unauthorised charges; RC-02 include gains reversed provisional credits on purchases the consumer made; RC-09 include gains changed payment-plan terms; RC-12 include gains prepaid/gift cards, privacy, bureau-only disputes and legal theories. No category added or removed; no gold label changed.
 - v1.1 (2026-12-14): D-25 approved. RC-10 (partner handoff) merged into RC-02; RC-04 (credit-reporting error) merged into RC-11. Keys RC-04 and RC-10 retired. 10 categories.

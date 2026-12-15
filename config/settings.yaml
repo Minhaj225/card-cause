@@ -60,7 +60,8 @@ llm:
   model: gemini-3.5-flash-lite  # D-06 CHANGED 2026-12-15 (3.8-flash: 503s two days); stable per AI Studio docs 2026-12-15
   fallback_provider: groq
   fallback_model: openai/gpt-oss-120b
-  prompt_version: v1       # current dev prompt; the frozen version is recorded in DECISIONS/CHANGELOG
+  prompt_version: v2       # current dev prompt; the frozen version is recorded in DECISIONS/CHANGELOG
+  frozen_prompt_version: null  # set only when a version is frozen (D-27); `make classify-all` refuses otherwise
   batch_size: 40           # D-17: batch 40 adopted 2026-12-15 (dev macro-F1 within 0.03 of batch 10)
   thinking_level: low      # D-22: Gemini 3.6+ ignores temperature; reproducibility comes from the cache
   max_output_tokens: 8192  # per request; D-07 A: room for a batch of 40 + thinking

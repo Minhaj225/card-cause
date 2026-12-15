@@ -1,0 +1,246 @@
+{
+  "generated_utc": "2026-12-15T08:32:35+00:00",
+  "prompt_version": "v2",
+  "model": "gemini-3.5-flash-lite",
+  "run_id": "dev-b40",
+  "split": "dev",
+  "batch_size": 40,
+  "reference": "Gold labels: 197 by Claude, 3 by Minhaj (D-24). Metrics measure agreement with these reference labels, not accuracy against a human benchmark.",
+  "n_gold": 80,
+  "n_labelled_ok": 80,
+  "coverage": 1.0,
+  "status_counts": {
+    "ok": 80
+  },
+  "accuracy": 0.7375,
+  "accuracy_ci95": [
+    0.6375,
+    0.8375
+  ],
+  "macro_f1": 0.7255,
+  "macro_f1_ci95": [
+    0.6021,
+    0.8063
+  ],
+  "weighted_f1": 0.7292,
+  "cohen_kappa": 0.7064,
+  "per_class": {
+    "RC-01": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "support": 9,
+      "predicted": 12
+    },
+    "RC-02": {
+      "precision": 0.8462,
+      "recall": 1.0,
+      "f1": 0.9167,
+      "support": 11,
+      "predicted": 13
+    },
+    "RC-03": {
+      "precision": 0.4444,
+      "recall": 0.8,
+      "f1": 0.5714,
+      "support": 5,
+      "predicted": 9
+    },
+    "RC-05": {
+      "precision": 0.4444,
+      "recall": 0.8,
+      "f1": 0.5714,
+      "support": 5,
+      "predicted": 9
+    },
+    "RC-06": {
+      "precision": 0.7143,
+      "recall": 0.7143,
+      "f1": 0.7143,
+      "support": 7,
+      "predicted": 7
+    },
+    "RC-07": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4,
+      "predicted": 4
+    },
+    "RC-08": {
+      "precision": 0.9091,
+      "recall": 0.8333,
+      "f1": 0.8696,
+      "support": 12,
+      "predicted": 11
+    },
+    "RC-09": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667,
+      "support": 5,
+      "predicted": 4
+    },
+    "RC-11": {
+      "precision": 0.6667,
+      "recall": 0.4,
+      "f1": 0.5,
+      "support": 10,
+      "predicted": 6
+    },
+    "RC-12": {
+      "precision": 1.0,
+      "recall": 0.4167,
+      "f1": 0.5882,
+      "support": 12,
+      "predicted": 5
+    }
+  },
+  "confusion": {
+    "labels": [
+      "RC-01",
+      "RC-02",
+      "RC-03",
+      "RC-05",
+      "RC-06",
+      "RC-07",
+      "RC-08",
+      "RC-09",
+      "RC-11",
+      "RC-12"
+    ],
+    "counts": [
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        1,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        5
+      ]
+    ]
+  },
+  "evidence_not_found_rate": 0.1,
+  "secondary_match_rate": 0.0625,
+  "usage": {
+    "requests_with_answer": 2,
+    "input_tokens": 32674,
+    "output_tokens": 5166,
+    "tokens_per_request_mean": 18920.0,
+    "tokens_per_complaint": 473.0,
+    "latency_ms_p50": 11496.0,
+    "latency_ms_p95": 12568.8
+  }
+}

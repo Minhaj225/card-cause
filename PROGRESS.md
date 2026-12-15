@@ -19,11 +19,20 @@ NEXT SESSION: Fedora
 - Makefile help: several runs go in one variable, `VS="dev-b40-r2 dev-b10"` (repeating VS= keeps only the last).
 - Tests: 74 passed. Ruff clean. No test row was sent.
 
-**Waiting on Minhaj:** (1) approve prompt v2 changes P1–P4 and taxonomy change P5; (2) decide the 2 reference-label candidates (13790237, 18724333); (3) D-07 option A/B/C.
+**Later the same session (Minhaj delegated: "choose the best recommended approaches until Day 4")**
+- D-27 (delegated): prompt_v2 (P1–P4) and taxonomy v1.2 (P5 + matching wording; categories.yaml regenerated). Reference-label candidates 13790237 / 18724333 kept unchanged (gold changes are Minhaj's own call). Freeze rule pre-registered.
+- D-07 → option C (full population, 76,431 narratives, batch 40, ~1,911 requests).
+- v2 dev run `dev-b40`: one 503 burst (3 attempts), retried after 10 min → 80/80 ok. Dev macro-F1 0.7255 [0.6021, 0.8063], accuracy 0.7375 [0.6375, 0.8375], κ 0.7064, evidence not found 0.1 (validation_v2_dev_dev-b40.json) → v2 wins under the D-27 rule.
+- Evidence check: most v2 "not found" quotes are case / possessive-spacing / markdown differences; 1 changes a fact. D-28 PROPOSED (add a loose match, report both).
+- Built for production: sql/core/02_labelling_frame.sql, `classify all` (run_id main, frozen-prompt guard, 2% schema/missing-ID stop), `--estimate`, `make estimate-quota`, `make classify-all`. settings: prompt_version v2, frozen_prompt_version null.
+- prompts/CHANGELOG.md, reports/what_didnt_work.md, WALKTHROUGH entries. Tests: 77 passed. Ruff clean.
+- **Not done: freezing v2 and the single test run** — held for Minhaj's explicit OK (the brief reserved it). Then: validate test, optional Groq second opinion on test, `make estimate-quota`, `make classify-all CONFIRM=yes` daily.
 
-**Next (Fedora):** write prompt_v2 → dev run at batch 40 (2 requests) → validate → if frozen with Minhaj's OK, one test run (3 requests) → production labelling per D-07.
+**Waiting on Minhaj:** (1) OK to freeze v2 and run test once; (2) D-28; (3) the 2 reference-label candidates (optional review).
 
-**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, Makefile, reports/metrics/{llm_runs.csv,smoke_test.json,validation_v1_dev_dev-b10.json,validation_v1_dev_dev-b40-r1.json}, reports/figures/06_confusion_*.png, reports/error_analysis/{v1_dev_dev-b10.md,v1_dev_dev-b40-r1.md,v1_dev_summary.md}.
+**Next (Fedora):** after the OK: `frozen_prompt_version: v2`, `make classify-gold SPLIT=test PROMPT=v2 BATCH=40 RUN=test-b40 CONFIRM=yes CONFIRM_TEST=yes` (3 requests), `make validate SPLIT=test PROMPT=v2 BATCH=40 RUN=test-b40`, GATE 3 review, then `make classify-all CONFIRM=yes` daily after 13:30 IST.
+
+**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, Makefile, taxonomy/{taxonomy.md,categories.yaml}, prompts/{prompt_v2.txt,CHANGELOG.md}, sql/core/02_labelling_frame.sql, src/rca/classify.py, tests/test_classify.py, docs/WALKTHROUGH.md, reports/what_didnt_work.md, reports/metrics/{llm_runs.csv,smoke_test.json,validation_v1_dev_dev-b10.json,validation_v1_dev_dev-b40-r1.json,validation_v2_dev_dev-b40.json}, reports/figures/06_confusion_*.png, reports/error_analysis/{v1_dev_dev-b10.md,v1_dev_dev-b40-r1.md,v1_dev_summary.md,v2_dev_dev-b40.md}.
 
 ## Session 4 — Day 3, part 1 (2026-12-14, Fedora)
 
