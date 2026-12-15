@@ -32,6 +32,8 @@ NEXT SESSION: Fedora
 - `make classify-all`: first start at 10:24 UTC hit 3 × 503 (stopped, 40 rows api_error). Lesson: two runs can't share the DuckDB file (the first Groq start lost the lock and sent nothing). Second start at 10:49 UTC: 2 batches ok (80 rows), then 3 × 503 → stopped. Same failure twice → stopped per §2.3; D-29 PROPOSED (unattended resume with a capped number of retries per day). Flash-Lite today: 20 ok / 11 × 503 in 3 bursts (llm_runs.csv).
 
 - D-29 APPROVED: `make classify-daily` (src/rca/classify_daily.py, tests/test_classify_daily.py; settings llm.daily_resume). `classify.run_cli` now also returns why a run stopped. Tests: 80 passed.
+- **Production day 1 (classify-daily, 10:49–14:57 UTC):** ended on the cap `max_service_stops` (10 service stops, every one a 503 "high demand" burst; labelling_runs.jsonl). core.labels run main / v2: 9,273 ok, 7 missing_in_batch, 386 api_error (retried next run) → coverage 9,273 / 76,431 = 12.1%. classify:main requests: 233 ok, 70 Transient (llm_runs.csv); 324 flash-lite requests in the last 24 h. Throughput is limited by Gemini overload, not by RPD. Tests 80 passed, `make lint` clean.
+- Watch rule: if day 2 also stalls below ~20% coverage, bring D-06/D-07 back to Minhaj with options (no provider switch without his OK).
 
 **Waiting on Minhaj:** (1) D-28; (3) optional review of 13790237 / 18724333.
 
