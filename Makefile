@@ -17,7 +17,7 @@ help:
 	@echo "make taxonomy      taxonomy/categories.yaml from the APPROVED taxonomy.md"
 	@echo "make smoke-test    one 5-row reading-pack batch per provider (PROVIDER=gemini)"
 	@echo "make classify-gold  label a gold split (SPLIT=dev PROMPT=v1 BATCH=10 RUN=dev-b10 CONFIRM=yes)"
-	@echo "make validate       metrics for a run (SPLIT PROMPT BATCH RUN, VS=<other run_id>)"
+	@echo "make validate       metrics for a run (SPLIT PROMPT BATCH RUN, VS="<run_id> [<run_id> ...]")"
 	@echo "make test       pytest"
 	@echo "make lint       ruff check + format check"
 

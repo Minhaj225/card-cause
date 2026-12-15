@@ -22,3 +22,15 @@ ts_utc,provider,model,prompt_version,purpose,n_items,status,input_tokens,output_
 2026-12-15T08:01:07+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,1275,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
 2026-12-15T08:01:12+00:00,gemini,gemini-3.8-flash,v1,classify:dev-b10,10,Transient,0,0,0,0,605,"HTTP 503: gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
 2026-12-15T08:09:12+00:00,gemini,gemini-3.5-flash-lite,v1,smoke,5,ok,2882,350,0,3232,8229,
+2026-12-15T08:13:22+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,4351,766,0,5117,4889,
+2026-12-15T08:13:26+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,6561,593,0,7154,4689,
+2026-12-15T08:13:32+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,5321,765,0,6086,5502,
+2026-12-15T08:13:37+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,7223,754,0,7977,5298,
+2026-12-15T08:13:42+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,5380,724,0,6104,4996,
+2026-12-15T08:13:47+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,4793,775,0,5568,4602,
+2026-12-15T08:13:53+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,5048,791,0,5839,6306,
+2026-12-15T08:13:58+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b10,10,ok,4621,774,0,5395,4696,
+2026-12-15T08:14:08+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b40-r1,40,ok,17855,3055,0,20910,9323,
+2026-12-15T08:14:17+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b40-r1,40,ok,14241,2846,0,17087,9052,
+2026-12-15T08:14:26+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b40-r2,40,ok,17855,2993,0,20848,8388,
+2026-12-15T08:14:36+00:00,gemini,gemini-3.5-flash-lite,v1,classify:dev-b40-r2,40,ok,14241,3003,0,17244,9714,

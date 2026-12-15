@@ -1,0 +1,258 @@
+{
+  "generated_utc": "2026-12-15T08:15:02+00:00",
+  "prompt_version": "v1",
+  "model": "gemini-3.5-flash-lite",
+  "run_id": "dev-b40-r1",
+  "split": "dev",
+  "batch_size": 40,
+  "reference": "Gold labels: 197 by Claude, 3 by Minhaj (D-24). Metrics measure agreement with these reference labels, not accuracy against a human benchmark.",
+  "n_gold": 80,
+  "n_labelled_ok": 80,
+  "coverage": 1.0,
+  "status_counts": {
+    "ok": 80
+  },
+  "accuracy": 0.7125,
+  "accuracy_ci95": [
+    0.6125,
+    0.8
+  ],
+  "macro_f1": 0.659,
+  "macro_f1_ci95": [
+    0.5574,
+    0.739
+  ],
+  "weighted_f1": 0.6712,
+  "cohen_kappa": 0.6778,
+  "per_class": {
+    "RC-01": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.9474,
+      "support": 9,
+      "predicted": 10
+    },
+    "RC-02": {
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696,
+      "support": 11,
+      "predicted": 12
+    },
+    "RC-03": {
+      "precision": 0.4444,
+      "recall": 0.8,
+      "f1": 0.5714,
+      "support": 5,
+      "predicted": 9
+    },
+    "RC-05": {
+      "precision": 0.3333,
+      "recall": 0.4,
+      "f1": 0.3636,
+      "support": 5,
+      "predicted": 6
+    },
+    "RC-06": {
+      "precision": 0.6667,
+      "recall": 0.8571,
+      "f1": 0.75,
+      "support": 7,
+      "predicted": 9
+    },
+    "RC-07": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4,
+      "predicted": 4
+    },
+    "RC-08": {
+      "precision": 1.0,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "support": 12,
+      "predicted": 11
+    },
+    "RC-09": {
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.2857,
+      "support": 5,
+      "predicted": 2
+    },
+    "RC-11": {
+      "precision": 0.5625,
+      "recall": 0.9,
+      "f1": 0.6923,
+      "support": 10,
+      "predicted": 16
+    },
+    "RC-12": {
+      "precision": 1.0,
+      "recall": 0.0833,
+      "f1": 0.1538,
+      "support": 12,
+      "predicted": 1
+    }
+  },
+  "confusion": {
+    "labels": [
+      "RC-01",
+      "RC-02",
+      "RC-03",
+      "RC-05",
+      "RC-06",
+      "RC-07",
+      "RC-08",
+      "RC-09",
+      "RC-11",
+      "RC-12"
+    ],
+    "counts": [
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        1,
+        4,
+        0,
+        1,
+        0,
+        0,
+        1,
+        4,
+        1
+      ]
+    ]
+  },
+  "evidence_not_found_rate": 0.0375,
+  "secondary_match_rate": 0.05,
+  "usage": {
+    "requests_with_answer": 2,
+    "input_tokens": 32096,
+    "output_tokens": 5901,
+    "tokens_per_request_mean": 18998.5,
+    "tokens_per_complaint": 474.9625,
+    "latency_ms_p50": 9187.5,
+    "latency_ms_p95": 9309.45
+  },
+  "vs_runs": {
+    "dev-b40-r2": {
+      "n": 80,
+      "agreement": 0.9125,
+      "cohen_kappa": 0.8997
+    },
+    "dev-b10": {
+      "n": 80,
+      "agreement": 0.7625,
+      "cohen_kappa": 0.7311
+    }
+  }
+}

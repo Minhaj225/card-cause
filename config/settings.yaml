@@ -61,7 +61,7 @@ llm:
   fallback_provider: groq
   fallback_model: openai/gpt-oss-120b
   prompt_version: v1       # current dev prompt; the frozen version is recorded in DECISIONS/CHANGELOG
-  batch_size: 10           # D-17 (CHANGED to 10)
+  batch_size: 40           # D-17: batch 40 adopted 2026-12-15 (dev macro-F1 within 0.03 of batch 10)
   thinking_level: low      # D-22: Gemini 3.6+ ignores temperature; reproducibility comes from the cache
   max_output_tokens: 8192  # per request; D-07 A: room for a batch of 40 + thinking
   # Request-size estimate for the throttle and the TPM split only (not reported anywhere):
@@ -74,10 +74,10 @@ llm:
   # Free-tier limits per provider: Minhaj reads them from AI Studio / the Groq console on
   # the day and types them here. null = unknown, and runs over 50 rows are refused.
   limits:
-    gemini:  # gemini-3.5-flash-lite: Minhaj reads the free-tier limits in AI Studio (null until then)
-      rpm: null
-      rpd: null
-      tpm: null
+    gemini:  # gemini-3.5-flash-lite, from AI Studio (Minhaj), 2026-12-15; TPD not shown there
+      rpm: 15
+      rpd: 500
+      tpm: 250000
       tpd: null
       # previous model gemini-3.8-flash (AI Studio, 2026-12-14): rpm 5, rpd 20, tpm 250000
     groq:  # rpd/tpm read from x-ratelimit-* response headers for this key, 2026-12-14

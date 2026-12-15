@@ -2,24 +2,28 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
-## Session 5 — Day 3, part 2 (2026-12-15, Fedora) — waiting for gemini-3.5-flash-lite limits
+## Session 5 — Day 3, part 2 (2026-12-15, Fedora)
 
 **Done**
-- Guard check at 05:14 UTC: 16 Gemini requests in the rolling 24 h (llm_runs.csv) → 4 of RPD 20 free (fewer than the 11 needed). Planned around it: start at 08:01 UTC (Google's reset), resume as old entries drop out.
-- `llm.max_retries` 4 → 2 (3 attempts per batch), because failed attempts count against RPD.
-- Guard estimates shown before running (dry run, no API call): dev-b10 70 rows / 7 requests / ~41,864 tokens; dev-b40-r1 and -r2 80 rows / 2 requests / ~47,844 tokens each (598 tokens/item measured).
-- **dev-b10 resumed at 08:01 UTC and stopped at once:** batch 1 got `HTTP 503 ... high demand` on all 3 attempts (llm_runs.csv). Second day of the same failure → stopped per CLAUDE.md §2.3. dev-b40 runs not started. Guard now: 19 of 20 in 24 h.
-- D-06 and D-07 re-opened in DECISIONS.md with options A (wait), B (other Gemini model), C (Groq primary, recommended if Groq TPD allows), D (smaller sample).
-- Tests: 74 passed. Ruff clean.
+- Guard at 05:14 UTC: 16 gemini-3.8-flash requests in 24 h → 4 of 20 free. `llm.max_retries` 4 → 2 (failed attempts count against RPD).
+- dev-b10 on gemini-3.8-flash at 08:01 UTC: 3 × HTTP 503 "high demand" → stopped (second day). D-06/D-07 re-opened.
+- **D-06 CHANGED (Minhaj): gemini-3.5-flash-lite** (stable; thinking_level supported; temperature ignored, so D-22 unchanged). Limits from AI Studio: RPM 15, RPD 500, TPM 250,000. Smoke ok (3,232 tokens, 8,229 ms).
+- Dev runs, all ok, 12 requests, no retries: dev-b10 80/80, dev-b40-r1 80/80, dev-b40-r2 80/80 (llm_runs.csv).
+- Validation (agreement with the reference labels, D-24):
+  - dev-b10: accuracy 0.6875 [0.5875, 0.7875], macro-F1 0.6643 [0.5331, 0.7581], κ 0.6507, evidence not found 0.0125 (validation_v1_dev_dev-b10.json).
+  - dev-b40-r1: accuracy 0.7125 [0.6125, 0.8], macro-F1 0.659 [0.5574, 0.739], κ 0.6778, evidence not found 0.0375; run-to-run κ vs dev-b40-r2 0.8997 (agreement 0.9125); κ vs dev-b10 0.7311 (validation_v1_dev_dev-b40-r1.json).
+  - Both runs are below the D-10 bars (macro-F1 0.70, accuracy 0.75) on dev → a v2 revision is due (D-10 allows 2).
+- **D-17 applied: batch 40 adopted** (−0.0053 macro-F1 vs batch 10). settings.yaml batch_size 40. Caveat: RC-12 recall 0.0833 at batch 40 vs 0.3333 at batch 10.
+- Error analysis (dev only): reports/error_analysis/v1_dev_summary.md. 23 dev-b40-r1 errors: prompt gap 10, taxonomy ambiguity 5, ambiguous narrative 6, reference-label error candidates 2. Prompt v2 proposals P1–P5 (P5 = taxonomy v1.2).
+- D-07 re-sized for RPD 500 (A 3,000 rows / B 15,000 / C full population 1,911 requests ≈ 3.82 days; recommended C). PROPOSED.
+- Makefile help: several runs go in one variable, `VS="dev-b40-r2 dev-b10"` (repeating VS= keeps only the last).
+- Tests: 74 passed. Ruff clean. No test row was sent.
 
-**Blocked:** steps 5–7 (validation, D-17 rule, error analysis) need dev labels; no dev metrics exist. No test row was sent.
+**Waiting on Minhaj:** (1) approve prompt v2 changes P1–P4 and taxonomy change P5; (2) decide the 2 reference-label candidates (13790237, 18724333); (3) D-07 option A/B/C.
 
-- **D-06 CHANGED (Minhaj): labeller → gemini-3.5-flash-lite** (stable per AI Studio docs, thinking_level supported, temperature ignored → D-22 unchanged). settings.yaml model switched; its limits set to null until read. Smoke test (5 reading-pack rows, no gold): ok on the first attempt, 5/5 ids, schema valid, 3,232 tokens, 8,229 ms (smoke_test.json, llm_runs.csv).
-- The 10 dev-b10 labels from 3.8-flash stay under their own model key; the new model starts dev-b10 from 0/80 (8 requests).
+**Next (Fedora):** write prompt_v2 → dev run at batch 40 (2 requests) → validate → if frozen with Minhaj's OK, one test run (3 requests) → production labelling per D-07.
 
-**Waiting on Minhaj:** read gemini-3.5-flash-lite free-tier RPM / RPD / TPM (TPD if shown) in AI Studio and give them to me (or enter them in settings.yaml → llm.limits.gemini). Then: re-size D-07, show estimates, run dev-b10, dev-b40-r1, dev-b40-r2, validate, D-17 rule, error analysis.
-
-**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, reports/metrics/{llm_runs.csv,smoke_test.json}.
+**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, Makefile, reports/metrics/{llm_runs.csv,smoke_test.json,validation_v1_dev_dev-b10.json,validation_v1_dev_dev-b40-r1.json}, reports/figures/06_confusion_*.png, reports/error_analysis/{v1_dev_dev-b10.md,v1_dev_dev-b40-r1.md,v1_dev_summary.md}.
 
 ## Session 4 — Day 3, part 1 (2026-12-14, Fedora)
 
