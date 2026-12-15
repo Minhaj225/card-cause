@@ -4,7 +4,7 @@
 UV  := uv run
 PY  := $(UV) python -m
 
-.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate second-opinion estimate-quota classify-all test lint format all
+.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate second-opinion estimate-quota classify-all classify-daily test lint format all
 
 help:
 	@echo "make setup      create .venv, install deps, create .env and folders"
@@ -21,6 +21,7 @@ help:
 	@echo "make second-opinion Gemini-vs-Groq κ on test (RUN=test-b40 OTHER=test-groq-b5)"
 	@echo "make estimate-quota  requests / tokens / days for the labelling frame (no API call)"
 	@echo "make classify-all    label core.labelling_frame with the frozen prompt (CONFIRM=yes)"
+	@echo "make classify-daily  classify-all with waits after 503 bursts, for one day (D-29)"
 	@echo "make test       pytest"
 	@echo "make lint       ruff check + format check"
 
@@ -74,6 +75,9 @@ estimate-quota:
 
 classify-all:
 	$(PY) rca.classify all $(if $(CONFIRM),--confirm,)
+
+classify-daily:
+	$(PY) rca.classify_daily
 
 test:
 	$(UV) pytest

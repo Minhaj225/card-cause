@@ -34,7 +34,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-26 | Label cache key for repeat runs | **APPROVED** | Add `run_id` to core.labels; key (complaint_id, prompt_version, model, run_id); production run_id 'main'; dev experiments e.g. 'dev-b10', 'dev-b40-r1'; labels_final reads 'main' only. | 2026-12-14 |
 | D-27 | Prompt v2 / taxonomy v1.2 after the v1 dev error analysis | **APPROVED (delegated)** | P1–P4 in prompt_v2, P5 + matching wording in taxonomy v1.2; both reference-label candidates kept unchanged; freeze rule pre-registered (see entry). | 2026-12-15 |
 | D-28 | Evidence-match rule (hallucination indicator) | **PROPOSED** | Make the evidence check case-insensitive, join " 's" → "'s", strip markdown; report the strict and the loose rate side by side. | 2026-12-15 |
-| D-29 | Unattended resume after 503 bursts (production labelling) | **PROPOSED** | Wrapper re-runs classify-all after a service stop: wait 20 min, at most 10 stops per day (≤ 30 failed attempts ≈ 6% of RPD 500), then stop for the day. | 2026-12-15 |
+| D-29 | Unattended resume after 503 bursts (production labelling) | **APPROVED** | Wrapper re-runs classify-all after a service stop: wait 20 min, at most 10 stops per day (≤ 30 failed attempts ≈ 6% of RPD 500), then stop for the day. | 2026-12-15 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -264,8 +264,9 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Alternative:** keep the strict check only and explain the gap in words.
 - **Downstream:** validate.py, the evidence_found column (a second column, evidence_found_loose), README Validation text.
 
-### D-29 · Unattended resume after 503 bursts — PROPOSED (2026-12-15)
+### D-29 · Unattended resume after 503 bursts — APPROVED (2026-12-15)
 - **Finding (llm_runs.csv):** gemini-3.5-flash-lite on 2026-12-15: 20 requests ok, 11 HTTP 503 "high demand", in three short bursts (08:21, 10:24, 10:50 UTC). Production (`make classify-all`) stopped twice on a burst: 80 of 76,431 rows labelled so far, 40 `api_error` (retried next run). Requests succeed again within minutes (the v2 dev run worked 10 min after a burst). The runner's stop-on-first-failed-batch rule (Session 4) protects the quota but makes a 1,911-request, multi-day run depend on someone re-starting it by hand.
 - **Recommended:** a small wrapper (`make classify-daily`) that re-runs `classify-all` after a service stop, waiting 20 min between tries, and gives up for the day after 10 stops (at most 30 failed attempts ≈ 6% of RPD 500). A daily-quota stop or the 2% error stop ends the day at once. Every stop is logged. No change to retries per batch (max_retries 2).
 - **Alternatives:** (B) keep manual re-runs (one try per session; the run may take far more than 4 days); (C) wait longer (60 min) with fewer stops; (D) run only at off-peak hours (no evidence yet which hours are quiet).
 - **Downstream:** labelling finishes in ~4–5 days instead of depending on sessions; quota cost of failed attempts is capped. Days 4–5 work on partial labels in the meantime (PLAN).
+- **Outcome:** APPROVED by Minhaj, 2026-12-15, as recommended. Built as `make classify-daily` (src/rca/classify_daily.py; settings llm.daily_resume: wait 20 min, max 10 service stops/day); stops logged in reports/metrics/labelling_runs.jsonl.

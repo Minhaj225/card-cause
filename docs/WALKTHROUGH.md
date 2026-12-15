@@ -94,3 +94,8 @@ Prompt v2 changes only the rules block of v1, from the dev error analysis (repor
 Compares the primary labels (gemini-3.5-flash-lite, frozen prompt v2) with Groq gpt-oss-120b's labels for the same 120 test rows and writes `reports/metrics/second_opinion_v2_test.json` (agreement and Cohen's κ).
 **Design:** it compares the two models with each other only and never scores Groq against the gold labels, so it isn't a second look at test metrics. Groq ran at batch 5 because its free tier allows 8,000 tokens per minute.
 **Q:** Why add a second model if the gold labels already score the first? **A:** The gold labels come mostly from Claude, who also wrote the taxonomy, so agreement with them may be inflated. A different model family that independently reaches similar labels is a robustness check that doesn't depend on that reference.
+
+### `src/rca/classify_daily.py` (`make classify-daily`)
+Runs production labelling for one day without supervision (D-29). When Gemini is overloaded and a batch fails all its attempts, the runner stops; this wrapper waits 20 minutes and starts it again, up to 10 times a day. A daily-quota stop, a finished frame or the 2% error stop end the day at once. Each stop is written to `reports/metrics/labelling_runs.jsonl`.
+**Design:** the cap makes the cost of overload predictable. At most 10 × 3 failed attempts (30 requests) of the 500 a day can go on 503s. The database connection is closed while it waits, so other read-only work can use the file.
+**Q:** Why not just retry each batch more times? **A:** Every failed attempt counts against the daily request limit, and 503s come in bursts of a few minutes. Waiting between runs gets past a burst for far less quota than hammering the API inside it.

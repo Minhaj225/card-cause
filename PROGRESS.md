@@ -31,11 +31,13 @@ NEXT SESSION: Fedora
 - Minhaj said "yes" to both runs. Groq second opinion on test (run test-groq-b5, batch 5, 24 requests, 120/120 ok): Gemini-vs-Groq agreement 0.775, κ 0.7391 (second_opinion_v2_test.json, `make second-opinion`, src/rca/second_opinion.py). Not scored against gold.
 - `make classify-all`: first start at 10:24 UTC hit 3 × 503 (stopped, 40 rows api_error). Lesson: two runs can't share the DuckDB file (the first Groq start lost the lock and sent nothing). Second start at 10:49 UTC: 2 batches ok (80 rows), then 3 × 503 → stopped. Same failure twice → stopped per §2.3; D-29 PROPOSED (unattended resume with a capped number of retries per day). Flash-Lite today: 20 ok / 11 × 503 in 3 bursts (llm_runs.csv).
 
-**Waiting on Minhaj:** (1) D-29 (how production labelling resumes after 503 bursts); (2) D-28; (3) optional review of 13790237 / 18724333.
+- D-29 APPROVED: `make classify-daily` (src/rca/classify_daily.py, tests/test_classify_daily.py; settings llm.daily_resume). `classify.run_cli` now also returns why a run stopped. Tests: 80 passed.
 
-**Next (Fedora):** re-run `make classify-all CONFIRM=yes` daily after 13:30 IST until coverage ≥ 98%; GATE 3 review; Day 4 (D-13, marts) can start on partial labels.
+**Waiting on Minhaj:** (1) D-28; (3) optional review of 13790237 / 18724333.
 
-**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, Makefile, taxonomy/{taxonomy.md,categories.yaml}, prompts/{prompt_v2.txt,CHANGELOG.md}, sql/core/02_labelling_frame.sql, src/rca/{classify,second_opinion}.py, tests/test_classify.py, docs/WALKTHROUGH.md, reports/what_didnt_work.md, reports/metrics/{llm_runs.csv,smoke_test.json,validation_v1_dev_dev-b10.json,validation_v1_dev_dev-b40-r1.json,validation_v2_dev_dev-b40.json,validation_v2_test_test-b40.json,second_opinion_v2_test.json,test_runs.jsonl}, reports/figures/06_confusion_*.png, reports/error_analysis/{v1_dev_dev-b10.md,v1_dev_dev-b40-r1.md,v1_dev_summary.md,v2_dev_dev-b40.md}.
+**Next (Fedora):** `make classify-daily` once a day after 13:30 IST until coverage ≥ 98% (check labelling_runs.jsonl); GATE 3 review; Day 4 (D-13, marts) can start on partial labels.
+
+**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, Makefile, taxonomy/{taxonomy.md,categories.yaml}, prompts/{prompt_v2.txt,CHANGELOG.md}, sql/core/02_labelling_frame.sql, src/rca/{classify,classify_daily,second_opinion}.py, tests/{test_classify,test_classify_daily}.py, docs/WALKTHROUGH.md, reports/what_didnt_work.md, reports/metrics/{llm_runs.csv,smoke_test.json,validation_v1_dev_dev-b10.json,validation_v1_dev_dev-b40-r1.json,validation_v2_dev_dev-b40.json,validation_v2_test_test-b40.json,second_opinion_v2_test.json,test_runs.jsonl}, reports/figures/06_confusion_*.png, reports/error_analysis/{v1_dev_dev-b10.md,v1_dev_dev-b40-r1.md,v1_dev_summary.md,v2_dev_dev-b40.md}.
 
 ## Session 4 — Day 3, part 1 (2026-12-14, Fedora)
 

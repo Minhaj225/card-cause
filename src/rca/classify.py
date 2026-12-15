@@ -410,6 +410,11 @@ def frame_ids(con: duckdb.DuckDBPyConnection) -> list[int]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    return run_cli(argv)[0]
+
+
+def run_cli(argv: list[str] | None = None) -> tuple[int, str]:
+    """The CLI. Returns (exit code, why the run stopped: "" | quota | api_error | error_rate)."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     s = load_settings()
     llm = s["llm"]
@@ -427,11 +432,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.target == "gold" and a.split == "test" and not a.confirm_test:
         log.error("test split refused: run on test only once a prompt version is frozen")
-        return 2
+        return 2, ""
     if a.target == "all" and a.prompt != llm.get("frozen_prompt_version"):
         log.error("`all` labels production rows: prompt %s is not the frozen version (%s)",
                   a.prompt, llm.get("frozen_prompt_version"))  # fmt: skip
-        return 2
+        return 2, ""
     model = llm["model"] if a.provider == llm["provider"] else llm["fallback_model"]
     default_run = "main" if a.target == "all" else f"{a.split}-b{a.batch_size}"
     spec = RunSpec(a.prompt, a.run_id or default_run, a.batch_size, a.provider, model)
@@ -454,15 +459,15 @@ def main(argv: list[str] | None = None) -> int:
         if a.estimate:
             print(json.dumps({"target": a.target, "run_id": spec.run_id, "frame_rows": len(ids),
                               "used_last_24h_requests": used[0], **est}, indent=2))  # fmt: skip
-            return 0
+            return 0, ""
         if pending > CONFIRM_ROWS:
             if not limits.get("rpd") and not limits.get("tpd"):
                 log.error("no daily limits in settings.yaml: runs over 50 rows are refused")
-                return 2
+                return 2, ""
             if not a.confirm:
                 log.error("%d rows > %d: show the estimate and re-run with CONFIRM=yes",
                           pending, CONFIRM_ROWS)  # fmt: skip
-                return 2
+                return 2, ""
         summary = runner.run(fetch_rows(con, ids))
 
     log.info("run %s: %s", spec.run_id, summary)
@@ -478,8 +483,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Daily free quota reached. Progress saved: resume after reset.")
     if summary.stopped == "error_rate":
         print("Schema / missing-ID errors above 2%: stopped. Report before re-running.")
-        return 1
-    return 0
+        return 1, summary.stopped
+    return 0, summary.stopped
 
 
 if __name__ == "__main__":
