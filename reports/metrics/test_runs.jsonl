@@ -1,0 +1,2 @@
+{"ts_utc": "2026-12-15T08:39:48+00:00", "event": "classify", "prompt_version": "v2", "model": "gemini-3.5-flash-lite", "run_id": "test-b40", "batch_size": 40, "statuses": {"ok": 120}}
+{"ts_utc": "2026-12-15T08:39:58+00:00", "event": "validate", "prompt_version": "v2", "model": "gemini-3.5-flash-lite", "run_id": "test-b40", "accuracy": 0.7833, "macro_f1": 0.7529, "cohen_kappa": 0.7522, "n": 120}

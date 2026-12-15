@@ -26,13 +26,15 @@ NEXT SESSION: Fedora
 - Evidence check: most v2 "not found" quotes are case / possessive-spacing / markdown differences; 1 changes a fact. D-28 PROPOSED (add a loose match, report both).
 - Built for production: sql/core/02_labelling_frame.sql, `classify all` (run_id main, frozen-prompt guard, 2% schema/missing-ID stop), `--estimate`, `make estimate-quota`, `make classify-all`. settings: prompt_version v2, frozen_prompt_version null.
 - prompts/CHANGELOG.md, reports/what_didnt_work.md, WALKTHROUGH entries. Tests: 77 passed. Ruff clean.
-- **Not done: freezing v2 and the single test run** — held for Minhaj's explicit OK (the brief reserved it). Then: validate test, optional Groq second opinion on test, `make estimate-quota`, `make classify-all CONFIRM=yes` daily.
+- **v2 frozen** (Minhaj: "continue"). Test run test-b40: 120/120 ok in 3 requests. One validation look: accuracy 0.7833 [0.7083, 0.85], macro-F1 0.7529 [0.6334, 0.8309], κ 0.7522, evidence not found 0.025; issue baseline 0.45 / 0.2519 (validation_v2_test_test-b40.json, test_runs.jsonl). **D-10 met.** Weak class RC-12 (recall 0.2308).
+- `make estimate-quota` (no API call): 76,431 rows → 1,911 requests, ~41.5 M tokens (543.4/item measured), 4 days at RPD 500; 21 requests used in the last 24 h.
+- Groq second opinion on test (24 requests at batch 5, ~108,984 tokens) blocked by the auto-mode permission check: waiting for Minhaj.
 
-**Waiting on Minhaj:** (1) OK to freeze v2 and run test once; (2) D-28; (3) the 2 reference-label candidates (optional review).
+**Waiting on Minhaj:** (1) go for the Groq second-opinion run on test; (2) go for `make classify-all CONFIRM=yes` (production, ~4 days); (3) D-28; (4) optional review of 13790237 / 18724333.
 
-**Next (Fedora):** after the OK: `frozen_prompt_version: v2`, `make classify-gold SPLIT=test PROMPT=v2 BATCH=40 RUN=test-b40 CONFIRM=yes CONFIRM_TEST=yes` (3 requests), `make validate SPLIT=test PROMPT=v2 BATCH=40 RUN=test-b40`, GATE 3 review, then `make classify-all CONFIRM=yes` daily after 13:30 IST.
+**Next (Fedora):** Groq run + κ, then `make classify-all CONFIRM=yes` daily after 13:30 IST; GATE 3 review; Day 4 (D-13, marts) can start on partial labels.
 
-**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, Makefile, taxonomy/{taxonomy.md,categories.yaml}, prompts/{prompt_v2.txt,CHANGELOG.md}, sql/core/02_labelling_frame.sql, src/rca/classify.py, tests/test_classify.py, docs/WALKTHROUGH.md, reports/what_didnt_work.md, reports/metrics/{llm_runs.csv,smoke_test.json,validation_v1_dev_dev-b10.json,validation_v1_dev_dev-b40-r1.json,validation_v2_dev_dev-b40.json}, reports/figures/06_confusion_*.png, reports/error_analysis/{v1_dev_dev-b10.md,v1_dev_dev-b40-r1.md,v1_dev_summary.md,v2_dev_dev-b40.md}.
+**Files touched:** config/settings.yaml, DECISIONS.md, PROGRESS.md, Makefile, taxonomy/{taxonomy.md,categories.yaml}, prompts/{prompt_v2.txt,CHANGELOG.md}, sql/core/02_labelling_frame.sql, src/rca/classify.py, tests/test_classify.py, docs/WALKTHROUGH.md, reports/what_didnt_work.md, reports/metrics/{llm_runs.csv,smoke_test.json,validation_v1_dev_dev-b10.json,validation_v1_dev_dev-b40-r1.json,validation_v2_dev_dev-b40.json,validation_v2_test_test-b40.json,test_runs.jsonl}, reports/figures/06_confusion_*.png, reports/error_analysis/{v1_dev_dev-b10.md,v1_dev_dev-b40-r1.md,v1_dev_summary.md,v2_dev_dev-b40.md}.
 
 ## Session 4 — Day 3, part 1 (2026-12-14, Fedora)
 

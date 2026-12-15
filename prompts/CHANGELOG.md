@@ -3,7 +3,7 @@
 Every number cites the file it comes from. All metrics are agreement with the reference
 labels (197 by Claude, 3 by Minhaj, D-24), not accuracy against a human benchmark.
 
-## v2 — 2026-12-15 (D-27) — freeze candidate; not yet run on test
+## v2 — 2026-12-15 (D-27) — FROZEN 2026-12-15
 - **Why:** v1 dev error analysis (reports/error_analysis/v1_dev_summary.md): 23 of 80 dev rows
   disagreed at batch 40; 11 of them had reference RC-12; v1 rule 2 ("identity theft first")
   contradicted rule 3 (templates → RC-12).
@@ -20,7 +20,10 @@ labels (197 by Claude, 3 by Minhaj, D-24), not accuracy against a human benchmar
   found 0.1 (validation_v2_dev_dev-b40.json). v1 at batch 40: macro-F1 0.659, accuracy 0.7125,
   κ 0.6778, evidence not found 0.0375 (validation_v1_dev_dev-b40-r1.json).
 - **Freeze rule (D-27, written before the result):** v2's dev macro-F1 is higher than v1's,
-  so v2 is the version to freeze. Freezing and the single test run wait for Minhaj's OK.
+  so v2 is the version to freeze. Frozen with Minhaj's OK.
+- **Test, one look (run test-b40):** accuracy 0.7833 (95% CI 0.7083–0.85), macro-F1 0.7529
+  (95% CI 0.6334–0.8309), κ 0.7522, evidence not found 0.025; issue baseline accuracy 0.45,
+  macro-F1 0.2519 (validation_v2_test_test-b40.json). D-10 met. RC-12 recall 0.2308.
 
 ## v1 — 2026-12-14
 - First prompt: category list from taxonomy v1.0/v1.1, four rules, JSON schema with id,

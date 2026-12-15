@@ -39,3 +39,6 @@ ts_utc,provider,model,prompt_version,purpose,n_items,status,input_tokens,output_
 2026-12-15T08:21:59+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,Transient,0,0,0,0,2860,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
 2026-12-15T08:32:14+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,ok,18144,2267,0,20411,10304,
 2026-12-15T08:32:27+00:00,gemini,gemini-3.5-flash-lite,v2,classify:dev-b40,40,ok,14530,2899,0,17429,12688,
+2026-12-15T08:39:29+00:00,gemini,gemini-3.5-flash-lite,v2,classify:test-b40,40,ok,13667,2958,0,16625,9188,
+2026-12-15T08:39:39+00:00,gemini,gemini-3.5-flash-lite,v2,classify:test-b40,40,ok,15030,3247,0,18277,9915,
+2026-12-15T08:39:48+00:00,gemini,gemini-3.5-flash-lite,v2,classify:test-b40,40,ok,16847,2770,0,19617,9289,
