@@ -4,7 +4,7 @@
 UV  := uv run
 PY  := $(UV) python -m
 
-.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate estimate-quota classify-all test lint format all
+.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate second-opinion estimate-quota classify-all test lint format all
 
 help:
 	@echo "make setup      create .venv, install deps, create .env and folders"
@@ -18,6 +18,7 @@ help:
 	@echo "make smoke-test    one 5-row reading-pack batch per provider (PROVIDER=gemini)"
 	@echo "make classify-gold  label a gold split (SPLIT=dev PROMPT=v1 BATCH=10 RUN=dev-b10 CONFIRM=yes)"
 	@echo "make validate       metrics for a run (SPLIT PROMPT BATCH RUN, VS="<run_id> [<run_id> ...]")"
+	@echo "make second-opinion Gemini-vs-Groq κ on test (RUN=test-b40 OTHER=test-groq-b5)"
 	@echo "make estimate-quota  requests / tokens / days for the labelling frame (no API call)"
 	@echo "make classify-all    label core.labelling_frame with the frozen prompt (CONFIRM=yes)"
 	@echo "make test       pytest"
@@ -63,6 +64,9 @@ classify-gold:
 
 validate:
 	$(PY) rca.validate $(GOLD_ARGS) $(foreach v,$(VS),--vs $(v))
+
+second-opinion:
+	$(PY) rca.second_opinion --run $(or $(RUN),test-b40) --other-run $(or $(OTHER),test-groq-b5)
 
 # D-07 option C: the whole frame, run_id 'main', frozen prompt only. Re-run daily until done.
 estimate-quota:

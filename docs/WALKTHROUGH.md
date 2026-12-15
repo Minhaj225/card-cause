@@ -89,3 +89,8 @@ Metrics for one run against the gold reference labels: accuracy and macro-F1 wit
 Prompt v2 changes only the rules block of v1, from the dev error analysis (reports/error_analysis/v1_dev_summary.md, D-27). The "insufficient information / out of scope" test now runs first, "hardship first" and "service failure is a last resort" are explicit, and a reversed provisional credit on a purchase the consumer made is a merchant dispute.
 **Design:** changes are judged on dev only. The freeze rule was written down before v2's dev result was seen, and test is run once for the frozen version.
 **Q:** Isn't tuning the prompt on dev overfitting? **A:** A little, which is why the dev split is never the reported score. The test split is scored once per frozen version, every look is logged in test_runs.jsonl, and only that test number is compared with the D-10 bar.
+
+### `src/rca/second_opinion.py` (`make second-opinion`)
+Compares the primary labels (gemini-3.5-flash-lite, frozen prompt v2) with Groq gpt-oss-120b's labels for the same 120 test rows and writes `reports/metrics/second_opinion_v2_test.json` (agreement and Cohen's κ).
+**Design:** it compares the two models with each other only and never scores Groq against the gold labels, so it isn't a second look at test metrics. Groq ran at batch 5 because its free tier allows 8,000 tokens per minute.
+**Q:** Why add a second model if the gold labels already score the first? **A:** The gold labels come mostly from Claude, who also wrote the taxonomy, so agreement with them may be inflated. A different model family that independently reaches similar labels is a robustness check that doesn't depend on that reference.

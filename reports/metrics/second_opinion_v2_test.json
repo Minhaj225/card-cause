@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-12-15T10:49:53+00:00",
+  "prompt_version": "v2",
+  "split": "test",
+  "primary": {
+    "model": "gemini-3.5-flash-lite",
+    "run_id": "test-b40"
+  },
+  "second": {
+    "model": "openai/gpt-oss-120b",
+    "run_id": "test-groq-b5"
+  },
+  "note": "Model-vs-model agreement on root_cause; not scored against gold labels.",
+  "n": 120,
+  "agreement": 0.775,
+  "cohen_kappa": 0.7391094291005718
+}
