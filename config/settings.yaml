@@ -62,6 +62,7 @@ llm:
   fallback_model: openai/gpt-oss-120b
   prompt_version: v2       # current dev prompt; the frozen version is recorded in DECISIONS/CHANGELOG
   frozen_prompt_version: v2  # frozen 2026-12-15 by Minhaj ("continue"), D-27 rule: dev macro-F1 0.7255 > v1 0.659
+  target_ok_rows: 20000    # D-07 option B (2026-12-16): stop the 'main' run at 20,000 ok rows (seeded random sample)
   batch_size: 40           # D-17: batch 40 adopted 2026-12-15 (dev macro-F1 within 0.03 of batch 10)
   thinking_level: low      # D-22: Gemini 3.6+ ignores temperature; reproducibility comes from the cache
   max_output_tokens: 8192  # per request; D-07 A: room for a batch of 40 + thinking
@@ -96,3 +97,9 @@ sampling:
   gold_test: 120
   relabel_size: 30         # dev rows, blind, >= 2 days later
   reading_pack_size: 100
+
+# Day 4 marts (sql/marts, `make marts`). D-30 benchmark scope, D-13 spike floor, D-26 run.
+marts:
+  label_run_id: main     # D-26: marts read production labels only
+  top_n: 10              # D-30: top 10 issuers by total complaints + "All other"
+  spike_min_pct: 0.30    # D-13: relative MoM floor for the spike month

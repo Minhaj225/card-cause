@@ -28,7 +28,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from rca.classify import append_test_run
+from rca.classify import append_test_run, evidence_found_loose
 from rca.config import ROOT, load_settings, project_path
 from rca.gold_store import CANDIDATES, OUTPUTS, load_categories
 
@@ -194,6 +194,17 @@ def evaluate(
         "per_class": per_class(cm, labels),
         "confusion": {"labels": labels, "counts": cm.tolist()},
         "evidence_not_found_rate": float(1 - m.evidence_found[have].astype(bool).mean()),
+        # D-28: loose match (case, " 's", markdown); the README's hallucination indicator
+        "evidence_not_found_rate_loose": float(
+            1
+            - pd.Series(
+                [
+                    evidence_found_loose(e, n)
+                    for e, n in zip(m.evidence_span[have], m.narrative[have], strict=True)
+                ],
+                dtype=bool,
+            ).mean()
+        ),
         "secondary_match_rate": float(
             (m.root_cause_pred[have] == m.secondary_root_cause_gold[have]).mean()
         ),

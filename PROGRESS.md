@@ -2,6 +2,24 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
+## Session 6 — Day 3 production labelling day 2 + Day 4 marts (2026-12-16, Fedora)
+
+**Done**
+- Start (01:20 UTC): 324 flash-lite requests in the 24 h guard → 176 free of RPD 500; core.labels main/v2: 9,273 ok / 76,431 (12.1%). `make estimate-quota`: 67,158 rows, 1,679 requests, ~31.6 M tokens, 4 days. Minhaj: "yes".
+- Run 1 (`make classify-daily`, 01:20–01:27 UTC): 1,080 ok, then stopped on the 2% guard. Batch 28 returned an unknown ID `1293093` twice (a 7-digit misspelling of an 8-digit ID) → whole batch rejected (40 schema_error) → 40/1,120 = 3.6% per invocation (labelling_runs.jsonl).
+- **Decisions (Minhaj, 2026-12-16):** D-32 A (2% stop counted over the whole 'main' run); **D-07 CHANGED → option B, stop at 20,000 ok rows** (GATE 3 = target reached); D-13, D-28, D-30 (top 10 + All other), D-31 (month × company weights) APPROVED; 30-row blind re-label skipped (D-08 note).
+- Built: D-32 + `llm.target_ok_rows` (failed rows retried first; `--estimate` counts only rows still needed) in classify.py; D-28 `evidence_found_loose` + `evidence_not_found_rate_loose` in validate.py (computed at read time, no new column in core.labels — no migration on a table being written).
+- Run 2 (03:00–05:59 UTC): 8 service stops (503 bursts; Gemini fully down ~04:15–05:20 UTC), ended on **quota**. Day total: **4,630 ok rows added; core.labels main/v2: 13,903 ok + 40 api_error → 18.2% of the frame, 69.5% of the 20,000 target.** Requests today 176 (119 ok, 57 × 503; llm_runs.csv).
+- **Day 4 (on partial labels, provisional):** `make marts` (sql/marts/01–08, src/rca/marts.py): labels_final, company_group, weight_cells + labels_weighted, monthly_root_cause, company_root_cause, outcomes_root_cause, issue_vs_root_cause, spike_months + spike_decomposition. marts_summary.json: 264 cells, 0 without labels, 179,521 full-month complaints, 0 unallocated. `make spike-rca` (src/rca/spike_rca.py): spike_rca.json, figures 07/08, reports/rca/driver_narratives.md.
+- Provisional spike read (spike_rca.json, 13,903 labels): D-13 picks Jan 2025 (+2,376, +35.5%). No cell ≥ 50%; top cells to 70% are led by RC-11 at TransUnion (16.0% of Δ), RC-11 at Equifax (12.5%), RC-12 at Experian (11.8%). §12.3: narratives +37.8% vs all complaints +35.5%; no issue labels added/dropped; Feb 2025 −31.5% (one-month blip); driver-cell near-duplicate share 0.144 (153 narratives) → possible bulk/template submissions against credit bureaus — to examine at GATE 4.
+- Tests: 100 passed (incl. test_marts.py: reconcile, shares = 1, Σ decomposition = total Δ, fallback rule, unallocated cell). `make lint` clean. No test row was sent; no gold change.
+
+**Waiting on Minhaj:** nothing blocking. Optional: review of 13790237 / 18724333.
+
+**Next (Fedora):** `make classify-daily` after the guard frees (rolling 24 h: the 176 requests sent today age out 01:20–05:59 UTC on 2026-12-17); ~6,097 rows / ~153 requests to the target. Then rebuild `make marts` + `make spike-rca` on final labels, read the 15 driver narratives, check the bureau / near-duplicate artifact, write the 3-sentence finding (GATE 3, then GATE 4). Day 5 heads-up: Day 5 starts on Fedora (Parquet export, BUILD_GUIDE) and then needs a **switch to Windows** for Power BI — have git, ~1 GB free and Power BI Desktop ready. D-12 is needed at the start of Day 5.
+
+**Files touched:** DECISIONS.md, PROGRESS.md, Makefile, config/settings.yaml, docs/WALKTHROUGH.md, src/rca/{classify,classify_daily,validate,marts,spike_rca}.py, sql/marts/01–08_*.sql, tests/{test_classify,test_marts}.py, reports/metrics/{llm_runs.csv,labelling_runs.jsonl,marts_summary.json,spike_rca.json}, reports/figures/{07_monthly_complaints_spike,08_spike_waterfall}.png, reports/rca/driver_narratives.md.
+
 ## Session 5 — Day 3, part 2 (2026-12-15, Fedora)
 
 **Done**

@@ -13,13 +13,13 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-04 | Analytical store | **APPROVED** | DuckDB, single file `db/complaints.duckdb` (Python package, project-local); read CSVs directly from ZIPs, no extraction. | 2026-12-14 |
 | D-05 | Tooling | **APPROVED** | uv + pyproject.toml + uv.lock; Python pinned to 3.13 (project-local .venv); Jupyter; Ruff; pytest; Makefile. | 2026-12-14 |
 | D-06 | LLM provider and model (free tier only) | **CHANGED** | Gemini free tier as sole labeller; model switched to gemini-3.5-flash-lite (stable) after two days of 503s on gemini-3.8-flash; Groq openai/gpt-oss-120b stays fallback + gold-set second opinion. | 2026-12-15 |
-| D-07 | Labelling scope (sized to the free quota) | **CHANGED → option C (full population)** | Label all 76,431 narratives in the window with gemini-3.5-flash-lite at batch 40 (~1,911 requests ≈ 4–5 days at RPD 500); runner order is seeded-random, so a partial run is a simple random sample; month post-stratified weights (D-21). | 2026-12-15 |
+| D-07 | Labelling scope (sized to the free quota) | **CHANGED → option B (20,000-row random sample)** | Stop the 'main' run at 20,000 ok rows (gemini-3.5-flash-lite, batch 40). Seeded random order → simple random sample; earlier failures retried first; month × company weights (D-31). GATE 3 = target reached (replaces ≥ 98% coverage). | 2026-12-16 |
 | D-08 | Gold set design | **APPROVED** | 200 narratives, simple random (seed 42) from Jul 2024 – Jun 2026, 80 dev / 120 test; 30 dev rows blind re-label ≥2 days later; reading pack disjoint from gold. | 2026-12-14 |
 | D-09 | Taxonomy shape | **APPROVED** | One required primary root cause + optional secondary; 10–12 categories incl. "Other / insufficient information"; categories drafted from Minhaj's reading notes. | 2026-12-14 |
 | D-10 | Acceptance threshold | **APPROVED — met on test 2026-12-15 (v2)** | Test macro-F1 ≥ 0.70 and accuracy ≥ 0.75, as agreement with the reference labels (197 Claude, 3 Minhaj, D-24); else ≤ 2 dev revisions, then proceed and name weak classes. κ and Groq-vs-Gemini κ reported, not gating. | 2026-12-14 |
 | D-11 | Labelling tool | **APPROVED** | Streamlit app: one narrative, taxonomy radio buttons, secondary, notes; saves CSV after every row; never shows model output. | 2026-12-14 |
 | D-12 | Power BI environment and handoff | PROPOSED | — | — |
-| D-13 | Spike selection rule | PROPOSED | — | — |
+| D-13 | Spike selection rule | **APPROVED** | Largest absolute MoM increase in total complaints among full months, ≥ 30% relative floor; else the largest increase within one root cause. | 2026-12-16 |
 | D-14 | What gets committed | **APPROVED** | Commit code, SQL, prompts, taxonomy, gold set with narratives, docs/reading_pack.md, metrics JSON, figures, Parquet < 50 MB; never raw ZIPs or DuckDB. | 2026-12-14 |
 | D-15 | Memo format | PROPOSED | — | — |
 | D-16 | Build OS | **APPROVED** | Fedora for everything except Power BI; Windows only for Day 5B and Day 6B; sync via GitHub repo (private until Day 7). | 2026-12-14 |
@@ -33,8 +33,11 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-25 | Merge categories with < 5 gold rows (RC-04: 3, RC-10: 2) | **APPROVED** | RC-10 → RC-02 "Merchant or partner dispute/refund mishandled"; RC-04 → RC-11 "Customer-service, communication or account-records failure"; taxonomy v1.1, 10 categories; keys RC-04/RC-10 retired. | 2026-12-14 |
 | D-26 | Label cache key for repeat runs | **APPROVED** | Add `run_id` to core.labels; key (complaint_id, prompt_version, model, run_id); production run_id 'main'; dev experiments e.g. 'dev-b10', 'dev-b40-r1'; labels_final reads 'main' only. | 2026-12-14 |
 | D-27 | Prompt v2 / taxonomy v1.2 after the v1 dev error analysis | **APPROVED (delegated)** | P1–P4 in prompt_v2, P5 + matching wording in taxonomy v1.2; both reference-label candidates kept unchanged; freeze rule pre-registered (see entry). | 2026-12-15 |
-| D-28 | Evidence-match rule (hallucination indicator) | **PROPOSED** | Make the evidence check case-insensitive, join " 's" → "'s", strip markdown; report the strict and the loose rate side by side. | 2026-12-15 |
+| D-28 | Evidence-match rule (hallucination indicator) | **APPROVED** | Keep the strict check; add a loose one (case-insensitive, " 's" → "'s", markdown `*` removed) as evidence_found_loose; report both, loose = README hallucination indicator. | 2026-12-16 |
 | D-29 | Unattended resume after 503 bursts (production labelling) | **APPROVED** | Wrapper re-runs classify-all after a service stop: wait 20 min, at most 10 stops per day (≤ 30 failed attempts ≈ 6% of RPD 500), then stop for the day. | 2026-12-15 |
+| D-30 | Company scope for benchmarking | **APPROVED** | Top 10 issuers by total complaint volume + "All other"; peer average = pooled share across all companies. | 2026-12-16 |
+| D-31 | Weighting cell for the marts | **APPROVED** | Post-stratify by month × company group (top 10 + All other): weight = cell complaints ÷ cell ok labels; replaces month-only weights in D-21. | 2026-12-16 |
+| D-32 | Scope of the 2% schema/missing-ID stop | **APPROVED** | Rate counted over the whole 'main' run in core.labels (≥ 200 items), not per invocation; §10.3 whole-batch reject unchanged. | 2026-12-16 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -110,6 +113,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Recommended (Claude, 2026-12-15, superseded by Minhaj's choice of B):** C, provided the Groq console's TPD allows ≥ 300 batch-10 requests within ~4 days; if it doesn't, B. Reason: two days of 503s on 3.8-flash with failures charged to RPD make any Gemini-3.8 plan unpredictable; Groq is the only already-approved provider with a measured success, and D-06 already names it as the fallback.
 
 ### D-08 · Gold set design — APPROVED
+- **Note 2026-12-16:** the 30-row blind re-label (Day 4 HUMAN task, intra-rater κ) is skipped, confirmed by Minhaj ("Approve all", Session 6), as D-24 option C already dropped it. The README states that no intra-rater κ exists.
 - **Recommended:** 200 rows, simple random sample from the window (seed 42), split 80 dev / 120 test. Plus 30 dev rows re-labelled blind 2+ days later to measure intra-rater κ.
 - **Alternatives:** 150 rows; stratified by CFPB issue to cover rare classes (biases headline accuracy).
 - **Why / trade-off:** A random sample keeps accuracy honest for the real class mix. The dev/test split stops the prompt from being overfitted to the reported metric. The re-label shows how consistent the human labels are, which is the ceiling for the model.
@@ -144,12 +148,13 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 5
 - **Outcome:** —
 
-### D-13 · Spike selection rule — PROPOSED
+### D-13 · Spike selection rule — APPROVED (2026-12-16)
 - **Recommended:** Among full months, the largest absolute MoM increase in total complaints, with ≥ 30% relative increase as a sanity floor. If none qualifies, use the largest increase within a single root cause.
 - **Alternatives:** Largest relative increase; z-score against a rolling baseline.
 - **Why / trade-off:** Absolute change is what a complaints team must staff for. Relative change rewards tiny bases.
 - **Needed by:** Day 4
-- **Outcome:** —
+- **Presented 2026-12-16 with profile.json `monthly` (all credit-card complaints, full months):** the rule picks Jan 2025 (+2,376, +35.5%), the only month ≥ 30% and also the largest relative rise. Caveats for §12.3: Feb 2025 falls −2,860 (−31.5%), a one-month blip; Jan 2026 also rises (+1,657, +21.1%), a possible January seasonal pattern. Alternatives offered: largest relative rise; rolling z-score; YoY-adjusted.
+- **Outcome:** APPROVED by Minhaj, 2026-12-16, as recommended. Rationale: absolute change is what a complaints team staffs for; the seasonality and blip caveats go into the artifact checks and the finding.
 
 ### D-14 · What gets committed — APPROVED
 - **Recommended:** Commit code, SQL, prompts, taxonomy, gold set (with narratives), metrics JSON, figures and Parquet exports if < 50 MB. Never commit raw ZIPs or the DuckDB file.
@@ -258,11 +263,12 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Frozen 2026-12-15:** Minhaj gave the OK ("continue"); `frozen_prompt_version: v2`. Test, one look (logged in test_runs.jsonl): accuracy 0.7833 (95% CI 0.7083–0.85), macro-F1 0.7529 (95% CI 0.6334–0.8309), κ 0.7522, evidence not found 0.025; CFPB-issue baseline accuracy 0.45, macro-F1 0.2519 (validation_v2_test_test-b40.json). **D-10 bar met** (≥ 0.75 / ≥ 0.70). Weak class: RC-12 recall 0.2308 (3 of 13 test rows), named in the README. Second opinion (D-06): Groq openai/gpt-oss-120b with prompt v2 at batch 5 (24 requests, 120/120 ok) agrees with Gemini on 0.775 of test rows, κ 0.7391 (second_opinion_v2_test.json); not scored against gold.
 - **Caveat:** prompt v1's cached labels were made with taxonomy v1.1 categories; re-rendering prompt v1 now would show v1.2 text. v1 is not re-run.
 
-### D-28 · Evidence-match rule — PROPOSED (2026-12-15)
+### D-28 · Evidence-match rule — APPROVED (2026-12-16)
 - **Finding:** v2's dev evidence-not-found rate is 0.1 (validation_v2_dev_dev-b40.json; v1 batch 40: 0.0375). Of the 8 rows, most quotes differ from the narrative only by letter case, CFPB's tokenised possessive ("Chase 's"), or dropped markdown; one (12016833) alters a number. The strict check therefore over-states fabrication.
 - **Recommended:** keep the strict check and add a loose one (case-insensitive, " 's" → "'s", markdown `*` removed). Report both rates; the README calls the loose miss rate the hallucination indicator and gives the strict one for transparency. No labels change.
 - **Alternative:** keep the strict check only and explain the gap in words.
 - **Downstream:** validate.py, the evidence_found column (a second column, evidence_found_loose), README Validation text.
+- **Outcome:** APPROVED by Minhaj, 2026-12-16, as recommended.
 
 ### D-29 · Unattended resume after 503 bursts — APPROVED (2026-12-15)
 - **Finding (llm_runs.csv):** gemini-3.5-flash-lite on 2026-12-15: 20 requests ok, 11 HTTP 503 "high demand", in three short bursts (08:21, 10:24, 10:50 UTC). Production (`make classify-all`) stopped twice on a burst: 80 of 76,431 rows labelled so far, 40 `api_error` (retried next run). Requests succeed again within minutes (the v2 dev run worked 10 min after a burst). The runner's stop-on-first-failed-batch rule (Session 4) protects the quota but makes a 1,911-request, multi-day run depend on someone re-starting it by hand.
@@ -270,3 +276,26 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Alternatives:** (B) keep manual re-runs (one try per session; the run may take far more than 4 days); (C) wait longer (60 min) with fewer stops; (D) run only at off-peak hours (no evidence yet which hours are quiet).
 - **Downstream:** labelling finishes in ~4–5 days instead of depending on sessions; quota cost of failed attempts is capped. Days 4–5 work on partial labels in the meantime (PLAN).
 - **Outcome:** APPROVED by Minhaj, 2026-12-15, as recommended. Built as `make classify-daily` (src/rca/classify_daily.py; settings llm.daily_resume: wait 20 min, max 10 service stops/day); stops logged in reports/metrics/labelling_runs.jsonl.
+- **Follow-up 2026-12-16 (D-07 option B):** with the 20,000-row target, a day ending on the target is logged as `target`.
+
+### D-07 · Re-opened 2026-12-16 — CHANGED to option B
+- **Finding:** after two production days coverage was 10,353 / 76,431 = 13.5% (core.labels; day 1 ended on 10 service stops, day 2's first run on the 2% stop, see D-32). At the pace seen so far, the remaining ~66,000 rows need roughly 8–60 more days, not the planned 4–5.
+- **Options presented:** (A) keep the full population, GATE 3 moves out; (B) stop at a fixed random-sample target (e.g. 20,000 ok rows), D-07's built-in fallback; (C) a second model/provider for the rest (not recommended: §10.3 forbids mixing models mid-run).
+- **Outcome:** CHANGED by Minhaj, 2026-12-16: **option B, target 20,000 ok rows** (~26% of the frame). Built: `llm.target_ok_rows: 20000`; the `all` run stops once 20,000 rows are ok, retries earlier failed rows first (so failures do not drop out of the sample), and `--estimate` counts only the rows still needed. GATE 3 becomes "target reached" instead of "≥ 98% coverage". Weights per D-31. D-06 unchanged (gemini-3.5-flash-lite).
+
+### D-30 · Company scope for benchmarking — APPROVED (2026-12-16)
+- **Recommended:** top 10 issuers by total complaint volume (all credit-card complaints, D-21), everyone else pooled as "All other"; the index compares a company's root-cause share with the pooled share across all companies.
+- **Alternatives:** top 20; every company above a minimum number of labelled rows per month.
+- **Why / trade-off:** top 10 hold 68.56% of narratives out of 537 companies with a narrative (profile.json `companies`); readable dashboard, large company-month cells; small issuers would be noise.
+- **Downstream:** mart.company_root_cause, D-31 cells, dashboard benchmark page, memo.
+- **Outcome:** APPROVED by Minhaj, 2026-12-16, as recommended.
+
+### D-31 · Weighting cell for the marts — APPROVED (2026-12-16)
+- **Recommended:** post-stratify by month × company group (D-30's top 10 + All other): weight = cell's total credit-card complaints ÷ cell's ok labels. Each company's estimated volume then equals its real complaint count (the Day 4 reconcile tests). Rows with api_error / missing status are excluded; the weights cover them.
+- **Alternative:** month-only weights (D-21's wording); simpler, but company totals drift because narrative coverage varies by company (≈ 0.47–0.54 in the top 20, profile.json).
+- **Outcome:** APPROVED by Minhaj, 2026-12-16, as recommended. Refines D-21's weighting; D-21's volume/mix split is unchanged.
+
+### D-32 · Scope of the 2% schema/missing-ID stop — APPROVED (2026-12-16)
+- **Finding:** day 2's first run (01:20–01:27 UTC) stopped on `error_rate` after 1,080 ok rows: batch 28 came back twice with an unknown ID `1293093` (a 7-digit misspelling of an 8-digit ID in the batch), so §10.3 rejected the whole batch (40 schema_error). The rate was counted per invocation: 40 / 1,120 = 3.6% > 2%. Across the whole 'main' run, schema + missing errors were 47 rows (labelling_runs.jsonl, core.labels).
+- **Options:** (A) count the rate over the whole 'main' run in core.labels (≥ 200 items); (B) keep the per-run rate and accept 39 rows when exactly one ID is unknown (departs from §10.3); (C) no change.
+- **Outcome:** APPROVED by Minhaj, 2026-12-16: option A. Built in `Runner.error_rate_exceeded` (status counts from core.labels, latest attempt wins); test `test_error_rate_counts_the_whole_run_not_one_invocation`.

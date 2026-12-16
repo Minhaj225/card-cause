@@ -1,0 +1,260 @@
+{
+  "provisional": true,
+  "labelled_ok_rows": 13903,
+  "spike": {
+    "month": "2025-01-01",
+    "complaints": 9073,
+    "mom_delta": 2376,
+    "mom_pct": 0.3547857249514708,
+    "rule": "total MoM increase >= floor"
+  },
+  "by_root_cause": [
+    {
+      "root_cause": "RC-11",
+      "before": 861.0614700332733,
+      "after": 1825.8547407412466,
+      "delta": 964.7932707079733,
+      "share_of_total_delta": 0.40605777386699216
+    },
+    {
+      "root_cause": "RC-12",
+      "before": 601.6076812295572,
+      "after": 1227.0380546761837,
+      "delta": 625.4303734466265,
+      "share_of_total_delta": 0.2632282716526206
+    },
+    {
+      "root_cause": "RC-08",
+      "before": 288.38845551588065,
+      "after": 643.0484115366097,
+      "delta": 354.65995602072906,
+      "share_of_total_delta": 0.1492676582578826
+    },
+    {
+      "root_cause": "RC-07",
+      "before": 252.47196317426176,
+      "after": 426.7714399700969,
+      "delta": 174.29947679583512,
+      "share_of_total_delta": 0.07335836565481275
+    },
+    {
+      "root_cause": "RC-02",
+      "before": 724.6855738986292,
+      "after": 802.5551860537599,
+      "delta": 77.86961215513077,
+      "share_of_total_delta": 0.03277340578919645
+    },
+    {
+      "root_cause": "RC-01",
+      "before": 847.0023834939371,
+      "after": 901.7346149952366,
+      "delta": 54.73223150129945,
+      "share_of_total_delta": 0.023035450968560377
+    },
+    {
+      "root_cause": "RC-09",
+      "before": 376.64750730418945,
+      "after": 425.87266329516683,
+      "delta": 49.225155990977385,
+      "share_of_total_delta": 0.020717658245360853
+    },
+    {
+      "root_cause": "RC-06",
+      "before": 680.3602712970777,
+      "after": 726.6199960749342,
+      "delta": 46.25972477785649,
+      "share_of_total_delta": 0.019469581135461485
+    },
+    {
+      "root_cause": "RC-05",
+      "before": 653.14153752977,
+      "after": 684.4433020328054,
+      "delta": 31.30176450303543,
+      "share_of_total_delta": 0.013174143309358346
+    },
+    {
+      "root_cause": "RC-03",
+      "before": 1411.6331565234225,
+      "after": 1409.0615906239605,
+      "delta": -2.57156589946203,
+      "share_of_total_delta": -0.0010823088802449621
+    }
+  ],
+  "driver_rule": "top cells reaching >= 70% of the change",
+  "drivers": [
+    {
+      "root_cause": "RC-11",
+      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "before": 59.81818181818182,
+      "after": 439.1111111111112,
+      "delta": 379.2929292929294,
+      "share_of_total_delta": 0.1596350712512329
+    },
+    {
+      "root_cause": "RC-11",
+      "company_group": "EQUIFAX, INC.",
+      "before": 137.11111111111111,
+      "after": 434.2857142857144,
+      "delta": 297.17460317460325,
+      "share_of_total_delta": 0.12507348618459732
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "EXPERIAN INFORMATION SOLUTIONS INC.",
+      "before": 48.92307692307692,
+      "after": 329.8695652173913,
+      "delta": 280.9464882943144,
+      "share_of_total_delta": 0.11824347150434109
+    },
+    {
+      "root_cause": "RC-03",
+      "company_group": "All other",
+      "before": 225.11398963730574,
+      "after": 438.4153846153849,
+      "delta": 213.30139497807914,
+      "share_of_total_delta": 0.08977331438471345
+    },
+    {
+      "root_cause": "RC-06",
+      "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+      "before": 60.0,
+      "after": 163.5164835164835,
+      "delta": 103.5164835164835,
+      "share_of_total_delta": 0.04356754356754356
+    },
+    {
+      "root_cause": "RC-08",
+      "company_group": "CITIBANK, N.A.",
+      "before": 34.64150943396226,
+      "after": 130.6933333333333,
+      "delta": 96.05182389937104,
+      "share_of_total_delta": 0.0404258518094996
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "before": 179.45454545454547,
+      "after": 274.44444444444446,
+      "delta": 94.98989898989899,
+      "share_of_total_delta": 0.03997891371628745
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "All other",
+      "before": 127.23834196891194,
+      "after": 209.67692307692317,
+      "delta": 82.43858110801123,
+      "share_of_total_delta": 0.03469637252020675
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "EQUIFAX, INC.",
+      "before": 137.11111111111111,
+      "after": 217.14285714285717,
+      "delta": 80.03174603174605,
+      "share_of_total_delta": 0.03368339479450592
+    },
+    {
+      "root_cause": "RC-08",
+      "company_group": "All other",
+      "before": 117.45077720207256,
+      "after": 190.6153846153847,
+      "delta": 73.16460741331214,
+      "share_of_total_delta": 0.030793184938262684
+    }
+  ],
+  "top_cells": [
+    {
+      "root_cause": "RC-11",
+      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "before": 59.81818181818182,
+      "after": 439.1111111111112,
+      "delta": 379.2929292929294,
+      "share_of_total_delta": 0.1596350712512329
+    },
+    {
+      "root_cause": "RC-11",
+      "company_group": "EQUIFAX, INC.",
+      "before": 137.11111111111111,
+      "after": 434.2857142857144,
+      "delta": 297.17460317460325,
+      "share_of_total_delta": 0.12507348618459732
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "EXPERIAN INFORMATION SOLUTIONS INC.",
+      "before": 48.92307692307692,
+      "after": 329.8695652173913,
+      "delta": 280.9464882943144,
+      "share_of_total_delta": 0.11824347150434109
+    },
+    {
+      "root_cause": "RC-03",
+      "company_group": "All other",
+      "before": 225.11398963730574,
+      "after": 438.4153846153849,
+      "delta": 213.30139497807914,
+      "share_of_total_delta": 0.08977331438471345
+    },
+    {
+      "root_cause": "RC-06",
+      "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+      "before": 60.0,
+      "after": 163.5164835164835,
+      "delta": 103.5164835164835,
+      "share_of_total_delta": 0.04356754356754356
+    },
+    {
+      "root_cause": "RC-08",
+      "company_group": "CITIBANK, N.A.",
+      "before": 34.64150943396226,
+      "after": 130.6933333333333,
+      "delta": 96.05182389937104,
+      "share_of_total_delta": 0.0404258518094996
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "before": 179.45454545454547,
+      "after": 274.44444444444446,
+      "delta": 94.98989898989899,
+      "share_of_total_delta": 0.03997891371628745
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "All other",
+      "before": 127.23834196891194,
+      "after": 209.67692307692317,
+      "delta": 82.43858110801123,
+      "share_of_total_delta": 0.03469637252020675
+    },
+    {
+      "root_cause": "RC-12",
+      "company_group": "EQUIFAX, INC.",
+      "before": 137.11111111111111,
+      "after": 217.14285714285717,
+      "delta": 80.03174603174605,
+      "share_of_total_delta": 0.03368339479450592
+    },
+    {
+      "root_cause": "RC-08",
+      "company_group": "All other",
+      "before": 117.45077720207256,
+      "after": 190.6153846153847,
+      "delta": 73.16460741331214,
+      "share_of_total_delta": 0.030793184938262684
+    }
+  ],
+  "artifact_checks": {
+    "all_complaints_mom_pct": 0.35478572495147076,
+    "narratives_mom_pct": 0.37797721781152926,
+    "issue_labels_added": [],
+    "issue_labels_dropped": [],
+    "driver_labelled_narratives": 153,
+    "driver_near_duplicate_share": 0.1437908496732026,
+    "next_month_all_complaints": 6213,
+    "next_month_vs_spike_pct": -0.315220985341122,
+    "next_month_vs_before_pct": -0.07227116619381813
+  },
+  "narratives_file": "reports/rca/driver_narratives.md"
+}

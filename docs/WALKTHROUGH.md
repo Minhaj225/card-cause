@@ -99,3 +99,16 @@ Compares the primary labels (gemini-3.5-flash-lite, frozen prompt v2) with Groq 
 Runs production labelling for one day without supervision (D-29). When Gemini is overloaded and a batch fails all its attempts, the runner stops; this wrapper waits 20 minutes and starts it again, up to 10 times a day. A daily-quota stop, a finished frame or the 2% error stop end the day at once. Each stop is written to `reports/metrics/labelling_runs.jsonl`.
 **Design:** the cap makes the cost of overload predictable. At most 10 × 3 failed attempts (30 requests) of the 500 a day can go on 503s. The database connection is closed while it waits, so other read-only work can use the file.
 **Q:** Why not just retry each batch more times? **A:** Every failed attempt counts against the daily request limit, and 503s come in bursts of a few minutes. Waiting between runs gets past a burst for far less quota than hammering the API inside it.
+
+### Session 6 changes to `src/rca/classify.py` (D-07 option B, D-28, D-32)
+- **20,000-row target (D-07 B):** `llm.target_ok_rows` stops the `main` run once that many rows are `ok`. Rows that failed in an earlier run go first, then fresh rows in seeded random order. `--estimate` counts only the rows still needed.
+- **2% stop over the whole run (D-32):** the error rate is read from `core.labels` for the whole `main` run (latest attempt wins), not from one invocation's counter.
+- **Loose evidence match (D-28):** `evidence_found_loose` repeats the strict check after lower-casing, joining CFPB's `" 's"` and removing markdown `*`. `validate.py` reports both rates.
+**Q:** If you stop at 20,000 rows, why retry the failed rows first? **A:** The sample is "the rows that were drawn", and a failed row was drawn. If failures were dropped, any row type that fails more often (for example, very long narratives) would be under-represented. Retrying them first keeps the labelled set a simple random sample of the frame.
+
+## Day 4 modules
+
+### `sql/marts/*.sql` + `src/rca/marts.py` (`make marts`)
+Builds the marts from `stg.complaints` and the cached labels, without any LLM call: `core.labels_final` (run `main`, frozen prompt, `ok`), `mart.company_group` (D-30: top 10 + All other), `mart.weight_cells` + `core.labels_weighted` (D-31 weights), `mart.monthly_root_cause`, `mart.company_root_cause`, `mart.outcomes_root_cause`, `mart.issue_vs_root_cause`, `mart.spike_months` + `mart.spike_decomposition` (D-13, §12.2). It writes `reports/metrics/marts_summary.json`, marked provisional until the 20,000-row target is reached.
+**Design:** each complaint is weighted by its month × company cell's complaints ÷ labelled rows. Every weighted total therefore equals the real complaint count of its month and company. That is why the spike's root-cause contributions add up exactly to the change in all complaints, not narratives only. A cell with no labels is reported as `unallocated`, never silently dropped.
+**Q:** Why weight by company as well as month? **A:** Narrative coverage differs by issuer (about 47–54% among the top 20). With month-only weights, an issuer whose customers write narratives more often would look bigger than it is. The company × month cells correct for that, and the reconcile tests prove it.

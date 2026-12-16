@@ -4,7 +4,7 @@
 UV  := uv run
 PY  := $(UV) python -m
 
-.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate second-opinion estimate-quota classify-all classify-daily test lint format all
+.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate second-opinion estimate-quota classify-all classify-daily marts spike-rca test lint format all
 
 help:
 	@echo "make setup      create .venv, install deps, create .env and folders"
@@ -22,6 +22,8 @@ help:
 	@echo "make estimate-quota  requests / tokens / days for the labelling frame (no API call)"
 	@echo "make classify-all    label core.labelling_frame with the frozen prompt (CONFIRM=yes)"
 	@echo "make classify-daily  classify-all with waits after 503 bursts, for one day (D-29)"
+	@echo "make marts           build the Day 4 marts + spike decomposition from cached labels"
+	@echo "make spike-rca       spike RCA: figures, driver cell, artifact checks (reads marts)"
 	@echo "make test       pytest"
 	@echo "make lint       ruff check + format check"
 
@@ -78,6 +80,13 @@ classify-all:
 
 classify-daily:
 	$(PY) rca.classify_daily
+
+# Day 4: marts from stg + cached labels (no LLM). Refresh after each labelling day.
+marts:
+	$(PY) rca.marts
+
+spike-rca:
+	$(PY) rca.spike_rca
 
 test:
 	$(UV) pytest

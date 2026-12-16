@@ -369,3 +369,179 @@ ts_utc,provider,model,prompt_version,purpose,n_items,status,input_tokens,output_
 2026-12-15T14:56:50+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,10611,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
 2026-12-15T14:57:02+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,10592,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
 2026-12-15T14:57:15+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,8467,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:21:00+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15117,2391,0,17508,9074,
+2026-12-16T01:21:12+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15667,2915,0,18582,11881,
+2026-12-16T01:21:26+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,12758,3113,0,15871,14186,
+2026-12-16T01:21:29+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2428,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:21:32+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1169,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:21:47+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14997,2877,0,17874,10892,
+2026-12-16T01:21:59+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16807,2961,0,19768,12216,
+2026-12-16T01:22:07+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13959,2125,0,16084,7873,
+2026-12-16T01:22:18+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,21817,3338,0,25155,11029,
+2026-12-16T01:22:29+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,12783,2933,0,15716,10936,
+2026-12-16T01:22:33+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3736,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:22:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15171,2419,0,17590,8951,
+2026-12-16T01:22:54+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16753,3115,0,19868,10725,
+2026-12-16T01:22:59+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,4171,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:23:05+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,4141,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:23:18+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16893,2598,0,19491,9332,
+2026-12-16T01:23:30+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,21595,3100,0,24695,12129,
+2026-12-16T01:23:33+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3120,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:23:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16777,2827,0,19604,9089,
+2026-12-16T01:23:56+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17836,2871,0,20707,11640,
+2026-12-16T01:24:00+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3351,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:24:03+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1905,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:24:19+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16164,3387,0,19551,11543,
+2026-12-16T01:24:22+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2739,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:24:32+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14762,2153,0,16915,8239,
+2026-12-16T01:24:36+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3863,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:24:49+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14197,3064,0,17261,11309,
+2026-12-16T01:25:02+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14165,3050,0,17215,13082,
+2026-12-16T01:25:14+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14739,2212,0,16951,11441,
+2026-12-16T01:25:18+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,4254,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:25:31+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,18839,2240,0,21079,10537,
+2026-12-16T01:25:42+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15485,2910,0,18395,11471,
+2026-12-16T01:25:51+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14238,2302,0,16540,9034,
+2026-12-16T01:25:59+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17017,1939,0,18956,7550,
+2026-12-16T01:26:09+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16350,2915,0,19265,10326,
+2026-12-16T01:26:12+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2642,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:26:26+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17925,2791,0,20716,12638,
+2026-12-16T01:26:28+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1764,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T01:26:41+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17064,2879,0,19943,10360,
+2026-12-16T01:26:51+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14754,2171,0,16925,10517,
+2026-12-16T01:27:01+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17218,2368,0,19586,10409,
+2026-12-16T01:27:13+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17218,3111,0,20329,11989,
+2026-12-16T03:00:23+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17486,2814,0,20300,12167,
+2026-12-16T03:00:36+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13072,3088,0,16160,12137,
+2026-12-16T03:00:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,12351,2245,0,14596,8263,
+2026-12-16T03:00:48+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,4473,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:01:01+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15800,2001,0,17801,10180,
+2026-12-16T03:01:03+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2430,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:01:14+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15565,2348,0,17913,9154,
+2026-12-16T03:01:25+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13716,3126,0,16842,10618,
+2026-12-16T03:01:36+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15690,1916,0,17606,11454,
+2026-12-16T03:01:39+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2140,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:01:52+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14898,2989,0,17887,11582,
+2026-12-16T03:02:03+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15757,3073,0,18830,10620,
+2026-12-16T03:02:05+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,30,Transient,0,0,0,0,1809,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:02:16+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,30,ok,11818,2350,0,14168,9186,
+2026-12-16T03:02:26+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16253,3023,0,19276,10081,
+2026-12-16T03:02:34+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13454,1895,0,15349,8159,
+2026-12-16T03:02:38+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3459,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:02:42+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2602,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:02:58+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15931,2886,0,18817,11896,
+2026-12-16T03:03:10+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14930,2399,0,17329,11416,
+2026-12-16T03:03:19+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15927,2326,0,18253,9619,
+2026-12-16T03:03:30+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14327,3135,0,17462,10848,
+2026-12-16T03:03:39+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17260,2877,0,20137,8735,
+2026-12-16T03:03:42+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3162,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:03:58+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16973,2840,0,19813,13535,
+2026-12-16T03:04:10+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15761,2788,0,18549,12072,
+2026-12-16T03:04:20+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14215,2822,0,17037,10517,
+2026-12-16T03:04:24+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,4194,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:04:27+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,840,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:04:33+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1739,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:24:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16962,2324,0,19286,9746,
+2026-12-16T03:24:55+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13939,2267,0,16206,10732,
+2026-12-16T03:25:03+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,19724,2038,0,21762,8162,
+2026-12-16T03:25:05+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1878,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:25:18+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13104,2933,0,16037,10628,
+2026-12-16T03:25:21+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3253,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:25:34+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16560,2847,0,19407,10995,
+2026-12-16T03:25:46+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15747,2982,0,18729,11645,
+2026-12-16T03:25:56+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17071,2381,0,19452,9812,
+2026-12-16T03:25:57+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1507,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:26:10+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16211,2231,0,18442,10899,
+2026-12-16T03:26:21+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13067,2849,0,15916,11029,
+2026-12-16T03:26:32+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16682,2275,0,18957,10520,
+2026-12-16T03:26:42+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15770,2273,0,18043,10465,
+2026-12-16T03:26:53+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16479,2430,0,18909,10579,
+2026-12-16T03:27:07+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17783,3026,0,20809,14101,
+2026-12-16T03:27:18+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16617,3088,0,19705,11025,
+2026-12-16T03:27:25+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14089,2057,0,16146,7505,
+2026-12-16T03:27:35+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15235,2869,0,18104,9231,
+2026-12-16T03:27:46+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16513,2813,0,19326,11235,
+2026-12-16T03:27:57+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16063,3041,0,19104,11272,
+2026-12-16T03:28:09+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,21629,2965,0,24594,11504,
+2026-12-16T03:28:12+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3450,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:28:24+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13804,2844,0,16648,9877,
+2026-12-16T03:28:34+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13804,2081,0,15885,10031,
+2026-12-16T03:28:43+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,12172,2335,0,14507,8471,
+2026-12-16T03:28:53+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16920,2911,0,19831,10416,
+2026-12-16T03:29:07+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13918,2877,0,16795,13396,
+2026-12-16T03:29:17+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13935,3095,0,17030,10817,
+2026-12-16T03:29:30+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17573,2995,0,20568,12261,
+2026-12-16T03:29:33+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2834,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:29:37+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2195,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:29:52+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14517,2980,0,17497,11666,
+2026-12-16T03:30:03+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16747,2953,0,19700,10924,
+2026-12-16T03:30:13+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,12192,2182,0,14374,9455,
+2026-12-16T03:30:24+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15685,2976,0,18661,11478,
+2026-12-16T03:30:37+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15050,3148,0,18198,12363,
+2026-12-16T03:30:47+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14709,3117,0,17826,10234,
+2026-12-16T03:30:49+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1806,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:31:01+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,18129,3413,0,21542,10190,
+2026-12-16T03:31:12+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15567,2167,0,17734,10703,
+2026-12-16T03:31:25+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14894,3148,0,18042,12884,
+2026-12-16T03:31:34+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13408,2776,0,16184,9670,
+2026-12-16T03:31:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14980,2094,0,17074,9588,
+2026-12-16T03:31:54+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,12277,2786,0,15063,9902,
+2026-12-16T03:32:02+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16626,2250,0,18876,7760,
+2026-12-16T03:32:13+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13388,2806,0,16194,11120,
+2026-12-16T03:32:23+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16682,3126,0,19808,10318,
+2026-12-16T03:32:35+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16267,3056,0,19323,12050,
+2026-12-16T03:32:47+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13677,2786,0,16463,11843,
+2026-12-16T03:32:50+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2799,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:33:02+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17009,2843,0,19852,10015,
+2026-12-16T03:33:14+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15368,3104,0,18472,11755,
+2026-12-16T03:33:16+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2006,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:33:29+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14472,2919,0,17391,10897,
+2026-12-16T03:33:41+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15658,2976,0,18634,11995,
+2026-12-16T03:33:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2806,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:33:49+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2923,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:33:56+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3352,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:54:09+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15072,2895,0,17967,11308,
+2026-12-16T03:54:21+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14600,2799,0,17399,11920,
+2026-12-16T03:54:32+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,18998,2991,0,21989,11263,
+2026-12-16T03:54:41+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,12501,2349,0,14850,8978,
+2026-12-16T03:54:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3454,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:54:55+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14643,2049,0,16692,8208,
+2026-12-16T03:55:05+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16157,2716,0,18873,9930,
+2026-12-16T03:55:15+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,18165,2739,0,20904,10212,
+2026-12-16T03:55:16+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1403,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:55:29+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14436,2991,0,17427,10522,
+2026-12-16T03:55:39+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14183,2554,0,16737,9977,
+2026-12-16T03:55:41+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1710,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:55:45+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2093,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T03:55:52+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,3061,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T04:15:53+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,0,network error: URLError
+2026-12-16T04:15:55+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T04:15:59+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T04:36:03+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2,network error: URLError
+2026-12-16T04:36:05+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T04:36:09+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T04:56:14+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T04:56:16+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T04:56:20+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T05:16:24+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T05:16:26+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1,network error: URLError
+2026-12-16T05:16:30+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,2,network error: URLError
+2026-12-16T05:36:41+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14750,3053,0,17803,9093,
+2026-12-16T05:36:51+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13776,2947,0,16723,10414,
+2026-12-16T05:37:04+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,18444,2125,0,20569,12453,
+2026-12-16T05:37:15+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16250,3006,0,19256,10841,
+2026-12-16T05:37:24+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13645,3029,0,16674,9798,
+2026-12-16T05:37:36+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14743,2929,0,17672,11443,
+2026-12-16T05:37:44+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,17470,2089,0,19559,8057,
+2026-12-16T05:37:52+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13061,2462,0,15523,8080,
+2026-12-16T05:38:02+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,14605,2826,0,17431,9883,
+2026-12-16T05:38:12+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15713,3113,0,18826,9534,
+2026-12-16T05:38:23+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,15527,2771,0,18298,10991,
+2026-12-16T05:38:23+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,696,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T05:38:37+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,16523,2888,0,19411,11707,
+2026-12-16T05:38:47+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,13843,2107,0,15950,9492,
+2026-12-16T05:38:48+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,1813,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T05:39:03+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,ok,20782,3169,0,23951,12643,
+2026-12-16T05:39:09+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,5914,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T05:39:18+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,6688,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+2026-12-16T05:39:26+00:00,gemini,gemini-3.5-flash-lite,v2,classify:main,40,Transient,0,0,0,0,4596,"HTTP 503: gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."

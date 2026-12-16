@@ -14,6 +14,7 @@ from rca.classify import (
     Runner,
     RunSpec,
     evidence_found,
+    evidence_found_loose,
     main,
     make_batches,
     quota_estimate,
@@ -95,6 +96,28 @@ def table(con) -> pd.DataFrame:
 )
 def test_evidence_found(ev, ok):
     assert evidence_found(ev, "Narrative 1 says the payment  was lost.") is ok
+
+
+@pytest.mark.parametrize(
+    "ev, ok",
+    [
+        ("the payment was LOST", True),  # case
+        ("Chase's card", True),  # CFPB tokenised possessive "Chase 's"
+        ("**the payment** was lost", True),  # markdown
+        ("the payment was lost $500", False),  # a changed fact still fails
+        ("", False),
+    ],
+)
+def test_evidence_found_loose(ev, ok):
+    # D-28: loose match = case-insensitive, " 's" -> "'s", markdown * removed
+    nar = "Narrative 1 says Chase 's card: the payment  was lost. *Urgent*"
+    assert evidence_found_loose(ev, nar) is ok
+
+
+def test_loose_is_never_stricter():
+    nar = "Narrative 1 says the payment  was lost."
+    for ev in ["the payment was lost", "Narrative 1 ... was lost", "nope"]:
+        assert evidence_found_loose(ev, nar) >= evidence_found(ev, nar)
 
 
 def test_batches_deterministic_and_nested():
@@ -225,3 +248,44 @@ def test_error_rate_ignored_without_limit():
 
 def test_all_refused_unless_prompt_frozen():
     assert main(["all", "--prompt", "not-frozen", "--estimate"]) == 2
+
+
+def prod_runner(con, fc, **kw):
+    spec = RunSpec("v1", "main", 10, "gemini", "m")
+    return Runner(con, spec, fc, CATS, CFG, seed=42, now=lambda: datetime(2026, 1, 1),
+                  max_error_rate=0.02, **kw)  # fmt: skip
+
+
+def test_error_rate_counts_the_whole_run_not_one_invocation():
+    # D-32: 600 rows already ok; then the first batch is rejected twice (unknown id) =
+    # 10 schema_error. Per invocation the rate is 10/210 = 4.8% once 200 items are in (old
+    # rule stopped); over the whole 'main' run it is at most 10/610 = 1.6%, so it goes on.
+    con = duckdb.connect(":memory:")
+    prod_runner(con, FakeClient([])).run(rows(600))
+    bad = lambda ids: answer(ids, extra=(9999,))  # noqa: E731
+    fc = FakeClient([bad, bad])
+    s = prod_runner(con, fc).run(rows(1000))
+    assert s.stopped == ""
+    assert (table(con).status == "ok").sum() == 1000
+
+
+def test_target_stops_once_enough_ok_rows():
+    # D-07 option B: stop at a fixed number of ok rows (seeded random order = SRS)
+    con = duckdb.connect(":memory:")
+    fc = FakeClient([])
+    s = prod_runner(con, fc, target_ok=25).run(rows(100))
+    assert s.stopped == "target" and len(fc.calls) == 3
+    fc2 = FakeClient([])
+    assert prod_runner(con, fc2, target_ok=25).run(rows(100)).stopped == "target"
+    assert fc2.calls == []
+
+
+def test_target_run_retries_earlier_failures_first():
+    con = duckdb.connect(":memory:")
+    enum_bad = lambda ids: answer(ids, rc="RC-99")  # noqa: E731
+    prod_runner(con, FakeClient([enum_bad, QuotaExhausted("daily")])).run(rows(100))
+    failed = set(table(con).query("status != 'ok'").complaint_id)
+    assert len(failed) == 10
+    fc = FakeClient([])
+    prod_runner(con, fc, target_ok=50).run(rows(100))
+    assert set(fc.calls[0]) == failed

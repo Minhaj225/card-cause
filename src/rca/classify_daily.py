@@ -61,7 +61,7 @@ def run_day(
                 continue
             reason = "max_service_stops"
         else:
-            reason = stopped or "finished"  # quota | finished
+            reason = stopped or "finished"  # quota | target (D-07 B) | finished
         _append(log_path, rec | {"action": f"end of day: {reason}"})
         log.info("day ended: %s", reason)
         return reason

@@ -17,7 +17,11 @@ What it does, in order:
 Safety rails: runs over 50 rows refuse to start without --confirm (and print the quota
 estimate); the test split refuses without --confirm-test and every test run is appended to
 reports/metrics/test_runs.jsonl; a daily-quota stop saves progress and exits 0; the `all`
-run stops when schema / missing-ID errors exceed 2% of items (PLAN §9 Day 3).
+run stops when schema / missing-ID errors exceed 2% of the items answered so far in the
+whole run (D-32: counted from core.labels, so one bad batch at the start of a day cannot end
+it). With `llm.target_ok_rows` set (D-07 option B), the `all` run stops once that many rows
+are 'ok': rows are drawn in seeded random order, so the labelled rows are a simple random
+sample; rows that failed in an earlier run go first, so failures do not drop out of it.
 """
 
 from __future__ import annotations
@@ -82,6 +86,20 @@ def evidence_found(evidence: str, narrative: str) -> bool:
     parts = [_norm(p).strip(_QUOTES) for p in _ELLIPSIS.split(_norm(evidence or ""))]
     parts = [p for p in parts if p]
     return bool(parts) and all(p in nar for p in parts)
+
+
+_POSSESSIVE = re.compile(r"\s+'s\b")
+
+
+def _loosen(s: str) -> str:
+    return _POSSESSIVE.sub("'s", (s or "").replace("*", "")).lower()
+
+
+def evidence_found_loose(evidence: str, narrative: str) -> bool:
+    """D-28 loose match, reported beside the strict one: the same check after lower-casing,
+    joining CFPB's tokenised possessive (" 's" -> "'s") and removing markdown `*`, in both
+    the quote and the narrative. A changed word or number still fails."""
+    return evidence_found(_loosen(evidence), _loosen(narrative))
 
 
 def make_batches(ids: list[int], size: int, seed: int) -> list[list[int]]:
@@ -171,7 +189,8 @@ class RunSummary:
     pending: int = 0
     requests: int = 0
     statuses: Counter = field(default_factory=Counter)
-    stopped: str = ""  # "" finished | "quota" | "api_error" (service down) | "error_rate"
+    # "" finished | "quota" | "api_error" (service down) | "error_rate" | "target" (D-07 B)
+    stopped: str = ""
 
 
 class Runner:
@@ -185,6 +204,7 @@ class Runner:
         seed: int,
         now: Callable[[], datetime] = lambda: datetime.now(UTC).replace(tzinfo=None),
         max_error_rate: float | None = None,
+        target_ok: int | None = None,
     ):
         self.con, self.spec, self.client, self.cfg, self.seed, self.now = (
             con, spec, client, cfg, seed, now,
@@ -195,16 +215,41 @@ class Runner:
         self.tpm = (cfg.get("limits") or {}).get(spec.provider, {}).get("tpm")
         self.summary = RunSummary()
         self.max_error_rate = max_error_rate
+        self.target_ok = target_ok
         run_sql_file(con, LABELS_SQL)
 
+    def status_counts(self) -> Counter:
+        """Current status of every row of this run in core.labels (latest attempt wins)."""
+        s = self.spec
+        rows = self.con.execute(
+            "SELECT status, count(*) FROM core.labels WHERE prompt_version = ? AND model = ? "
+            "AND run_id = ? GROUP BY status",
+            [s.prompt_version, s.model, s.run_id],
+        ).fetchall()
+        return Counter(dict(rows))
+
     def error_rate_exceeded(self) -> bool:
-        """Schema / missing-ID errors as a share of items answered (api_error excluded)."""
+        """Schema / missing-ID errors as a share of items answered (api_error excluded),
+        over the whole run in core.labels, not this invocation only (D-32)."""
         if self.max_error_rate is None:
             return False
-        st = self.summary.statuses
+        st = self.status_counts()
         errs = st["schema_error"] + st["missing_in_batch"]
         items = errs + st["ok"]
         return items >= MIN_ITEMS_FOR_RATE and errs / items > self.max_error_rate
+
+    def target_reached(self) -> bool:
+        return self.target_ok is not None and self.status_counts()["ok"] >= self.target_ok
+
+    def failed_ids(self) -> set[int]:
+        """Rows of this run whose latest attempt is not 'ok' (retried first, D-07 B)."""
+        s = self.spec
+        rows = self.con.execute(
+            "SELECT complaint_id FROM core.labels WHERE status <> 'ok' AND prompt_version = ? "
+            "AND model = ? AND run_id = ?",
+            [s.prompt_version, s.model, s.run_id],
+        ).fetchall()
+        return {r[0] for r in rows}
 
     # -- cache
     def done_ids(self) -> set[int]:
@@ -338,15 +383,24 @@ class Runner:
         if not pending:
             log.info("nothing to do: all %d rows cached for %s", len(by_id), self.spec)
             return self.summary
+        if self.target_reached():
+            self.summary.stopped = "target"
+            log.info("target of %d ok rows already reached: nothing to do", self.target_ok)
+            return self.summary
 
         def size_of(b: list[int]) -> int:
             return est_request_tokens(
                 self.system, user_text([by_id[i] for i in b]), len(b), self.cfg
             )
 
+        groups = [pending]
+        if self.target_ok is not None:  # earlier failures first, then fresh rows (D-07 B)
+            failed = self.failed_ids()
+            groups = [[i for i in pending if i in failed], [i for i in pending if i not in failed]]
         batches = [
             part
-            for b in make_batches(pending, self.spec.batch_size, self.seed)
+            for g in groups
+            for b in make_batches(g, self.spec.batch_size, self.seed)
             for part in split_to_fit(b, size_of, self.tpm)
         ]
         stamp = self.now().strftime("%Y%m%dT%H%M%S")
@@ -360,6 +414,10 @@ class Runner:
                     log.error("schema / missing-ID errors above %.0f%%: stopping, report it",
                               100 * self.max_error_rate)  # fmt: skip
                     return self.summary
+                if self.target_reached():
+                    self.summary.stopped = "target"
+                    log.info("target of %d ok rows reached", self.target_ok)
+                    break
             for n, cid in enumerate(retry, 1):
                 log.info("single-item retry %d/%d (id %s)", n, len(retry), cid)
                 self.run_batch([cid], by_id, f"{self.spec.run_id}-{stamp}-r{n:03d}")
@@ -414,7 +472,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def run_cli(argv: list[str] | None = None) -> tuple[int, str]:
-    """The CLI. Returns (exit code, why the run stopped: "" | quota | api_error | error_rate)."""
+    """The CLI. Returns (exit code, why the run stopped: "" | quota | api_error | error_rate |
+    target)."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     s = load_settings()
     llm = s["llm"]
@@ -441,15 +500,20 @@ def run_cli(argv: list[str] | None = None) -> tuple[int, str]:
     default_run = "main" if a.target == "all" else f"{a.split}-b{a.batch_size}"
     spec = RunSpec(a.prompt, a.run_id or default_run, a.batch_size, a.provider, model)
     limits = (llm.get("limits") or {}).get(a.provider) or {}
+    target_ok = llm.get("target_ok_rows") if a.target == "all" else None
 
     with duckdb.connect(str(project_path("db"))) as con:
         client = LLMClient(a.provider, model)
         runner = Runner(
             con, spec, client, load_categories(), llm, int(s["project"]["seed"]),
             max_error_rate=MAX_ERROR_RATE if a.target == "all" else None,
+            target_ok=target_ok,
         )  # fmt: skip
         ids = frame_ids(con) if a.target == "all" else gold_ids(a.split)
-        pending = len(set(ids) - runner.done_ids())
+        done = len(set(ids) & runner.done_ids())
+        pending = len(ids) - done
+        if target_ok is not None:  # D-07 B: only the rows still needed to reach the target
+            pending = min(pending, max(0, target_ok - done))
         est = quota_estimate(
             pending, a.batch_size,
             measured_tokens_per_item(client.log_path, a.provider, model), limits,
@@ -458,6 +522,7 @@ def run_cli(argv: list[str] | None = None) -> tuple[int, str]:
         log.info("quota estimate: %s; used in last 24 h: %d requests", est, used[0])
         if a.estimate:
             print(json.dumps({"target": a.target, "run_id": spec.run_id, "frame_rows": len(ids),
+                              "ok_rows": done, "target_ok_rows": target_ok,
                               "used_last_24h_requests": used[0], **est}, indent=2))  # fmt: skip
             return 0, ""
         if pending > CONFIRM_ROWS:
@@ -479,6 +544,8 @@ def run_cli(argv: list[str] | None = None) -> tuple[int, str]:
         })  # fmt: skip
     if summary.stopped == "api_error":
         print("Provider kept failing (5xx / dropped connections). Progress saved: re-run later.")
+    if summary.stopped == "target":
+        print(f"Target of {target_ok} ok rows reached (D-07 option B): labelling is done.")
     if summary.stopped == "quota":
         print("Daily free quota reached. Progress saved: resume after reset.")
     if summary.stopped == "error_rate":
