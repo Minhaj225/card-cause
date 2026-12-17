@@ -60,6 +60,19 @@ Response %, Untimely Complaints, Monetary Relief %, Top Root Cause, and the Head
 
 ## Method · Analysis · Recommendations · What didn't work
 
+```mermaid
+flowchart LR
+  A[CFPB narratives archive] --> B[DuckDB: raw and staging]
+  B --> C[AI labels: 10 root causes]
+  B --> D[SQL marts: weighted to all complaints]
+  C --> D
+  C --> E[Validation on held-out labels]
+  D --> F[Spike analysis]
+  D --> G[Power BI report]
+  D --> H[One-page memo]
+  F --> H
+```
+
 [TBD — filled in as each stage is completed]
 
 ## Reproduce

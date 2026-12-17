@@ -1,4 +1,4 @@
-NEXT SESSION: Fedora (finish Day 6 part A: D-37, video script). Heads-up: Day 6 part B then needs a ⚠ SWITCH TO WINDOWS.
+NEXT SESSION: ⚠ SWITCH TO WINDOWS (Day 6 part B: follow powerbi/WINDOWS_CHECKLIST.md)
 
 # PROGRESS.md
 
@@ -19,13 +19,16 @@ NEXT SESSION: Fedora (finish Day 6 part A: D-37, video script). Heads-up: Day 6 
 - spike_rca.py: tie-breaker in the top-3 issue lists, so re-runs give the same file.
 - The memo says the reference labels are almost all AI-written (D-24); the plan's "hand-labelled" wording would be wrong.
 
-**Waiting on Minhaj:** D-37 (the three recommendations) and the memo draft.
+- **D-37 APPROVED** with the memo text; pushed b9d8d56 (with OK).
+- docs/VIDEO_SCRIPT.md, powerbi/WINDOWS_CHECKLIST.md (fixes, screenshot notes, video, push), README pipeline diagram. **Day 6 part A done.**
+
+**Waiting on Minhaj:** Day 6 part B on Windows.
 
 **To check at the next Windows session:** Desktop dropped some marker settings on save (page 1 spike marker, page 3 scatter size), so check that the orange Jan 2025 marker shows. The hidden drill-through page was saved with the test filter "Service / records failure"; clear it.
 
-**Next (Fedora):** after D-37, write the video script and screenshot annotations, push, print the Windows checklist. Then ⚠ SWITCH TO WINDOWS for Day 6 part B.
+**Next (Fedora, after Windows):** `git pull`, read WINDOWS_NOTES.md, then Day 7 (README, clean-checkout run, mock interview, resume bullets, go public).
 
-**Files touched:** DECISIONS.md, PROGRESS.md, Makefile, docs/WALKTHROUGH.md, powerbi/BUILD_GUIDE.md, powerbi/pbip/build_pbip.py, sql/memo/*.sql, src/rca/{memo,spike_rca}.py, tests/test_memo.py, reports/memo.{template.md,md,pdf}, reports/metrics/{memo_numbers,marts_summary,spike_rca}.json.
+**Files touched:** README.md, DECISIONS.md, PROGRESS.md, Makefile, docs/{WALKTHROUGH,VIDEO_SCRIPT}.md, powerbi/{BUILD_GUIDE,WINDOWS_CHECKLIST}.md, powerbi/pbip/build_pbip.py, sql/memo/*.sql, src/rca/{memo,spike_rca}.py, tests/test_memo.py, reports/memo.{template.md,md,pdf}, reports/metrics/{memo_numbers,marts_summary,spike_rca}.json.
 
 ## Session 9 — Day 5 part B: Power BI build (2026-12-17, Windows)
 

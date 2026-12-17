@@ -42,7 +42,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-34 | Template (near-duplicate) credit-repair narratives in the issuer stream | **APPROVED** | Option A: no change to labels or weights; the finding and README name template submissions as a caveat (near-duplicate and FCRA-marker shares in spike_rca.json). | 2026-12-17 |
 | D-35 | MoM / YoY KPI-card definition (dashboard) | **APPROVED** | MoM card = latest selected month vs the month before; YoY card = last 12 months vs the previous 12; per-month MoM %/YoY % go blank unless one month is in context. | 2026-12-17 |
 | D-36 | Dashboard headline wording | **APPROVED** | Measure-driven headline names the top root cause and the runner-up, with the stream and period. | 2026-12-17 |
-| D-37 | The three ranked recommendations (memo, README, video) | PROPOSED | — | — |
+| D-37 | The three ranked recommendations (memo, README, video) | **APPROVED** | 1) merchant-dispute process (RC-02); 2) second review before denying fraud claims (RC-01); 3) clearer fees, interest and promo terms (RC-06). | 2026-12-17 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -329,9 +329,9 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Recommended:** A.
 - **Outcome:** APPROVED by Minhaj, 2026-12-17 (option A).
 
-### D-37 · The three ranked recommendations — PROPOSED (raised 2026-12-17, Day 6)
+### D-37 · The three ranked recommendations — APPROVED (raised 2026-12-17, Day 6)
 - **Recommended:** 1) merchant-dispute process (RC-02), 2) second review before denying fraud claims (RC-01), 3) clearer fees, interest and promo terms (RC-06). Evidence in memo_numbers.json.
 - **Alternatives:** third fix = RC-11 customer service / records: slightly larger share, faster growth and more estimated late responses than RC-06, but a broad category with less reliable labels (test F1 0.67 vs 0.81); or third fix = RC-05 payment processing (about the same share as RC-06, slower growth).
 - **Why / trade-off:** RC-02 and RC-01 lead on share and volume growth. By volume and late responses alone RC-11 would be third; RC-06 is a narrower problem with a concrete fix.
 - **Needed by:** Day 6 (memo final, video script, README)
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-17, as recommended, with the memo text. Rationale: RC-02 and RC-01 lead on volume and growth; RC-06 is a narrower problem with a concrete fix and more reliable labels than RC-11.
