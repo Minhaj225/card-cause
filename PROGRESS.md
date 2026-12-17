@@ -1,6 +1,24 @@
-NEXT SESSION: Fedora (Day 5 part A; then ⚠ SWITCH TO WINDOWS for part B)
+NEXT SESSION: ⚠ SWITCH TO WINDOWS (Day 5 part B: build the .pbix with powerbi/BUILD_GUIDE.md)
 
 # PROGRESS.md
+
+## Session 8 — Day 5 part A: Power BI handoff (2026-12-17, Fedora)
+
+**Done**
+- D-12, D-14, D-30, D-31, D-33, D-34 confirmed APPROVED. No classify run (D-07 B target reached).
+- **D-35, D-36 APPROVED** (raised today): KPI cards = latest-month MoM and last-12-month YoY; the headline names the top root cause and the runner-up.
+- `make export-powerbi` (sql/star/01–02, src/rca/export_powerbi.py): five Parquet files, 20,063 fact rows, largest 1.3 MB (powerbi_export.json `files`). The script recomputes the RECONCILE numbers from the Parquet files and fails if they differ from the marts; all match.
+- powerbi/: model_spec.md, measures.dax, theme.json, BUILD_GUIDE.md, RECONCILE.md (generated), data_dictionary.md, WINDOWS_NOTES.md (blank form). README dashboard section, WALKTHROUGH entries, .gitattributes (Parquet / .pbix as binary).
+- Left out of the PLAN §8.3 model: `dim_product` (one product) and `confidence` (empty in all rows; prompt v2 doesn't return it).
+- Tests 114 passed; `make lint` clean.
+
+**Not verified:** no DAX engine or Power BI on Fedora. The tests check names and brackets in measures.dax, not results; the first real run is BUILD_GUIDE step 4. The theme and menu names are also untested.
+
+**Waiting on Minhaj:** Day 5 part B on Windows (GATE 5): build the .pbix, reconcile, push the .pbix and WINDOWS_NOTES.md.
+
+**Next (Fedora, after Windows):** `git pull`, read powerbi/WINDOWS_NOTES.md, fix what it reports, then Day 6 part A (D-15 memo format needed first). Day 6 needs a second switch to Windows for screenshots and the video.
+
+**Files touched:** .gitattributes, DECISIONS.md, PROGRESS.md, README.md, Makefile, config/settings.yaml, docs/WALKTHROUGH.md, sql/star/*.sql, src/rca/export_powerbi.py, tests/test_export_powerbi.py, powerbi/*, reports/metrics/powerbi_export.json.
 
 ## Session 7 — Day 3 finished (GATE 3) + Day 4 spike RCA on final labels (2026-12-17, Fedora)
 

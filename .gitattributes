@@ -1,0 +1,3 @@
+# Binary handoff files between Fedora and Windows: never touch line endings or diff.
+*.parquet binary
+*.pbix binary

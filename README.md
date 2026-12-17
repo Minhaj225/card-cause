@@ -47,7 +47,18 @@ the window ends in June 2026 (see `DECISIONS.md` D-20 and `reports/figures/02_na
 Complaint volumes count all credit-card complaints; root-cause shares come from the narratives (D-21).
 [TBD: row counts and coverage, from `reports/metrics/profile.json`]
 
-## Method · Analysis · Dashboard · Recommendations · What didn't work
+## Dashboard
+
+Power BI Desktop (free) on a star schema exported as Parquet: `fact_complaint` with date, company
+group, root cause and stream dimensions (`powerbi/model_spec.md`). Three pages: executive summary,
+root-cause drilldown, company benchmark.
+
+Main DAX measures (all in `powerbi/measures.dax`): Complaints (weighted), MoM % and YoY % (per month,
+latest month, last 12 months), Root Cause Share %, Peer Share %, Share Index vs Peers, Timely
+Response %, Untimely Complaints, Monetary Relief %, Top Root Cause, and the Headline sentence.
+[TBD: screenshots, Day 6]
+
+## Method · Analysis · Recommendations · What didn't work
 
 [TBD — filled in as each stage is completed]
 

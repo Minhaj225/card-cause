@@ -1,0 +1,66 @@
+{
+  "files": {
+    "dim_date.parquet": {
+      "rows": 730,
+      "bytes": 7924
+    },
+    "dim_stream.parquet": {
+      "rows": 2,
+      "bytes": 539
+    },
+    "dim_company.parquet": {
+      "rows": 12,
+      "bytes": 1631
+    },
+    "dim_root_cause.parquet": {
+      "rows": 10,
+      "bytes": 4473
+    },
+    "fact_complaint.parquet": {
+      "rows": 20063,
+      "bytes": 1319432
+    }
+  },
+  "marts": {
+    "complaints_issuer": 142308.0,
+    "complaints_bureau": 37213.0,
+    "spike_mom_delta": 1544.0,
+    "spike_mom_pct": 0.3226076055160886,
+    "spike_month": "2025-01-01",
+    "top_root_cause": "RC-02",
+    "top_share": 0.16229194659167903,
+    "top_timely_pct": 0.988258040366488,
+    "top_untimely": 271.1857516223503,
+    "second_root_cause": "RC-01",
+    "second_share": 0.15699595926103618,
+    "index_root_cause": "RC-06",
+    "index_company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+    "index_share": 0.1742424242424242,
+    "index_peer_share": 0.12062734715064818,
+    "index_vs_peer": 1.4444686744608386,
+    "latest_month": "2026-06-01",
+    "latest_mom_pct": -0.034570548036982444,
+    "yoy_l12m_pct": 0.37587859158221604
+  },
+  "export": {
+    "complaints_issuer": 142307.9999999925,
+    "complaints_bureau": 37213.00000000015,
+    "spike_month": "2025-01-01",
+    "spike_mom_delta": 1544.0,
+    "spike_mom_pct": 0.3226076055160887,
+    "latest_month": "2026-06-01",
+    "latest_mom_pct": -0.03457054803698152,
+    "yoy_l12m_pct": 0.3758785915822158,
+    "top_root_cause": "RC-02",
+    "top_share": 0.16229194659167892,
+    "top_timely_pct": 0.9882580403664887,
+    "top_untimely": 271.1857516223504,
+    "second_root_cause": "RC-01",
+    "second_share": 0.15699595926103577,
+    "index_root_cause": "RC-06",
+    "index_company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+    "index_share": 0.17424242424242448,
+    "index_peer_share": 0.12062734715064834,
+    "index_vs_peer": 1.444468674460839
+  }
+}

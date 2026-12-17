@@ -1,0 +1,270 @@
+// CardCause measures (PLAN §13.2, D-35, D-36). One paste creates all of them:
+//   Power BI Desktop > DAX query view > new query tab > paste this file >
+//   "Update model with changes" (BUILD_GUIDE.md step 4).
+// The table _Measures must exist first. Format strings are set in step 5.
+// Every count is weighted (D-31): sums equal all credit-card complaints, not only the
+// labelled sample.
+
+DEFINE
+    // ---- Volume ----
+    MEASURE _Measures[Complaints] =
+        SUMX ( fact_complaint, fact_complaint[sample_weight] )
+
+    MEASURE _Measures[Complaints (Full Months)] =
+        CALCULATE ( [Complaints], dim_date[is_full_month] = TRUE () )
+
+    // The trend lines ignore the stream slicer, so both streams always show (D-33).
+    MEASURE _Measures[Issuer Complaints] =
+        CALCULATE (
+            [Complaints (Full Months)],
+            REMOVEFILTERS ( dim_stream ),
+            dim_stream[stream] = "issuer"
+        )
+
+    MEASURE _Measures[Bureau Complaints] =
+        CALCULATE (
+            [Complaints (Full Months)],
+            REMOVEFILTERS ( dim_stream ),
+            dim_stream[stream] = "bureau"
+        )
+
+    // Rows behind an estimate. Read small numbers with care.
+    MEASURE _Measures[Labelled Narratives] =
+        COUNTROWS ( fact_complaint )
+
+    // ---- Change over time ----
+    // Per-month measures: blank unless exactly one month is in context (D-35).
+    MEASURE _Measures[Complaints PM] =
+        IF (
+            HASONEVALUE ( dim_date[month_start] ),
+            CALCULATE (
+                [Complaints (Full Months)],
+                REMOVEFILTERS ( dim_date ),
+                DATEADD ( dim_date[date], -1, MONTH )
+            )
+        )
+
+    MEASURE _Measures[MoM Change] =
+        VAR pm = [Complaints PM]
+        RETURN
+            IF ( NOT ISBLANK ( pm ), [Complaints (Full Months)] - pm )
+
+    MEASURE _Measures[MoM %] =
+        DIVIDE ( [MoM Change], [Complaints PM] )
+
+    MEASURE _Measures[Complaints PY] =
+        IF (
+            HASONEVALUE ( dim_date[month_start] ),
+            CALCULATE (
+                [Complaints (Full Months)],
+                REMOVEFILTERS ( dim_date ),
+                SAMEPERIODLASTYEAR ( dim_date[date] )
+            )
+        )
+
+    MEASURE _Measures[YoY %] =
+        VAR py = [Complaints PY]
+        RETURN
+            IF ( NOT ISBLANK ( py ), DIVIDE ( [Complaints (Full Months)] - py, py ) )
+
+    // KPI cards (D-35).
+    MEASURE _Measures[MoM % (Latest Month)] =
+        VAR latest = MAX ( dim_date[month_start] )
+        RETURN
+            CALCULATE (
+                [MoM %],
+                REMOVEFILTERS ( dim_date ),
+                dim_date[month_start] = latest
+            )
+
+    MEASURE _Measures[YoY % (Last 12 Months)] =
+        VAR latest = MAX ( dim_date[month_start] )
+        VAR edge1 = EDATE ( latest, -12 )
+        VAR edge2 = EDATE ( latest, -24 )
+        VAR first_month =
+            CALCULATE ( MIN ( dim_date[month_start] ), REMOVEFILTERS ( dim_date ) )
+        VAR cur =
+            CALCULATE (
+                [Complaints (Full Months)],
+                REMOVEFILTERS ( dim_date ),
+                dim_date[month_start] > edge1 && dim_date[month_start] <= latest
+            )
+        VAR prev =
+            CALCULATE (
+                [Complaints (Full Months)],
+                REMOVEFILTERS ( dim_date ),
+                dim_date[month_start] > edge2 && dim_date[month_start] <= edge1
+            )
+        RETURN
+            // blank when the previous 12 months are not fully in the data
+            IF ( first_month <= EDATE ( latest, -23 ), DIVIDE ( cur - prev, prev ) )
+
+    // ---- Root-cause mix and peers ----
+    MEASURE _Measures[Root Cause Share %] =
+        DIVIDE (
+            [Complaints],
+            CALCULATE ( [Complaints], REMOVEFILTERS ( dim_root_cause ) )
+        )
+
+    // Pooled share across all companies in the selected stream (D-30, D-33).
+    MEASURE _Measures[Peer Share %] =
+        CALCULATE ( [Root Cause Share %], REMOVEFILTERS ( dim_company ) )
+
+    MEASURE _Measures[Share Index vs Peers] =
+        DIVIDE ( [Root Cause Share %], [Peer Share %] )
+
+    MEASURE _Measures[Top 3 Share %] =
+        SUMX (
+            TOPN ( 3, VALUES ( dim_root_cause[root_cause] ), [Complaints], DESC ),
+            [Root Cause Share %]
+        )
+
+    // ---- Outcomes ----
+    MEASURE _Measures[Timely Response %] =
+        DIVIDE (
+            CALCULATE ( [Complaints], fact_complaint[timely_response] = TRUE () ),
+            [Complaints]
+        )
+
+    MEASURE _Measures[Untimely Complaints] =
+        CALCULATE ( [Complaints], fact_complaint[timely_response] = FALSE () )
+
+    MEASURE _Measures[Monetary Relief %] =
+        DIVIDE (
+            CALCULATE ( [Complaints], fact_complaint[is_monetary_relief] = TRUE () ),
+            [Complaints]
+        )
+
+    // ---- Text driven by the data: no number is typed into the report ----
+    MEASURE _Measures[Top Root Cause] =
+        VAR t = TOPN ( 1, VALUES ( dim_root_cause[root_cause] ), [Complaints], DESC )
+        RETURN
+            MAXX ( t, dim_root_cause[root_cause] )
+
+    MEASURE _Measures[Second Root Cause] =
+        VAR top1 = [Top Root Cause]
+        VAR others =
+            FILTER ( VALUES ( dim_root_cause[root_cause] ), dim_root_cause[root_cause] <> top1 )
+        VAR t = TOPN ( 1, others, [Complaints], DESC )
+        RETURN
+            MAXX ( t, dim_root_cause[root_cause] )
+
+    MEASURE _Measures[Period Label] =
+        FORMAT ( MIN ( dim_date[month_start] ), "mmm yyyy" ) & " – "
+            & FORMAT ( MAX ( dim_date[month_start] ), "mmm yyyy" )
+
+    MEASURE _Measures[Headline] =
+        VAR rc1 = [Top Root Cause]
+        VAR rc2 = [Second Root Cause]
+        VAR sh1 = CALCULATE ( [Root Cause Share %], dim_root_cause[root_cause] = rc1 )
+        VAR sh2 = CALCULATE ( [Root Cause Share %], dim_root_cause[root_cause] = rc2 )
+        VAR about = LOWER ( SELECTEDVALUE ( dim_stream[stream_label], "all companies" ) )
+        RETURN
+            rc1 & " is the top root cause at " & FORMAT ( sh1, "0.0%" )
+                & " of complaints about " & about & " (" & [Period Label] & ")"
+                & IF (
+                    NOT ISBLANK ( rc2 ),
+                    ", followed by " & rc2 & " at " & FORMAT ( sh2, "0.0%" )
+                )
+                & "."
+
+    // Issuer spike month (D-13), whatever the slicers say.
+    MEASURE _Measures[Spike Note] =
+        VAR m =
+            CALCULATE (
+                MAX ( dim_date[month_start] ),
+                REMOVEFILTERS ( dim_date ),
+                dim_date[is_spike_month] = TRUE ()
+            )
+        VAR pct =
+            CALCULATE (
+                [MoM %],
+                REMOVEFILTERS ( dim_date ),
+                REMOVEFILTERS ( dim_company ),
+                REMOVEFILTERS ( dim_root_cause ),
+                REMOVEFILTERS ( dim_stream ),
+                dim_date[month_start] = m,
+                dim_stream[stream] = "issuer"
+            )
+        VAR chg =
+            CALCULATE (
+                [MoM Change],
+                REMOVEFILTERS ( dim_date ),
+                REMOVEFILTERS ( dim_company ),
+                REMOVEFILTERS ( dim_root_cause ),
+                REMOVEFILTERS ( dim_stream ),
+                dim_date[month_start] = m,
+                dim_stream[stream] = "issuer"
+            )
+        RETURN
+            "Issuer complaints jumped " & FORMAT ( pct, "0.0%" ) & " in "
+                & FORMAT ( m, "mmm yyyy" ) & " (" & FORMAT ( chg, "+#,0;-#,0" ) & " on the month before)"
+
+    // A third line on the trend chart: one point, on the spike month only.
+    MEASURE _Measures[Spike Marker] =
+        IF ( SELECTEDVALUE ( dim_date[is_spike_month] ) = TRUE (), [Issuer Complaints] )
+
+    MEASURE _Measures[Title Mix] =
+        "Three root causes make up " & FORMAT ( [Top 3 Share %], "0%" ) & " of complaints"
+
+    MEASURE _Measures[Title Growth] =
+        VAR g =
+            FILTER (
+                ADDCOLUMNS (
+                    VALUES ( dim_root_cause[short_label] ),
+                    "@yoy", [YoY % (Last 12 Months)]
+                ),
+                NOT ISBLANK ( [@yoy] )
+            )
+        VAR t = TOPN ( 1, g, [@yoy], DESC )
+        RETURN
+            IF (
+                ISEMPTY ( t ),
+                "Share of complaints by root cause and month",
+                "Fastest-growing root cause: " & MAXX ( t, dim_root_cause[short_label] ) & " ("
+                    & FORMAT ( MAXX ( t, [@yoy] ), "+0%;-0%" ) & ", last 12 months vs the 12 before)"
+            )
+
+    MEASURE _Measures[Title Outcomes] =
+        VAR g =
+            FILTER (
+                ADDCOLUMNS (
+                    VALUES ( dim_root_cause[short_label] ),
+                    "@untimely", [Untimely Complaints]
+                ),
+                [@untimely] > 0
+            )
+        VAR t = TOPN ( 1, g, [@untimely], DESC )
+        RETURN
+            IF (
+                ISEMPTY ( t ),
+                "No untimely responses in this selection",
+                MAXX ( t, dim_root_cause[short_label] ) & " has the most untimely responses (est. "
+                    & FORMAT ( MAXX ( t, [@untimely] ), "#,0" ) & ")"
+            )
+
+    MEASURE _Measures[Title Benchmark] =
+        VAR g =
+            FILTER (
+                ADDCOLUMNS (
+                    CROSSJOIN (
+                        VALUES ( dim_company[company_short] ),
+                        VALUES ( dim_root_cause[short_label] )
+                    ),
+                    "@index", [Share Index vs Peers]
+                ),
+                NOT ISBLANK ( [@index] )
+            )
+        VAR t = TOPN ( 1, g, [@index], DESC )
+        RETURN
+            IF (
+                ISEMPTY ( t ),
+                "No complaints in this selection",
+                "Largest gap to peers: " & MAXX ( t, dim_company[company_short] ) & ", "
+                    & MAXX ( t, dim_root_cause[short_label] ) & " at "
+                    & FORMAT ( MAXX ( t, [@index] ), "0.0" ) & "x the peer share"
+            )
+
+// A quick look after pasting: the headline for the default view.
+EVALUATE
+ROW ( "Headline", CALCULATE ( [Headline], dim_stream[stream] = "issuer" ) )

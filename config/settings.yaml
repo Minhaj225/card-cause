@@ -109,3 +109,34 @@ marts:
     - EQUIFAX, INC.
     - TRANSUNION INTERMEDIATE HOLDINGS, INC.
     - EXPERIAN INFORMATION SOLUTIONS INC.
+
+# Day 5 Power BI export (sql/star, `make export-powerbi`). Display text and colours only:
+# no effect on labels, weights or any number.
+star:
+  max_file_mb: 50        # D-14
+  # Display names for the D-30 top-10 groups (keys = mart.company_group values).
+  company_short_names:
+    CAPITAL ONE FINANCIAL CORPORATION: Capital One
+    CITIBANK, N.A.: Citibank
+    SYNCHRONY FINANCIAL: Synchrony
+    JPMORGAN CHASE & CO.: JPMorgan Chase
+    AMERICAN EXPRESS COMPANY: American Express
+    BANK OF AMERICA, NATIONAL ASSOCIATION: Bank of America
+    BREAD FINANCIAL HOLDINGS, INC.: Bread Financial
+    WELLS FARGO & COMPANY: Wells Fargo
+    GOLDMAN SACHS BANK USA: Goldman Sachs
+    DISCOVER BANK: Discover
+  # Fixed order and colour per root cause (colour follows the category, never its rank).
+  # Eight colour-blind-checked hues in their validated adjacent order, then two neutrals;
+  # every visual also names the category in text, so colour is never the only cue.
+  root_causes:
+    RC-02: {short_label: Merchant dispute / refund, colour: "#257DE0"}
+    RC-01: {short_label: Fraud claim mishandled, colour: "#F47230"}
+    RC-11: {short_label: Service / records failure, colour: "#00B894"}
+    RC-05: {short_label: Payment processing, colour: "#F2A600"}
+    RC-06: {short_label: "Fees, interest or terms", colour: "#EE7FAC"}
+    RC-03: {short_label: Identity theft / new account, colour: "#008A17"}
+    RC-08: {short_label: "Account decision, no reason", colour: "#6A4CE2"}
+    RC-07: {short_label: Rewards / benefits, colour: "#EC4647"}
+    RC-09: {short_label: Hardship / collections, colour: "#5B6470"}
+    RC-12: {short_label: Other / insufficient info, colour: "#A6A6A6"}

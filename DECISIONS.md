@@ -40,6 +40,8 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-32 | Scope of the 2% schema/missing-ID stop | **APPROVED** | Rate counted over the whole 'main' run in core.labels (≥ 200 items), not per invocation; §10.3 whole-batch reject unchanged. | 2026-12-16 |
 | D-33 | Credit-bureau complaints filed under "Credit card" (spike RCA and marts) | **APPROVED** | Option B: Equifax, TransUnion, Experian reported as a separate "Credit bureaus" stream; issuer RCA (top-10 benchmark, spike selection + decomposition) runs without them; volume totals keep them, shown separately. | 2026-12-17 |
 | D-34 | Template (near-duplicate) credit-repair narratives in the issuer stream | **APPROVED** | Option A: no change to labels or weights; the finding and README name template submissions as a caveat (near-duplicate and FCRA-marker shares in spike_rca.json). | 2026-12-17 |
+| D-35 | MoM / YoY KPI-card definition (dashboard) | **APPROVED** | MoM card = latest selected month vs the month before; YoY card = last 12 months vs the previous 12; per-month MoM %/YoY % go blank unless one month is in context. | 2026-12-17 |
+| D-36 | Dashboard headline wording | **APPROVED** | Measure-driven headline names the top root cause and the runner-up, with the stream and period. | 2026-12-17 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -314,3 +316,14 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Recommended:** A for GATE 4. B is a possible Day 6 extra if time allows.
 - **Outcome:** APPROVED by Minhaj, 2026-12-17 (option A). Rationale: the template share is measured and disclosed; excluding or re-weighting would change every estimate for a caveat that does not alter the finding.
 
+### D-35 · MoM / YoY KPI-card definition — APPROVED (raised 2026-12-17, Day 5)
+- **Finding:** the §13.2 `MoM %` / `YoY %` formulas are right only when one month is in context. With all 24 months selected, YoY compares 24 months with the 12 that have a prior year.
+- **Options:** A. MoM = latest selected month vs the month before; YoY = last 12 months vs the previous 12; per-month versions blank unless one month is in context. B. Latest month for both. C. §13.2 unchanged.
+- **Recommended:** A (B rests YoY on one month; C misleads).
+- **Outcome:** APPROVED by Minhaj, 2026-12-17 (option A). Values for issuers: powerbi_export.json `latest_mom_pct`, `yoy_l12m_pct`.
+
+### D-36 · Dashboard headline wording — APPROVED (raised 2026-12-17, Day 5)
+- **Finding:** the top two issuer root causes are close (powerbi_export.json `top_share` 0.1623, `second_share` 0.1570), both sample-based estimates.
+- **Options:** A. Name the top root cause and the runner-up. B. Top one only (§13.2 sentence).
+- **Recommended:** A.
+- **Outcome:** APPROVED by Minhaj, 2026-12-17 (option A).
