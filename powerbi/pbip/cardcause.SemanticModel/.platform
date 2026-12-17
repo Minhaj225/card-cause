@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "cardcause"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "38c249c1-b0ea-4274-b6a5-32e2f3952a96"
+  }
+}

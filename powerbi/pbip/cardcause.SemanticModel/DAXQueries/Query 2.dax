@@ -1,0 +1,40 @@
+EVALUATE
+VAR spike =
+    CALCULATETABLE ( VALUES ( dim_date[month_start] ), dim_date[is_spike_month] = TRUE () )
+RETURN
+    UNION (
+        ROW ( "check", "1 issuer complaints", "value", FORMAT ( [Issuer Complaints], "#,0" ) ),
+        ROW ( "check", "1 bureau complaints", "value", FORMAT ( [Bureau Complaints], "#,0" ) ),
+        ROW ( "check", "2 spike MoM %", "value",
+            FORMAT ( CALCULATE ( [MoM %], spike, dim_stream[stream] = "issuer" ), "0.0%" ) ),
+        ROW ( "check", "2 spike change", "value",
+            FORMAT ( CALCULATE ( [MoM Change], spike, dim_stream[stream] = "issuer" ),
+                "+#,0;-#,0" ) ),
+        ROW ( "check", "3 top root cause", "value",
+            CALCULATE ( [Top Root Cause], dim_stream[stream] = "issuer" ) ),
+        ROW ( "check", "3 top share", "value",
+            FORMAT ( CALCULATE ( [Root Cause Share %], dim_stream[stream] = "issuer",
+                dim_root_cause[root_cause_key] = "RC-02" ), "0.00%" ) ),
+        ROW ( "check", "4 timely %", "value",
+            FORMAT ( CALCULATE ( [Timely Response %], dim_stream[stream] = "issuer",
+                dim_root_cause[root_cause_key] = "RC-02" ), "0.00%" ) ),
+        ROW ( "check", "4 untimely", "value",
+            FORMAT ( CALCULATE ( [Untimely Complaints], dim_stream[stream] = "issuer",
+                dim_root_cause[root_cause_key] = "RC-02" ), "#,0" ) ),
+        ROW ( "check", "5 index vs peers", "value",
+            FORMAT ( CALCULATE ( [Share Index vs Peers], spike, dim_stream[stream] = "issuer",
+                dim_company[company_group] = "CAPITAL ONE FINANCIAL CORPORATION",
+                dim_root_cause[root_cause_key] = "RC-06" ), "0.00" ) )
+    )
+
+EVALUATE
+UNION (
+    ROW ( "table", "dim_date", "rows", COUNTROWS ( dim_date ) ),
+    ROW ( "table", "dim_stream", "rows", COUNTROWS ( dim_stream ) ),
+    ROW ( "table", "dim_company", "rows", COUNTROWS ( dim_company ) ),
+    ROW ( "table", "dim_root_cause", "rows", COUNTROWS ( dim_root_cause ) ),
+    ROW ( "table", "fact_complaint", "rows", COUNTROWS ( fact_complaint ) )
+)
+
+EVALUATE
+SELECTCOLUMNS ( INFO.VIEW.RELATIONSHIPS (), "rel", [Relationship], "active", [IsActive], "from_card", [FromCardinality], "to_card", [ToCardinality], "xfilter", [CrossFilteringBehavior] )

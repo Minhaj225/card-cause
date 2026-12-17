@@ -1,0 +1,102 @@
+table dim_date
+	lineageTag: 309f9aa8-e510-59d3-aa76-7c326628f4aa
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49afba53-c38f-5ec1-9f33-f0e7c6439c45
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 9089ebce-c259-5dc8-b32a-df62d35ab817
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b3a09691-4298-57d8-8adf-ed38c4979c33
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column month_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7252e0d9-8be7-55b1-9a01-4f5e2c42a272
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: dce60c2e-3801-538c-9bec-9e9c580d3e05
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: bce933c4-209b-5363-9b6d-92dbe74d1b0b
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = User
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 91031e37-8263-548d-bfbd-7af1bf310a95
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column is_full_month
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 13ee6108-a41e-569d-afb5-1a9fc02e17a9
+		summarizeBy: none
+		sourceColumn: is_full_month
+
+		annotation SummarizationSetBy = User
+
+	column is_spike_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dd2c78c3-f040-5822-b568-12d35eaf748a
+		summarizeBy: none
+		sourceColumn: is_spike_month
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\card-cause\powerbi\exports\dim_date.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

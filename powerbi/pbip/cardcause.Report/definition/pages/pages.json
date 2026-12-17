@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_executive_summary",
+    "p2_root_cause_drilldown",
+    "p3_company_benchmark",
+    "p4_sample_complaints"
+  ],
+  "activePageName": "p1_executive_summary"
+}

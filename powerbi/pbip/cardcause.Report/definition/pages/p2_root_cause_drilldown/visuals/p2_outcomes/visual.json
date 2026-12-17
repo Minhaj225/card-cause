@@ -1,0 +1,253 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p2_outcomes",
+  "position": {
+    "x": 646,
+    "y": 370,
+    "z": 4000,
+    "height": 330,
+    "width": 614,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_root_cause"
+                    }
+                  },
+                  "Property": "short_label"
+                }
+              },
+              "queryRef": "dim_root_cause.short_label",
+              "nativeQueryRef": "short_label"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Complaints"
+                }
+              },
+              "queryRef": "_Measures.Complaints",
+              "nativeQueryRef": "Complaints"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Timely Response %"
+                }
+              },
+              "queryRef": "_Measures.Timely Response %",
+              "nativeQueryRef": "Timely Response %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Untimely Complaints"
+                }
+              },
+              "queryRef": "_Measures.Untimely Complaints",
+              "nativeQueryRef": "Untimely Complaints"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Monetary Relief %"
+                }
+              },
+              "queryRef": "_Measures.Monetary Relief %",
+              "nativeQueryRef": "Monetary Relief %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Labelled Narratives"
+                }
+              },
+              "queryRef": "_Measures.Labelled Narratives",
+              "nativeQueryRef": "Labelled Narratives"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Untimely Complaints"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Title Outcomes"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8174fcf01ec9098451c5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_root_cause"
+              }
+            },
+            "Property": "short_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "41af872e50b4ac3b0ec0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Complaints"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "18f8ae4aad2cbdd5bcab",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Timely Response %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1f539eda457009a9e6d6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Untimely Complaints"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5059b202e91711e6c40c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Monetary Relief %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6d981a3f619ea053da5e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Labelled Narratives"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

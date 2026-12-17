@@ -1,0 +1,308 @@
+table _Measures
+	lineageTag: c322e1a8-2211-5630-b9e0-35bac9c6442d
+
+	measure Complaints = SUMX ( fact_complaint, fact_complaint[sample_weight] )
+		formatString: #,0
+		lineageTag: ea6ca3b9-10af-5931-bf3a-5875022c4cbc
+
+	measure 'Complaints (Full Months)' = CALCULATE ( [Complaints], dim_date[is_full_month] = TRUE () )
+		formatString: #,0
+		lineageTag: e2747ca7-4c58-54ea-a6c4-e3e037bc1442
+
+	/// The trend lines ignore the stream slicer, so both streams always show (D-33).
+	measure 'Issuer Complaints' =
+			CALCULATE (
+			    [Complaints (Full Months)],
+			    REMOVEFILTERS ( dim_stream ),
+			    dim_stream[stream] = "issuer"
+			)
+		formatString: #,0
+		lineageTag: 4505fd31-5d5c-5841-896f-5036ba20b946
+
+	measure 'Bureau Complaints' =
+			CALCULATE (
+			    [Complaints (Full Months)],
+			    REMOVEFILTERS ( dim_stream ),
+			    dim_stream[stream] = "bureau"
+			)
+		formatString: #,0
+		lineageTag: b1655087-b743-59a7-b504-6cd30150a7f9
+
+	/// Rows behind an estimate. Read small numbers with care.
+	measure 'Labelled Narratives' = COUNTROWS ( fact_complaint )
+		formatString: #,0
+		lineageTag: b3cb2988-79fa-5965-9a14-c2ed4ffa2fb8
+
+	/// Per-month measures: blank unless exactly one month is in context (D-35).
+	measure 'Complaints PM' =
+			IF (
+			    HASONEVALUE ( dim_date[month_start] ),
+			    CALCULATE (
+			        [Complaints (Full Months)],
+			        REMOVEFILTERS ( dim_date ),
+			        DATEADD ( dim_date[date], -1, MONTH )
+			    )
+			)
+		formatString: #,0
+		lineageTag: d53ef0a2-a39a-5512-9001-cfb984363dbc
+
+	measure 'MoM Change' =
+			VAR pm = [Complaints PM]
+			RETURN
+			    IF ( NOT ISBLANK ( pm ), [Complaints (Full Months)] - pm )
+		formatString: #,0
+		lineageTag: 5f774bbe-2f1c-57b4-a282-33698118bf54
+
+	measure 'MoM %' = DIVIDE ( [MoM Change], [Complaints PM] )
+		formatString: 0.0%
+		lineageTag: 5eb007b0-bc2e-5738-8452-9524b1d04e97
+
+	measure 'Complaints PY' =
+			IF (
+			    HASONEVALUE ( dim_date[month_start] ),
+			    CALCULATE (
+			        [Complaints (Full Months)],
+			        REMOVEFILTERS ( dim_date ),
+			        SAMEPERIODLASTYEAR ( dim_date[date] )
+			    )
+			)
+		formatString: #,0
+		lineageTag: fd765828-b7e0-5e45-8d1d-0232d77b89e8
+
+	measure 'YoY %' =
+			VAR py = [Complaints PY]
+			RETURN
+			    IF ( NOT ISBLANK ( py ), DIVIDE ( [Complaints (Full Months)] - py, py ) )
+		formatString: 0.0%
+		lineageTag: b1450b89-1a60-5acd-99eb-4e9493a08621
+
+	/// KPI cards (D-35).
+	measure 'MoM % (Latest Month)' =
+			VAR latest = MAX ( dim_date[month_start] )
+			RETURN
+			    CALCULATE (
+			        [MoM %],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_start] = latest
+			    )
+		formatString: 0.0%
+		lineageTag: fcf1446e-2395-58fa-8cc4-59a4271ae409
+
+	measure 'YoY % (Last 12 Months)' =
+			VAR latest = MAX ( dim_date[month_start] )
+			VAR edge1 = EDATE ( latest, -12 )
+			VAR edge2 = EDATE ( latest, -24 )
+			VAR first_month =
+			    CALCULATE ( MIN ( dim_date[month_start] ), REMOVEFILTERS ( dim_date ) )
+			VAR cur =
+			    CALCULATE (
+			        [Complaints (Full Months)],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_start] > edge1 && dim_date[month_start] <= latest
+			    )
+			VAR prev =
+			    CALCULATE (
+			        [Complaints (Full Months)],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_start] > edge2 && dim_date[month_start] <= edge1
+			    )
+			RETURN
+			    // blank when the previous 12 months are not fully in the data
+			    IF ( first_month <= EDATE ( latest, -23 ), DIVIDE ( cur - prev, prev ) )
+		formatString: 0.0%
+		lineageTag: 9b10e0ac-a6ed-5f4e-a062-c7822e1792cc
+
+	measure 'Root Cause Share %' =
+			DIVIDE (
+			    [Complaints],
+			    CALCULATE ( [Complaints], REMOVEFILTERS ( dim_root_cause ) )
+			)
+		formatString: 0.0%
+		lineageTag: 395e5b92-cc70-536f-b4dd-6f02760dfa4d
+
+	/// Pooled share across all companies in the selected stream (D-30, D-33).
+	measure 'Peer Share %' = CALCULATE ( [Root Cause Share %], REMOVEFILTERS ( dim_company ) )
+		formatString: 0.0%
+		lineageTag: ba5c6ab3-1ee3-5d3d-92d0-61f6af68f89a
+
+	measure 'Share Index vs Peers' = DIVIDE ( [Root Cause Share %], [Peer Share %] )
+		formatString: #,0.00
+		lineageTag: ecea0aa5-1a96-5e17-ae54-391badb126a0
+
+	measure 'Top 3 Share %' =
+			SUMX (
+			    TOPN ( 3, VALUES ( dim_root_cause[root_cause] ), [Complaints], DESC ),
+			    [Root Cause Share %]
+			)
+		formatString: 0.0%
+		lineageTag: 5ad5f8b0-ca86-5aa4-8b39-dd120b1d7485
+
+	measure 'Timely Response %' =
+			DIVIDE (
+			    CALCULATE ( [Complaints], fact_complaint[timely_response] = TRUE () ),
+			    [Complaints]
+			)
+		formatString: 0.0%
+		lineageTag: 9af0b723-9fa6-56ff-a28b-115bec32b8ee
+
+	measure 'Untimely Complaints' = CALCULATE ( [Complaints], fact_complaint[timely_response] = FALSE () )
+		formatString: #,0
+		lineageTag: 54eec8c7-1142-5ac7-bc67-0f61e0d2f331
+
+	measure 'Monetary Relief %' =
+			DIVIDE (
+			    CALCULATE ( [Complaints], fact_complaint[is_monetary_relief] = TRUE () ),
+			    [Complaints]
+			)
+		formatString: 0.0%
+		lineageTag: 0c8c4783-1599-5a3c-a73b-69fb9c8452b8
+
+	measure 'Top Root Cause' =
+			VAR t = TOPN ( 1, VALUES ( dim_root_cause[root_cause] ), [Complaints], DESC )
+			RETURN
+			    MAXX ( t, dim_root_cause[root_cause] )
+		lineageTag: 01209cf7-946d-5038-ba8a-808bfe6fd074
+
+	measure 'Second Root Cause' =
+			VAR top1 = [Top Root Cause]
+			VAR others =
+			    FILTER ( VALUES ( dim_root_cause[root_cause] ), dim_root_cause[root_cause] <> top1 )
+			VAR t = TOPN ( 1, others, [Complaints], DESC )
+			RETURN
+			    MAXX ( t, dim_root_cause[root_cause] )
+		lineageTag: b948b4a7-3350-5cb8-abe4-d626c851da78
+
+	measure 'Period Label' =
+			FORMAT ( MIN ( dim_date[month_start] ), "mmm yyyy" ) & " – "
+			    & FORMAT ( MAX ( dim_date[month_start] ), "mmm yyyy" )
+		lineageTag: 46b3e971-a40a-5f07-8ede-d604090999fa
+
+	measure Headline =
+			VAR rc1 = [Top Root Cause]
+			VAR rc2 = [Second Root Cause]
+			VAR sh1 = CALCULATE ( [Root Cause Share %], dim_root_cause[root_cause] = rc1 )
+			VAR sh2 = CALCULATE ( [Root Cause Share %], dim_root_cause[root_cause] = rc2 )
+			VAR about = LOWER ( SELECTEDVALUE ( dim_stream[stream_label], "all companies" ) )
+			RETURN
+			    rc1 & " is the top root cause at " & FORMAT ( sh1, "0.0%" )
+			        & " of complaints about " & about & " (" & [Period Label] & ")"
+			        & IF (
+			            NOT ISBLANK ( rc2 ),
+			            ", followed by " & rc2 & " at " & FORMAT ( sh2, "0.0%" )
+			        )
+			        & "."
+		lineageTag: 33626554-440e-533c-8194-aaf2f981034f
+
+	/// Issuer spike month (D-13), whatever the slicers say.
+	measure 'Spike Note' =
+			VAR m =
+			    CALCULATE (
+			        MAX ( dim_date[month_start] ),
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[is_spike_month] = TRUE ()
+			    )
+			VAR pct =
+			    CALCULATE (
+			        [MoM %],
+			        REMOVEFILTERS ( dim_date ),
+			        REMOVEFILTERS ( dim_company ),
+			        REMOVEFILTERS ( dim_root_cause ),
+			        REMOVEFILTERS ( dim_stream ),
+			        dim_date[month_start] = m,
+			        dim_stream[stream] = "issuer"
+			    )
+			VAR chg =
+			    CALCULATE (
+			        [MoM Change],
+			        REMOVEFILTERS ( dim_date ),
+			        REMOVEFILTERS ( dim_company ),
+			        REMOVEFILTERS ( dim_root_cause ),
+			        REMOVEFILTERS ( dim_stream ),
+			        dim_date[month_start] = m,
+			        dim_stream[stream] = "issuer"
+			    )
+			RETURN
+			    "Issuer complaints jumped " & FORMAT ( pct, "0.0%" ) & " in "
+			        & FORMAT ( m, "mmm yyyy" ) & " (" & FORMAT ( chg, "+#,0;-#,0" ) & " on the month before)"
+		lineageTag: 4d1daa8a-f0d9-52b5-8401-b1cdfa39e743
+
+	/// A third line on the trend chart: one point, on the spike month only.
+	measure 'Spike Marker' = IF ( SELECTEDVALUE ( dim_date[is_spike_month] ) = TRUE (), [Issuer Complaints] )
+		formatString: #,0
+		lineageTag: aea2eb5f-6c21-599f-a158-1e909f035e43
+
+	measure 'Title Mix' = "Three root causes make up " & FORMAT ( [Top 3 Share %], "0%" ) & " of complaints"
+		lineageTag: 844c04e5-fa3e-55e1-b69a-2dbcd7fab644
+
+	measure 'Title Growth' =
+			VAR g =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( dim_root_cause[short_label] ),
+			            "@yoy", [YoY % (Last 12 Months)]
+			        ),
+			        NOT ISBLANK ( [@yoy] )
+			    )
+			VAR t = TOPN ( 1, g, [@yoy], DESC )
+			RETURN
+			    IF (
+			        ISEMPTY ( t ),
+			        "Share of complaints by root cause and month",
+			        "Fastest-growing root cause: " & MAXX ( t, dim_root_cause[short_label] ) & " ("
+			            & FORMAT ( MAXX ( t, [@yoy] ), "+0%;-0%" ) & ", last 12 months vs the 12 before)"
+			    )
+		lineageTag: f4311762-19ee-5409-a110-8df750931b60
+
+	measure 'Title Outcomes' =
+			VAR g =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( dim_root_cause[short_label] ),
+			            "@untimely", [Untimely Complaints]
+			        ),
+			        [@untimely] > 0
+			    )
+			VAR t = TOPN ( 1, g, [@untimely], DESC )
+			RETURN
+			    IF (
+			        ISEMPTY ( t ),
+			        "No untimely responses in this selection",
+			        MAXX ( t, dim_root_cause[short_label] ) & " has the most untimely responses (est. "
+			            & FORMAT ( MAXX ( t, [@untimely] ), "#,0" ) & ")"
+			    )
+		lineageTag: a1443add-38de-59e8-aab7-9295977f0390
+
+	measure 'Title Benchmark' =
+			VAR g =
+			    FILTER (
+			        ADDCOLUMNS (
+			            CROSSJOIN (
+			                VALUES ( dim_company[company_short] ),
+			                VALUES ( dim_root_cause[short_label] )
+			            ),
+			            "@index", [Share Index vs Peers]
+			        ),
+			        NOT ISBLANK ( [@index] )
+			    )
+			VAR t = TOPN ( 1, g, [@index], DESC )
+			RETURN
+			    IF (
+			        ISEMPTY ( t ),
+			        "No complaints in this selection",
+			        "Largest gap to peers: " & MAXX ( t, dim_company[company_short] ) & ", "
+			            & MAXX ( t, dim_root_cause[short_label] ) & " at "
+			            & FORMAT ( MAXX ( t, [@index] ), "0.0" ) & "x the peer share"
+			    )
+		lineageTag: 7cfc5ace-9087-5c0b-bf43-75edacc8e334
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column1 = text], {}),
+				    #"Removed Columns" = Table.RemoveColumns(Source, {"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

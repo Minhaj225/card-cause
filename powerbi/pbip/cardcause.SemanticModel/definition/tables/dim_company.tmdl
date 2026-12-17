@@ -1,0 +1,66 @@
+table dim_company
+	lineageTag: 91c69f5c-700a-58ea-8e98-cd824e82296f
+
+	column company_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 963bc797-01ba-5a1d-8e65-138ecaf8c064
+		summarizeBy: none
+		sourceColumn: company_key
+
+		annotation SummarizationSetBy = User
+
+	column company_group
+		dataType: string
+		lineageTag: 36193f49-ba74-5700-b0bb-d47856e76add
+		summarizeBy: none
+		sourceColumn: company_group
+
+		annotation SummarizationSetBy = User
+
+	column company_short
+		dataType: string
+		lineageTag: c564a376-5088-55ff-9bd6-cd1b19b7a07c
+		summarizeBy: none
+		sourceColumn: company_short
+		sortByColumn: company_key
+
+		annotation SummarizationSetBy = User
+
+	column peer_group
+		dataType: string
+		lineageTag: 43e89cd4-2006-51a9-a71f-1ec80fd021b1
+		summarizeBy: none
+		sourceColumn: peer_group
+
+		annotation SummarizationSetBy = User
+
+	column volume_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e609016-10b1-556b-afaf-ee08d14e3960
+		summarizeBy: none
+		sourceColumn: volume_rank
+
+		annotation SummarizationSetBy = User
+
+	column companies_in_group
+		dataType: int64
+		formatString: 0
+		lineageTag: 13020c3d-0d39-5f63-a886-0349474be33e
+		summarizeBy: sum
+		sourceColumn: companies_in_group
+
+		annotation SummarizationSetBy = User
+
+	partition dim_company = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\card-cause\powerbi\exports\dim_company.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

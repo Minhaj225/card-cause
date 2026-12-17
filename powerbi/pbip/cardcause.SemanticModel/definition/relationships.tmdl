@@ -1,0 +1,16 @@
+relationship 98f6dc9f-43df-5073-8b2b-56fc66d78fc3
+	fromColumn: fact_complaint.date_key
+	toColumn: dim_date.date_key
+
+relationship ed2726e0-dd40-5739-9e5f-b557a5ffdb04
+	fromColumn: fact_complaint.stream_key
+	toColumn: dim_stream.stream_key
+
+relationship a5358221-9787-5b34-95ca-07159d1d8ef7
+	fromColumn: fact_complaint.company_key
+	toColumn: dim_company.company_key
+
+relationship 49cce65e-f999-5d08-a805-213a27fa24f0
+	fromColumn: fact_complaint.root_cause_key
+	toColumn: dim_root_cause.root_cause_key
+

@@ -1,0 +1,137 @@
+table fact_complaint
+	lineageTag: dfc73392-8958-52bf-aa2c-5cda425f6cdc
+
+	column complaint_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b3affd9-a503-593f-a704-66c29669ac0f
+		summarizeBy: none
+		sourceColumn: complaint_id
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8efed95f-bac0-5aaa-a1a2-ddd1c2439779
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column company_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35904c1b-7bd7-545f-a1d5-0fa9c9341d98
+		summarizeBy: none
+		sourceColumn: company_key
+
+		annotation SummarizationSetBy = User
+
+	column stream_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e12b8bfc-747b-5703-a1f3-01c93df1b199
+		summarizeBy: none
+		sourceColumn: stream_key
+
+		annotation SummarizationSetBy = User
+
+	column root_cause_key
+		dataType: string
+		isHidden
+		lineageTag: 4e732379-3d58-59d3-828a-46430998a279
+		summarizeBy: none
+		sourceColumn: root_cause_key
+
+		annotation SummarizationSetBy = User
+
+	column company_name
+		dataType: string
+		lineageTag: 1e60d10c-963a-5770-8d98-4cfa3d8b50ef
+		summarizeBy: none
+		sourceColumn: company_name
+
+		annotation SummarizationSetBy = User
+
+	column issue
+		dataType: string
+		lineageTag: 8c5b3704-65f4-5faa-96aa-29e55ac2ab1b
+		summarizeBy: none
+		sourceColumn: issue
+
+		annotation SummarizationSetBy = User
+
+	column sub_issue
+		dataType: string
+		lineageTag: 1febfc25-3111-5947-b335-eb492091b4b7
+		summarizeBy: none
+		sourceColumn: sub_issue
+
+		annotation SummarizationSetBy = User
+
+	column company_response
+		dataType: string
+		lineageTag: 0789b19c-19d9-5968-b12b-ed881fa5d170
+		summarizeBy: none
+		sourceColumn: company_response
+
+		annotation SummarizationSetBy = User
+
+	column timely_response
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 46db60e1-0cbc-5ecb-8129-ab0edeea4880
+		summarizeBy: none
+		sourceColumn: timely_response
+
+		annotation SummarizationSetBy = User
+
+	column is_monetary_relief
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bc52210d-44ce-5c63-a8ab-af8c99290db5
+		summarizeBy: none
+		sourceColumn: is_monetary_relief
+
+		annotation SummarizationSetBy = User
+
+	column sample_weight
+		dataType: double
+		isHidden
+		lineageTag: f6b8a79e-761e-5667-8fea-726f868f3b71
+		summarizeBy: sum
+		sourceColumn: sample_weight
+
+		annotation SummarizationSetBy = User
+
+	column evidence_span
+		dataType: string
+		lineageTag: 77f6ac48-c224-58c0-afcd-1b71ea7e8b24
+		summarizeBy: none
+		sourceColumn: evidence_span
+
+		annotation SummarizationSetBy = User
+
+	column evidence_found
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1d8ce59d-fd38-5562-a11f-4cc00d8b7e93
+		summarizeBy: none
+		sourceColumn: evidence_found
+
+		annotation SummarizationSetBy = User
+
+	partition fact_complaint = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\card-cause\powerbi\exports\fact_complaint.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

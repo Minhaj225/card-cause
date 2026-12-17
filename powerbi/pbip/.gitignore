@@ -1,0 +1,4 @@
+# Power BI Desktop's per-machine files (Microsoft's PBIP guidance): an encrypted local
+# signature and the loaded data cache. The data lives in powerbi/exports/ and the .pbix.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

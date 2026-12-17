@@ -59,7 +59,8 @@ Other checks:
   (PBIP): `powerbi/pbip/build_pbip.py` writes the TMDL model and the PBIR pages from the guide's
   tables. The measures are parsed from `measures.dax`, so it stays the single source. Desktop then
   opened the project, loaded the data, passed the checks above, and was saved as
-  `powerbi/cardcause.pbix`. `powerbi/pbip/` is **not committed**. To rebuild:
+  `powerbi/cardcause.pbix`. `powerbi/pbip/` is committed (its data cache and per-machine
+  settings are git-ignored). Ruff wasn't available on Windows, so lint `build_pbip.py` on Fedora. To rebuild:
   `python powerbi/pbip/build_pbip.py`, open `cardcause.pbip`, Refresh, then save as .pbix.
 - `dim_date[date]` format is `yyyy-mm-dd`, so the drill-through table shows short dates.
 - Drill-through table: `evidence_span` wraps its text.

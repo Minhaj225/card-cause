@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3_note",
+  "position": {
+    "x": 796,
+    "y": 430,
+    "z": 4000,
+    "height": 270,
+    "width": 464,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this: each cell is the share of a company's complaints with that root cause. Red means above the share for all issuers together, blue means below. More complaints doesn't mean worse service: the data has no customer or account counts, so larger issuers get more complaints. \"All other issuers\" pools every issuer outside the top ten.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#666666"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

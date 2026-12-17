@@ -1,0 +1,66 @@
+table dim_root_cause
+	lineageTag: a2c4308b-95d0-561c-af8f-ef1b51b5d6ae
+
+	column root_cause_key
+		dataType: string
+		isHidden
+		lineageTag: 083fabc9-bce8-5aa4-a92e-6c60f28c0345
+		summarizeBy: none
+		sourceColumn: root_cause_key
+
+		annotation SummarizationSetBy = User
+
+	column root_cause
+		dataType: string
+		lineageTag: ca96a40b-7d67-5676-abcb-50f29e0224ab
+		summarizeBy: none
+		sourceColumn: root_cause
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column short_label
+		dataType: string
+		lineageTag: 05d03741-5af7-5aae-8175-8ef5e6c52828
+		summarizeBy: none
+		sourceColumn: short_label
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column definition
+		dataType: string
+		lineageTag: a504cd06-fb19-551a-88c0-d171346a49d7
+		summarizeBy: none
+		sourceColumn: definition
+
+		annotation SummarizationSetBy = User
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4a447ea-8974-573b-a097-f742c53700f2
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column colour
+		dataType: string
+		lineageTag: a1a8b080-4bc8-572e-8cc6-23518c10e851
+		summarizeBy: none
+		sourceColumn: colour
+
+		annotation SummarizationSetBy = User
+
+	partition dim_root_cause = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\card-cause\powerbi\exports\dim_root_cause.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p1_footnote",
+  "position": {
+    "x": 20,
+    "y": 668,
+    "z": 10000,
+    "height": 40,
+    "width": 1240,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Volumes are exact counts of CFPB credit-card complaints. Root-cause shares and response rates are estimates from a labelled sample of narratives. Complaints are unverified, and some are repeated template letters. The three credit bureaus are shown separately because they don't issue cards.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#666666"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

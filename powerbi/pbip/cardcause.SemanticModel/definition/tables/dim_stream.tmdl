@@ -1,0 +1,40 @@
+table dim_stream
+	lineageTag: e3f3aacd-a2e9-5b38-89dc-c656c81a0d70
+
+	column stream_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a5f7725-b3a1-57d0-b249-9780ebf260c7
+		summarizeBy: none
+		sourceColumn: stream_key
+
+		annotation SummarizationSetBy = User
+
+	column stream
+		dataType: string
+		lineageTag: 57fbb699-5a88-5213-b580-86f717534057
+		summarizeBy: none
+		sourceColumn: stream
+
+		annotation SummarizationSetBy = User
+
+	column stream_label
+		dataType: string
+		lineageTag: 1761c9f4-7348-5422-8e5a-d41fd1e3f43e
+		summarizeBy: none
+		sourceColumn: stream_label
+		sortByColumn: stream_key
+
+		annotation SummarizationSetBy = User
+
+	partition dim_stream = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\card-cause\powerbi\exports\dim_stream.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
