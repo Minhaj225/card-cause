@@ -21,7 +21,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-12 | Power BI environment and handoff | **APPROVED** | Free Power BI Desktop on Minhaj's Windows; Fedora exports Parquet star schema + model_spec/measures.dax/theme/BUILD_GUIDE/RECONCILE; Minhaj builds the .pbix; no Publish to web (paid). | 2026-12-17 |
 | D-13 | Spike selection rule | **APPROVED** | Largest absolute MoM increase in total complaints among full months, ≥ 30% relative floor; else the largest increase within one root cause. | 2026-12-16 |
 | D-14 | What gets committed | **APPROVED** | Commit code, SQL, prompts, taxonomy, gold set with narratives, docs/reading_pack.md, metrics JSON, figures, Parquet < 50 MB; never raw ZIPs or DuckDB. | 2026-12-14 |
-| D-15 | Memo format | PROPOSED | — | — |
+| D-15 | Memo format | **APPROVED** | Markdown → PDF, one page; every number tagged with its source in an HTML comment. | 2026-12-17 |
 | D-16 | Build OS | **APPROVED** | Fedora for everything except Power BI; Windows only for Day 5B and Day 6B; sync via GitHub repo (private until Day 7). | 2026-12-14 |
 | D-17 | Batch size per LLM request | **CHANGED → batch 40 adopted** | Rule applied 2026-12-15 on dev (gemini-3.5-flash-lite, prompt v1): macro-F1 batch 40 0.659 vs batch 10 0.6643 (−0.0053 ≤ 0.03) → batch 40 for test + production. Shuffled, ID-tagged, exact ID set. | 2026-12-15 |
 | D-19 | Raw/staging row scope | **APPROVED** | raw = all rows/products as-is + source_file; stg = credit-card rows with and without narrative + has_narrative; gold/labelling draw from has_narrative only. | 2026-12-14 |
@@ -42,6 +42,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-34 | Template (near-duplicate) credit-repair narratives in the issuer stream | **APPROVED** | Option A: no change to labels or weights; the finding and README name template submissions as a caveat (near-duplicate and FCRA-marker shares in spike_rca.json). | 2026-12-17 |
 | D-35 | MoM / YoY KPI-card definition (dashboard) | **APPROVED** | MoM card = latest selected month vs the month before; YoY card = last 12 months vs the previous 12; per-month MoM %/YoY % go blank unless one month is in context. | 2026-12-17 |
 | D-36 | Dashboard headline wording | **APPROVED** | Measure-driven headline names the top root cause and the runner-up, with the stream and period. | 2026-12-17 |
+| D-37 | The three ranked recommendations (memo, README, video) | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -167,12 +168,12 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 2
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. Commit code, SQL, prompts, taxonomy, gold set with narratives, docs/reading_pack.md, metrics JSON, figures, Parquet < 50 MB; never raw ZIPs or DuckDB.
 
-### D-15 · Memo format — PROPOSED
+### D-15 · Memo format — APPROVED (2026-12-17)
 - **Recommended:** Markdown → PDF (pandoc or a simple HTML-to-PDF step), one page.
 - **Alternatives:** Word/Docs.
 - **Why / trade-off:** Version-controlled and reproducible alongside the analysis.
 - **Needed by:** Day 6
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-17, as recommended. Rationale: version-controlled and reproducible alongside the analysis.
 
 ### D-16 · Build OS — APPROVED
 - **Choice:** Fedora for everything except Power BI; Windows only for Day 5B and Day 6B. Sync through a GitHub repo (private until Day 7). Claude Code announces every switch in advance (§2.3a).
@@ -327,3 +328,10 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Options:** A. Name the top root cause and the runner-up. B. Top one only (§13.2 sentence).
 - **Recommended:** A.
 - **Outcome:** APPROVED by Minhaj, 2026-12-17 (option A).
+
+### D-37 · The three ranked recommendations — PROPOSED (raised 2026-12-17, Day 6)
+- **Recommended:** 1) merchant-dispute process (RC-02), 2) second review before denying fraud claims (RC-01), 3) clearer fees, interest and promo terms (RC-06). Evidence in memo_numbers.json.
+- **Alternatives:** third fix = RC-11 customer service / records: slightly larger share, faster growth and more estimated late responses than RC-06, but a broad category with less reliable labels (test F1 0.67 vs 0.81); or third fix = RC-05 payment processing (about the same share as RC-06, slower growth).
+- **Why / trade-off:** RC-02 and RC-01 lead on share and volume growth. By volume and late responses alone RC-11 would be third; RC-06 is a narrower problem with a concrete fix.
+- **Needed by:** Day 6 (memo final, video script, README)
+- **Outcome:** —

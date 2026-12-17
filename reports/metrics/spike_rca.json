@@ -438,7 +438,7 @@
               "n": 14
             },
             {
-              "value": "Sent card you never applied for",
+              "value": "Information belongs to someone else",
               "n": 3
             }
           ],
@@ -528,7 +528,7 @@
               "n": 15
             },
             {
-              "value": "Other problem",
+              "value": "Can't use card to make purchases",
               "n": 3
             }
           ],
@@ -559,7 +559,7 @@
               "n": 4
             },
             {
-              "value": "Problem when making payments",
+              "value": "Other features, terms, or problems",
               "n": 4
             }
           ],
@@ -618,7 +618,7 @@
               "n": 2
             },
             {
-              "value": "Problem with fees",
+              "value": "Application denied",
               "n": 1
             }
           ],
@@ -649,7 +649,7 @@
               "n": 4
             },
             {
-              "value": "Problem with a purchase shown on your statement",
+              "value": "Advertising and marketing, including promotional offers",
               "n": 1
             }
           ],
@@ -663,7 +663,7 @@
               "n": 4
             },
             {
-              "value": "Credit card company isn't resolving a dispute about a purchase on your statement",
+              "value": "Confusing or misleading advertising about the credit card",
               "n": 1
             }
           ],
@@ -708,7 +708,7 @@
               "n": 2
             },
             {
-              "value": "Other problem",
+              "value": "Account information incorrect",
               "n": 1
             }
           ],
@@ -735,11 +735,11 @@
               "n": 11
             },
             {
-              "value": "Problem when making payments",
+              "value": "Closing your account",
               "n": 1
             },
             {
-              "value": "Closing your account",
+              "value": "Improper use of your report",
               "n": 1
             }
           ],
@@ -749,11 +749,11 @@
               "n": 9
             },
             {
-              "value": "Problem during payment process",
+              "value": "Application denied",
               "n": 1
             },
             {
-              "value": "Investigation took more than 30 days",
+              "value": "Can't close your account",
               "n": 1
             }
           ],
@@ -798,7 +798,7 @@
               "n": 3
             },
             {
-              "value": "Other problem",
+              "value": "Application denied",
               "n": 1
             }
           ],
@@ -839,11 +839,11 @@
               "n": 22
             },
             {
-              "value": "Other problem",
+              "value": "Card was charged for something you did not purchase with the card",
               "n": 2
             },
             {
-              "value": "Card was charged for something you did not purchase with the card",
+              "value": "Other problem",
               "n": 2
             }
           ],
@@ -888,7 +888,7 @@
               "n": 4
             },
             {
-              "value": "You never received your bill or did not know a payment was due",
+              "value": "Can't close your account",
               "n": 3
             }
           ],
@@ -933,7 +933,7 @@
               "n": 1
             },
             {
-              "value": "Other problem",
+              "value": "Account sold or transferred to another company",
               "n": 1
             }
           ],
@@ -974,11 +974,11 @@
               "n": 8
             },
             {
-              "value": "Unexpected increase in interest rate",
+              "value": "Charged too much interest",
               "n": 1
             },
             {
-              "value": "Other problem",
+              "value": "Credit card company won't increase or decrease your credit limit",
               "n": 1
             }
           ],
@@ -1009,7 +1009,7 @@
               "n": 3
             },
             {
-              "value": "Trouble using your card",
+              "value": "Getting a credit card",
               "n": 1
             }
           ],
@@ -1023,7 +1023,7 @@
               "n": 2
             },
             {
-              "value": "Their investigation did not fix an error on your report",
+              "value": "Application denied",
               "n": 1
             }
           ],
@@ -1046,11 +1046,11 @@
           "company_all_complaints_max_day_share": 0.0557134735645253,
           "top_issue": [
             {
-              "value": "Trouble using your card",
+              "value": "Closing your account",
               "n": 6
             },
             {
-              "value": "Closing your account",
+              "value": "Trouble using your card",
               "n": 6
             },
             {
@@ -1068,7 +1068,7 @@
               "n": 4
             },
             {
-              "value": "Other problem",
+              "value": "Can't use card to make purchases",
               "n": 2
             }
           ],

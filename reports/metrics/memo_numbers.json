@@ -1,0 +1,204 @@
+{
+  "scope": "issuer stream, full months; est_* and shares are weighted sample estimates",
+  "root_causes": {
+    "RC-02": {
+      "est_complaints": 23095.44233556863,
+      "share": 0.16229194659167903,
+      "n_labelled": 2973,
+      "est_prior_12m": 7845.013558488134,
+      "est_last_12m": 15250.428777080582,
+      "yoy_l12m_pct": 0.9439646169355502,
+      "timely_pct": 0.988258040366488,
+      "untimely_est": 271.1857516223503,
+      "untimely_labelled": 34,
+      "monetary_relief_pct": 0.25771530737973747
+    },
+    "RC-01": {
+      "est_complaints": 22341.78097051951,
+      "share": 0.15699595926103618,
+      "n_labelled": 2922,
+      "est_prior_12m": 8786.457414548482,
+      "est_last_12m": 13555.323555971088,
+      "yoy_l12m_pct": 0.5427518641957327,
+      "timely_pct": 0.994017555035353,
+      "untimely_est": 133.65847506831548,
+      "untimely_labelled": 17,
+      "monetary_relief_pct": 0.27418380822110655
+    },
+    "RC-11": {
+      "est_complaints": 16297.201335174475,
+      "share": 0.11452062663500644,
+      "n_labelled": 2136,
+      "est_prior_12m": 6438.601328325616,
+      "est_last_12m": 9858.600006848856,
+      "yoy_l12m_pct": 0.5311710578316897,
+      "timely_pct": 0.9879489651283546,
+      "untimely_est": 196.39814160040635,
+      "untimely_labelled": 24,
+      "monetary_relief_pct": 0.08278949231952913
+    },
+    "RC-05": {
+      "est_complaints": 16215.647365199511,
+      "share": 0.11394754592292444,
+      "n_labelled": 2169,
+      "est_prior_12m": 7403.083567008013,
+      "est_last_12m": 8812.563798191508,
+      "yoy_l12m_pct": 0.19039096593004445,
+      "timely_pct": 0.9899353573705191,
+      "untimely_est": 163.20469573641515,
+      "untimely_labelled": 19,
+      "monetary_relief_pct": 0.27011480487522244
+    },
+    "RC-06": {
+      "est_complaints": 16182.821162101982,
+      "share": 0.11371687580530962,
+      "n_labelled": 2174,
+      "est_prior_12m": 7053.123038965059,
+      "est_last_12m": 9129.698123136886,
+      "yoy_l12m_pct": 0.2944192342455625,
+      "timely_pct": 0.9900521840964873,
+      "untimely_est": 160.98372572005508,
+      "untimely_labelled": 20,
+      "monetary_relief_pct": 0.26193588016244895
+    },
+    "RC-03": {
+      "est_complaints": 13890.556495405175,
+      "share": 0.09760910486694488,
+      "n_labelled": 1892,
+      "est_prior_12m": 6885.021463767467,
+      "est_last_12m": 7005.53503163771,
+      "yoy_l12m_pct": 0.017503731615717832,
+      "timely_pct": 0.9880129992956553,
+      "untimely_est": 166.50611049416233,
+      "untimely_labelled": 21,
+      "monetary_relief_pct": 0.02180799235548659
+    },
+    "RC-08": {
+      "est_complaints": 13596.348259693928,
+      "share": 0.09554170011309235,
+      "n_labelled": 1823,
+      "est_prior_12m": 6104.376717977606,
+      "est_last_12m": 7491.971541716364,
+      "yoy_l12m_pct": 0.22731146648473421,
+      "timely_pct": 0.9954908163213576,
+      "untimely_est": 61.30843166175025,
+      "untimely_labelled": 7,
+      "monetary_relief_pct": 0.045620523666628526
+    },
+    "RC-07": {
+      "est_complaints": 8344.671777193025,
+      "share": 0.05863810732490819,
+      "n_labelled": 1073,
+      "est_prior_12m": 3341.3137406991123,
+      "est_last_12m": 5003.3580364939435,
+      "yoy_l12m_pct": 0.49742239872604044,
+      "timely_pct": 0.9908044318416138,
+      "untimely_est": 76.73399808653822,
+      "untimely_labelled": 8,
+      "monetary_relief_pct": 0.1972505336530219
+    },
+    "RC-12": {
+      "est_complaints": 6620.5989895663315,
+      "share": 0.046523027444460886,
+      "n_labelled": 928,
+      "est_prior_12m": 3864.8896803791044,
+      "est_last_12m": 2755.70930918724,
+      "yoy_l12m_pct": -0.28698888271581036,
+      "timely_pct": 0.986568678099696,
+      "untimely_est": 88.92339620169463,
+      "untimely_labelled": 12,
+      "monetary_relief_pct": 0.014136911657862176
+    },
+    "RC-09": {
+      "est_complaints": 5722.931309577245,
+      "share": 0.04021510603463791,
+      "n_labelled": 740,
+      "est_prior_12m": 2175.1194898414096,
+      "est_last_12m": 3547.8118197358344,
+      "yoy_l12m_pct": 0.6310882396601161,
+      "timely_pct": 0.9936650924058273,
+      "untimely_est": 36.2542410139693,
+      "untimely_labelled": 5,
+      "monetary_relief_pct": 0.09460162174419764
+    }
+  },
+  "exact_counts": {
+    "complaints": 142308,
+    "yoy_l12m_pct": 0.37587859158221604,
+    "dispute_prior_12m": 11541,
+    "dispute_last_12m": 21314,
+    "dispute_yoy_l12m_pct": 0.8468070357854605
+  },
+  "dispute_growth": {
+    "named_issuers": 10,
+    "named_issuers_growing": 10,
+    "by_issuer": [
+      {
+        "company_group": "All other",
+        "est_prior_12m": 1616.5994399635176,
+        "est_last_12m": 3446.2581411262026,
+        "yoy_l12m_pct": 1.1317947142205962
+      },
+      {
+        "company_group": "CITIBANK, N.A.",
+        "est_prior_12m": 1084.5173513668951,
+        "est_last_12m": 2441.203808531836,
+        "yoy_l12m_pct": 1.2509587379630314
+      },
+      {
+        "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+        "est_prior_12m": 978.1843091275186,
+        "est_last_12m": 2285.8089764461824,
+        "yoy_l12m_pct": 1.33678761263814
+      },
+      {
+        "company_group": "AMERICAN EXPRESS COMPANY",
+        "est_prior_12m": 596.9850488584473,
+        "est_last_12m": 1290.311346589918,
+        "yoy_l12m_pct": 1.1613796678111905
+      },
+      {
+        "company_group": "SYNCHRONY FINANCIAL",
+        "est_prior_12m": 752.4782040525934,
+        "est_last_12m": 1212.04112632441,
+        "yoy_l12m_pct": 0.6107325365661969
+      },
+      {
+        "company_group": "JPMORGAN CHASE & CO.",
+        "est_prior_12m": 793.0308344507791,
+        "est_last_12m": 1100.3618421939302,
+        "yoy_l12m_pct": 0.38753979592230614
+      },
+      {
+        "company_group": "GOLDMAN SACHS BANK USA",
+        "est_prior_12m": 622.9975949760179,
+        "est_last_12m": 1034.190013953442,
+        "yoy_l12m_pct": 0.6600224820984306
+      },
+      {
+        "company_group": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+        "est_prior_12m": 418.13153606974856,
+        "est_last_12m": 901.6922556401287,
+        "yoy_l12m_pct": 1.156479906097581
+      },
+      {
+        "company_group": "DISCOVER BANK",
+        "est_prior_12m": 519.126605356374,
+        "est_last_12m": 649.7112844879293,
+        "yoy_l12m_pct": 0.251546882367762
+      },
+      {
+        "company_group": "WELLS FARGO & COMPANY",
+        "est_prior_12m": 312.08886717503236,
+        "est_last_12m": 540.3342754186674,
+        "yoy_l12m_pct": 0.731347485444348
+      },
+      {
+        "company_group": "BREAD FINANCIAL HOLDINGS, INC.",
+        "est_prior_12m": 150.87376709120895,
+        "est_last_12m": 348.5157063679308,
+        "yoy_l12m_pct": 1.3099821333236799
+      }
+    ]
+  }
+}

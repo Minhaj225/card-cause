@@ -1,4 +1,4 @@
-NEXT SESSION: Fedora (Day 6 part A: final export check, memo). Heads-up: Day 6 part B then needs a ⚠ SWITCH TO WINDOWS.
+NEXT SESSION: Fedora (finish Day 6 part A: D-37, video script). Heads-up: Day 6 part B then needs a ⚠ SWITCH TO WINDOWS.
 
 # PROGRESS.md
 
@@ -10,13 +10,22 @@ NEXT SESSION: Fedora (Day 6 part A: final export check, memo). Heads-up: Day 6 p
 - BUILD_GUIDE: folder `C:\card-cause`, headline card 76 high and the positions below it, subtitle / straight-line note, PBIP shortcut.
 - `build_pbip.py`: data path is now fixed to `C:\card-cause\powerbi\exports`. It was derived from the script's location, so a run on Fedora would have written the home folder into the model. Formatted; `make lint` / `make format` now cover powerbi/pbip.
 
-**Waiting on Minhaj:** GATE 5 sign-off (confirm the three pages render); D-15 (memo format).
+- **GATE 5 APPROVED** and **D-15 APPROVED** (Markdown → PDF) by Minhaj, 2026-12-17. **Day 5 done.**
+
+**Day 6 part A**
+- Pushed 0f71b5d (with OK). Re-ran `make marts spike-rca export-powerbi`: same numbers, Parquet files unchanged.
+- `make memo` (sql/memo/01–03, src/rca/memo.py): reports/memo.template.md + metrics → memo.md (each number has a source comment) → memo.pdf, 1 page. New metrics file memo_numbers.json.
+- Trend finding (memo_numbers.json): RC-02 +94.4% in the last 12 months vs the 12 before; exact CFPB sub-issue count 11,541 → 21,314.
+- spike_rca.py: tie-breaker in the top-3 issue lists, so re-runs give the same file.
+- The memo says the reference labels are almost all AI-written (D-24); the plan's "hand-labelled" wording would be wrong.
+
+**Waiting on Minhaj:** D-37 (the three recommendations) and the memo draft.
 
 **To check at the next Windows session:** Desktop dropped some marker settings on save (page 1 spike marker, page 3 scatter size), so check that the orange Jan 2025 marker shows. The hidden drill-through page was saved with the test filter "Service / records failure"; clear it.
 
-**Next (Fedora):** Day 6 part A.
+**Next (Fedora):** after D-37, write the video script and screenshot annotations, push, print the Windows checklist. Then ⚠ SWITCH TO WINDOWS for Day 6 part B.
 
-**Files touched:** PROGRESS.md, Makefile, powerbi/BUILD_GUIDE.md, powerbi/pbip/build_pbip.py.
+**Files touched:** DECISIONS.md, PROGRESS.md, Makefile, docs/WALKTHROUGH.md, powerbi/BUILD_GUIDE.md, powerbi/pbip/build_pbip.py, sql/memo/*.sql, src/rca/{memo,spike_rca}.py, tests/test_memo.py, reports/memo.{template.md,md,pdf}, reports/metrics/{memo_numbers,marts_summary,spike_rca}.json.
 
 ## Session 9 — Day 5 part B: Power BI build (2026-12-17, Windows)
 

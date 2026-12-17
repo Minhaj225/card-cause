@@ -133,7 +133,7 @@ def company_checks(con: duckdb.DuckDBPyConnection, m1: Any, drivers: pd.DataFram
 
         def top(col: str, cell_sql: str = cell_sql, args: list = args) -> list[dict]:
             return q(f"SELECT {col} AS value, count(*) AS n {cell_sql} GROUP BY 1 "
-                     "ORDER BY 2 DESC LIMIT 3", args).to_dict("records")  # fmt: skip
+                     "ORDER BY 2 DESC, 1 LIMIT 3", args).to_dict("records")  # fmt: skip
 
         days = q(f"SELECT s.date_received AS d, count(*) AS n {cell_sql} GROUP BY 1", args)
         comp = q(

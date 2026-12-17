@@ -4,7 +4,7 @@
 UV  := uv run
 PY  := $(UV) python -m
 
-.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate second-opinion estimate-quota classify-all classify-daily marts spike-rca export-powerbi test lint format all
+.PHONY: help setup download ingest profile reading-pack gold-sample label-app taxonomy smoke-test classify-gold validate second-opinion estimate-quota classify-all classify-daily marts spike-rca export-powerbi memo test lint format all
 
 help:
 	@echo "make setup      create .venv, install deps, create .env and folders"
@@ -25,6 +25,7 @@ help:
 	@echo "make marts           build the Day 4 marts + spike decomposition from cached labels"
 	@echo "make spike-rca       spike RCA: figures, driver cell, artifact checks (reads marts)"
 	@echo "make export-powerbi  Parquet star schema + RECONCILE.md for Power BI (reads marts)"
+	@echo "make memo            one-page decision memo: memo.md + memo.pdf (reads marts + metrics)"
 	@echo "make test       pytest"
 	@echo "make lint       ruff check + format check"
 
@@ -92,6 +93,10 @@ spike-rca:
 # Day 5: star schema -> powerbi/exports/*.parquet; fails if it doesn't match the marts.
 export-powerbi:
 	$(PY) rca.export_powerbi
+
+# Day 6: one-page decision memo (memo.template.md + metrics -> memo.md -> memo.pdf).
+memo:
+	$(PY) rca.memo
 
 test:
 	$(UV) pytest
