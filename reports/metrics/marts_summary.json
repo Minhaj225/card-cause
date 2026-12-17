@@ -1,24 +1,34 @@
 {
-  "generated_utc": "2026-12-17T07:59:51+00:00",
+  "generated_utc": "2026-12-17T08:05:07+00:00",
   "params": {
     "label_prompt_version": "v2",
     "label_model": "gemini-3.5-flash-lite",
     "label_run_id": "main",
     "top_n": 10,
-    "spike_min_pct": 0.3
+    "spike_min_pct": 0.3,
+    "bureau_companies": [
+      "EQUIFAX, INC.",
+      "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "EXPERIAN INFORMATION SOLUTIONS INC."
+    ]
   },
   "frame_rows": 76431,
   "labelled_ok_rows": 20063,
   "label_coverage": 0.2624982009917442,
-  "weight_cells": 264,
+  "weight_cells": 285,
   "weight_cells_without_labels": 0,
   "complaints_full_months": 179521,
   "complaints_unallocated": 0,
+  "complaints_by_stream": {
+    "issuer": 142308,
+    "bureau": 37213
+  },
+  "spike_stream": "issuer",
   "spike": {
     "month": "2025-01-01",
-    "complaints": 9073,
-    "mom_delta": 2376,
-    "mom_pct": 0.3547857249514708,
+    "complaints": 6330,
+    "mom_delta": 1544,
+    "mom_pct": 0.3226076055160886,
     "rule": "total MoM increase >= floor"
   },
   "provisional": false

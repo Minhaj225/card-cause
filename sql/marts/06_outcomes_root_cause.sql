@@ -1,7 +1,9 @@
 -- mart.outcomes_root_cause: company response outcomes per root cause, weighted (D-31).
--- Percentages are of the root cause's weighted complaints over all full months.
+-- Per stream (D-33). Percentages are of the root cause's weighted complaints over all
+-- full months.
 CREATE OR REPLACE TABLE mart.outcomes_root_cause AS
 SELECT
+    stream,
     root_cause,
     sum(sample_weight)                                                        AS est_complaints,
     count(*)                                                                  AS n_labelled,
@@ -15,5 +17,5 @@ SELECT
     sum(CASE WHEN company_response = 'Closed with explanation'
              THEN sample_weight ELSE 0 END) / sum(sample_weight)              AS closed_with_explanation_pct
 FROM core.labels_weighted
-GROUP BY root_cause
-ORDER BY est_complaints DESC;
+GROUP BY stream, root_cause
+ORDER BY stream, est_complaints DESC;

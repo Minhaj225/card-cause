@@ -1,5 +1,6 @@
 -- D-31 weights: post-stratified by month x company group.
--- mart.weight_cells: one row per (month, company_group) cell of the full months:
+-- mart.weight_cells: one row per (month, company_group) cell of the full months
+-- (stream = 'issuer' / 'bureau', D-33):
 --   complaints   = all credit-card complaints in the cell (D-21 volume basis)
 --   n_labelled   = 'ok' production labels in the cell
 --   weight       = complaints / n_labelled (NULL when nothing in the cell is labelled)
@@ -8,7 +9,7 @@
 -- reconciles to stg; complaints in cells without any label are reported as unallocated.
 CREATE OR REPLACE TABLE mart.weight_cells AS
 WITH base AS (
-    SELECT s.month, g.company_group, s.complaint_id
+    SELECT s.month, g.company_group, g.stream, s.complaint_id
     FROM stg.complaints AS s
     JOIN mart.company_group AS g USING (company)
     WHERE s.is_full_month
@@ -16,12 +17,13 @@ WITH base AS (
 SELECT
     b.month,
     b.company_group,
+    b.stream,
     count(*)                                           AS complaints,
     count(lf.complaint_id)                             AS n_labelled,
     count(*) / nullif(count(lf.complaint_id), 0)       AS weight
 FROM base AS b
 LEFT JOIN core.labels_final AS lf USING (complaint_id)
-GROUP BY b.month, b.company_group;
+GROUP BY b.month, b.company_group, b.stream;
 
 CREATE OR REPLACE TABLE core.labels_weighted AS
 SELECT
@@ -29,6 +31,7 @@ SELECT
     s.month,
     s.company,
     g.company_group,
+    g.stream,
     s.issue,
     s.sub_issue,
     s.state,

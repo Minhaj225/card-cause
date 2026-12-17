@@ -1,8 +1,9 @@
 -- D-13 spike selection and the §12.2 decomposition.
 -- Parameter: spike_min_pct (D-13 relative floor, 0.30).
+-- Issuer stream only (D-33): credit-bureau complaints are reported separately.
 --
 -- mart.spike_months: every full month with its total complaints (all credit-card
--- complaints, D-21), MoM change, whether it clears the floor, and is_spike.
+-- complaints against issuers, D-21/D-33), MoM change, whether it clears the floor, and is_spike.
 -- Rule (D-13): the largest absolute MoM increase among months with MoM % >= floor.
 -- If no month qualifies, the month of the largest single-root-cause MoM increase.
 --
@@ -16,6 +17,7 @@ CREATE OR REPLACE TABLE mart.spike_months AS
 WITH totals AS (
     SELECT month, sum(complaints) AS complaints
     FROM mart.weight_cells
+    WHERE stream = 'issuer'
     GROUP BY month
 ),
 chg AS (
@@ -37,7 +39,7 @@ by_total AS (
 ),
 by_root_cause AS (
     SELECT month FROM mart.monthly_root_cause
-    WHERE mom_delta IS NOT NULL
+    WHERE mom_delta IS NOT NULL AND stream = 'issuer'
     ORDER BY mom_delta DESC, month LIMIT 1
 ),
 chosen AS (
@@ -68,7 +70,7 @@ rc AS (
            sum(CASE WHEN r.month = m.m0 THEN r.est_complaints ELSE 0 END) AS before,
            sum(CASE WHEN r.month = m.m1 THEN r.est_complaints ELSE 0 END) AS after
     FROM mart.monthly_root_cause AS r, m
-    WHERE r.month IN (m.m0, m.m1)
+    WHERE r.month IN (m.m0, m.m1) AND r.stream = 'issuer'
     GROUP BY r.root_cause
 ),
 rcc AS (
@@ -76,7 +78,7 @@ rcc AS (
            sum(CASE WHEN c.month = m.m0 THEN c.est_complaints ELSE 0 END) AS before,
            sum(CASE WHEN c.month = m.m1 THEN c.est_complaints ELSE 0 END) AS after
     FROM mart.company_root_cause AS c, m
-    WHERE c.month IN (m.m0, m.m1)
+    WHERE c.month IN (m.m0, m.m1) AND c.stream = 'issuer'
     GROUP BY c.root_cause, c.company_group
 ),
 allrows AS (

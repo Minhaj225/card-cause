@@ -103,3 +103,9 @@ marts:
   label_run_id: main     # D-26: marts read production labels only
   top_n: 10              # D-30: top 10 issuers by total complaints + "All other"
   spike_min_pct: 0.30    # D-13: relative MoM floor for the spike month
+  # D-33 (2026-12-17): nationwide credit bureaus = separate 'bureau' stream, not issuers.
+  # Exact stg company names (upper-cased); checked against stg 2026-12-17.
+  bureau_companies:
+    - EQUIFAX, INC.
+    - TRANSUNION INTERMEDIATE HOLDINGS, INC.
+    - EXPERIAN INFORMATION SOLUTIONS INC.

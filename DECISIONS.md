@@ -38,7 +38,8 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-30 | Company scope for benchmarking | **APPROVED** | Top 10 issuers by total complaint volume + "All other"; peer average = pooled share across all companies. | 2026-12-16 |
 | D-31 | Weighting cell for the marts | **APPROVED** | Post-stratify by month × company group (top 10 + All other): weight = cell complaints ÷ cell ok labels; replaces month-only weights in D-21. | 2026-12-16 |
 | D-32 | Scope of the 2% schema/missing-ID stop | **APPROVED** | Rate counted over the whole 'main' run in core.labels (≥ 200 items), not per invocation; §10.3 whole-batch reject unchanged. | 2026-12-16 |
-| D-33 | Credit-bureau complaints filed under "Credit card" (spike RCA and marts) | PROPOSED | — | — |
+| D-33 | Credit-bureau complaints filed under "Credit card" (spike RCA and marts) | **APPROVED** | Option B: Equifax, TransUnion, Experian reported as a separate "Credit bureaus" stream; issuer RCA (top-10 benchmark, spike selection + decomposition) runs without them; volume totals keep them, shown separately. | 2026-12-17 |
+| D-34 | Template (near-duplicate) credit-repair narratives in the issuer stream | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -301,9 +302,15 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Options:** (A) count the rate over the whole 'main' run in core.labels (≥ 200 items); (B) keep the per-run rate and accept 39 rows when exactly one ID is unknown (departs from §10.3); (C) no change.
 - **Outcome:** APPROVED by Minhaj, 2026-12-16: option A. Built in `Runner.error_rate_exceeded` (status counts from core.labels, latest attempt wins); test `test_error_rate_counts_the_whole_run_not_one_invocation`.
 
-### D-33 · Credit-bureau complaints filed under "Credit card" — PROPOSED (raised 2026-12-17, GATE 4)
+### D-33 · Credit-bureau complaints filed under "Credit card" — APPROVED (raised 2026-12-17, GATE 4)
 - **Finding (spike_rca.json, final labels 20,063):** in the Jan 2025 spike (+2,376, +35.5%) the three nationwide bureaus add 330 + 295 + 207 = 832 complaints (exact counts, `artifact_checks.extra.company_all_complaints`). Their credit-card complaints are mostly credit-report disputes, about 10% carry a narrative, so each bureau cell is weighted from ~25 labelled rows. Driver cell RC-11 × Equifax (12 labelled narratives): prefix near-duplicate share 0.5, shingle-Jaccard 0.5, vs 0.0216 / 0.0401 for other companies in the same month; 10 of the 12 narratives are paraphrases of two late-payment templates. Bureau volume also swings across the window (stg monthly counts), so it affects trends, not only the spike.
 - **Options:** A. Keep scope; the finding names the bureau stream as template-heavy and adds an issuer-only view. B. Report the three bureaus as a separate stream and run the issuer RCA (company benchmark, spike decomposition) without them; volume totals keep them, shown separately. C. Keep scope and move to the next spike (§18 fallback).
 - **Recommended:** B.
+- **Outcome:** APPROVED by Minhaj, 2026-12-17 (option B). Rationale: the bureaus are not card issuers, their cells rest on ~25 labelled narratives a month and are template-heavy, and their volume swings across the window; separating them keeps the issuer RCA about issuer failures.
+
+### D-34 · Template credit-repair narratives in the issuer stream — PROPOSED (raised 2026-12-17, GATE 4)
+- **Finding (spike_rca.json after D-33):** the issuer spike's top cell, RC-03 × All other (Jan 2025), has a shingle-Jaccard near-duplicate share of 0.4 and an FCRA/1681 marker share of 0.46, against 0.0255 / 0.1173 for other issuer cells that month. Most of the 15 sampled narratives (reports/rca/driver_narratives.md) are one "I am disputing the collection account with [X]… does not belong to me" letter.
+- **Options:** A. No change. The finding and the README name template submissions as a caveat. B. Add an `is_template` flag (near-duplicate cluster over all labelled narratives) to core.labels_weighted, and report the template share per root cause / month in the marts and dashboard. Exclude nothing. C. Exclude template narratives from the issuer RCA (changes the weights and every estimate).
+- **Recommended:** A for GATE 4. B is a possible Day 6 extra if time allows.
 - **Outcome:** —
 

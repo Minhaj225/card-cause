@@ -1,5 +1,8 @@
 """Spike root-cause analysis (PLAN §12; D-13) from the Day 4 marts. Reads tables only.
 
+Issuer stream only (D-33): the three nationwide credit bureaus are a separate stream and
+are reported next to the issuer decomposition, not inside it.
+
 Outputs:
 - reports/metrics/spike_rca.json: the spike month, the decomposition, the driver cell(s) by
   the §12.2 rule, and the §12.3 artifact checks (all numbers the finding may quote).
@@ -102,19 +105,22 @@ def company_checks(con: duckdb.DuckDBPyConnection, m1: Any, drivers: pd.DataFram
         "k AS (SELECT month, lag(month) OVER (ORDER BY month) AS prev, "
         "lead(month) OVER (ORDER BY month) AS nxt FROM m), "
         "c AS (SELECT g.company_group, s.month, count(*) AS n FROM stg.complaints s "
-        "JOIN mart.company_group g USING (company) WHERE s.is_full_month GROUP BY ALL) "
-        "SELECT g.company_group, "
+        "JOIN mart.company_group g USING (company) WHERE s.is_full_month GROUP BY ALL), "
+        "gs AS (SELECT DISTINCT company_group, stream FROM mart.company_group) "
+        "SELECT g.company_group, g.stream, "
         "coalesce(max(n) FILTER (WHERE c.month = k.prev), 0) AS before, "
         "coalesce(max(n) FILTER (WHERE c.month = k.month), 0) AS after, "
         "coalesce(max(n) FILTER (WHERE c.month = k.nxt), 0) AS next_month "
-        "FROM (SELECT DISTINCT company_group FROM mart.company_group) g "
+        "FROM gs g "
         "CROSS JOIN (SELECT * FROM k WHERE month = ?) k "
         "LEFT JOIN c ON c.company_group = g.company_group "
-        "AND c.month IN (k.prev, k.month, k.nxt) GROUP BY g.company_group",
+        "AND c.month IN (k.prev, k.month, k.nxt) GROUP BY g.company_group, g.stream",
         [month],
     )
-    total = by_company.after.sum() - by_company.before.sum()
     by_company["delta"] = by_company.after - by_company.before
+    bureau = by_company[by_company.stream == "bureau"]
+    by_company = by_company[by_company.stream == "issuer"].copy()
+    total = by_company.delta.sum()  # issuer stream (D-33)
     by_company["share_of_total_delta"] = by_company.delta / total
     by_company = by_company.sort_values("delta", ascending=False)
 
@@ -153,12 +159,16 @@ def company_checks(con: duckdb.DuckDBPyConnection, m1: Any, drivers: pd.DataFram
     driver_groups = sorted(set(drivers.company_group))
     base = [t for (t,) in con.execute(
         "SELECT s.narrative FROM core.labels_weighted w JOIN stg.complaints s "
-        "USING (complaint_id) WHERE w.month = ? AND w.company_group NOT IN "
+        "USING (complaint_id) WHERE w.month = ? AND w.stream = 'issuer' "
+        "AND w.company_group NOT IN "
         f"({','.join('?' * len(driver_groups))})", [month, *driver_groups],
     ).fetchall()]  # fmt: skip
     return {
         "company_all_complaints": by_company[
             ["company_group", "before", "after", "next_month", "delta", "share_of_total_delta"]
+        ].to_dict("records"),
+        "bureau_stream_all_complaints": bureau[
+            ["company_group", "before", "after", "next_month", "delta"]
         ].to_dict("records"),
         "driver_cells": cells,
         "baseline_other_companies_same_month": text_checks(base, seed),
@@ -168,17 +178,21 @@ def company_checks(con: duckdb.DuckDBPyConnection, m1: Any, drivers: pd.DataFram
 def artifact_checks(con: duckdb.DuckDBPyConnection, m1: Any, drivers: pd.DataFrame) -> dict:
     """§12.3 checks that can be computed from the data."""
     q = lambda sql, p=None: con.execute(sql, p or []).df()  # noqa: E731
+    issuer = (
+        "FROM stg.complaints s JOIN mart.company_group g USING (company) "
+        "WHERE g.stream = 'issuer' AND "
+    )  # D-33: the spike is analysed on issuers
     monthly = q(
         "SELECT month, count(*) AS all_complaints, count(*) FILTER (WHERE has_narrative) "
-        "AS narratives FROM stg.complaints WHERE is_full_month GROUP BY month ORDER BY month"
+        f"AS narratives {issuer} s.is_full_month GROUP BY month ORDER BY month"
     )
     monthly["month"] = pd.to_datetime(monthly.month)
     i = monthly.index[monthly.month == pd.Timestamp(m1)][0]
     prev, cur = monthly.iloc[i - 1], monthly.iloc[i]
     nxt = monthly.iloc[i + 1] if i + 1 < len(monthly) else None
     issues = q(
-        "SELECT month, list(DISTINCT issue ORDER BY issue) AS issues FROM stg.complaints "
-        "WHERE month IN (?, ?) GROUP BY month ORDER BY month",
+        f"SELECT month, list(DISTINCT issue ORDER BY issue) AS issues {issuer} "
+        "s.month IN (?, ?) GROUP BY month ORDER BY month",
         [prev.month.date(), cur.month.date()],
     )
     before, after = (set(x) for x in issues.issues)
@@ -219,7 +233,8 @@ def plot(series: pd.DataFrame, decomp: pd.DataFrame, m1: Any) -> None:
     hit = x == pd.Timestamp(m1)
     ax.scatter(x[hit], series.complaints[hit], s=120, color="#d1495b", zorder=3,
                label="spike month (D-13)")  # fmt: skip
-    ax.set_title("Credit-card complaints per month (all complaints, full months)")
+    ax.set_title("Credit-card complaints per month against card issuers "
+                 "(credit bureaus excluded, D-33; full months)")  # fmt: skip
     ax.set_ylabel("complaints")
     ax.legend(loc="upper left")
     fig.tight_layout()
@@ -243,7 +258,8 @@ def plot(series: pd.DataFrame, decomp: pd.DataFrame, m1: Any) -> None:
     ax.bar(len(steps) + 1, tot.after, color="#9aa5b1")
     ax.set_xticks(range(len(labels)), labels, fontsize=8)
     ax.set_ylim(min(tot.before, tot.after) * 0.8, max(tot.before, tot.after, run) * 1.05)
-    ax.set_title("Spike decomposition: change by root cause x company (estimated, D-31)")
+    ax.set_title("Spike decomposition, card issuers: change by root cause x company "
+                 "(estimated, D-31; bureaus excluded, D-33)")  # fmt: skip
     fig.tight_layout()
     fig.savefig(FIG_WATERFALL, dpi=150)
     plt.close(fig)

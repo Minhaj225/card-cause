@@ -3,124 +3,92 @@
   "labelled_ok_rows": 20063,
   "spike": {
     "month": "2025-01-01",
-    "complaints": 9073,
-    "mom_delta": 2376,
-    "mom_pct": 0.3547857249514708,
+    "complaints": 6330,
+    "mom_delta": 1544,
+    "mom_pct": 0.3226076055160886,
     "rule": "total MoM increase >= floor"
   },
   "by_root_cause": [
     {
-      "root_cause": "RC-11",
-      "before": 972.8775134665584,
-      "after": 1777.6605694306409,
-      "delta": 804.7830559640825,
-      "share_of_total_delta": 0.3387134073922906
-    },
-    {
-      "root_cause": "RC-12",
-      "before": 569.0204561668044,
-      "after": 1235.0751446631612,
-      "delta": 666.0546884963568,
-      "share_of_total_delta": 0.2803260473469515
+      "root_cause": "RC-03",
+      "before": 547.6459032494542,
+      "after": 892.6083135431861,
+      "delta": 344.96241029373186,
+      "share_of_total_delta": 0.22342125019024084
     },
     {
       "root_cause": "RC-08",
-      "before": 348.7990625167592,
-      "after": 634.9874339306849,
-      "delta": 286.1883714139257,
-      "share_of_total_delta": 0.12044965126848725
+      "before": 348.43180687766153,
+      "after": 596.24690703069,
+      "delta": 247.81510015302842,
+      "share_of_total_delta": 0.1605020078711324
     },
     {
-      "root_cause": "RC-07",
-      "before": 250.5058457771942,
-      "after": 394.616629714351,
-      "delta": 144.1107839371568,
-      "share_of_total_delta": 0.060652686842237714
+      "root_cause": "RC-11",
+      "before": 482.66194955678395,
+      "after": 698.1874141376552,
+      "delta": 215.52546458087124,
+      "share_of_total_delta": 0.13958903146429485
     },
     {
       "root_cause": "RC-01",
-      "before": 808.2410649587625,
-      "after": 950.9082975508206,
-      "delta": 142.6672325920581,
-      "share_of_total_delta": 0.060045131562314016
+      "before": 767.8366038058798,
+      "after": 949.081606868553,
+      "delta": 181.24500306267316,
+      "share_of_total_delta": 0.11738666001468469
+    },
+    {
+      "root_cause": "RC-12",
+      "before": 217.59008022695494,
+      "after": 391.3008130656992,
+      "delta": 173.71073283874424,
+      "share_of_total_delta": 0.1125069513204302
+    },
+    {
+      "root_cause": "RC-07",
+      "before": 249.62223675463784,
+      "after": 394.23156060317905,
+      "delta": 144.6093238485412,
+      "share_of_total_delta": 0.0936588885029412
     },
     {
       "root_cause": "RC-06",
-      "before": 661.2299011225977,
-      "after": 765.3026236446858,
-      "delta": 104.07272252208816,
-      "share_of_total_delta": 0.043801650893134744
-    },
-    {
-      "root_cause": "RC-09",
-      "before": 372.63901816036633,
-      "after": 462.7634220086471,
-      "delta": 90.12440384828079,
-      "share_of_total_delta": 0.03793114640079158
-    },
-    {
-      "root_cause": "RC-03",
-      "before": 1346.3745874599813,
-      "after": 1434.741385287712,
-      "delta": 88.3667978277308,
-      "share_of_total_delta": 0.03719141322715943
+      "before": 660.5843246814948,
+      "after": 763.5711074636037,
+      "delta": 102.98678278210889,
+      "share_of_total_delta": 0.06670128418530369
     },
     {
       "root_cause": "RC-02",
-      "before": 692.2496183279894,
-      "after": 779.0503149028025,
-      "delta": 86.80069657481306,
-      "share_of_total_delta": 0.03653227970320415
+      "before": 691.4029391299943,
+      "after": 777.2057126544111,
+      "delta": 85.8027735244168,
+      "share_of_total_delta": 0.05557174451063265
+    },
+    {
+      "root_cause": "RC-09",
+      "before": 144.4989555037249,
+      "after": 228.19830194179477,
+      "delta": 83.69934643806988,
+      "share_of_total_delta": 0.05420942126817997
     },
     {
       "root_cause": "RC-05",
-      "before": 675.0629320429885,
-      "after": 637.8941788664957,
-      "delta": -37.168753176492714,
-      "share_of_total_delta": -0.01564341463657101
+      "before": 675.7252002134144,
+      "after": 639.368262691232,
+      "delta": -36.35693752218242,
+      "share_of_total_delta": -0.023547239327838355
     }
   ],
   "driver_rule": "top cells reaching >= 70% of the change",
   "drivers": [
     {
-      "root_cause": "RC-11",
-      "company_group": "EQUIFAX, INC.",
-      "before": 154.25,
-      "after": 437.76000000000005,
-      "delta": 283.51000000000005,
-      "share_of_total_delta": 0.1193223905723906
-    },
-    {
-      "root_cause": "RC-11",
-      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-      "before": 123.375,
-      "after": 388.1428571428571,
-      "delta": 264.7678571428571,
-      "share_of_total_delta": 0.1114342833092833
-    },
-    {
-      "root_cause": "RC-12",
-      "company_group": "EXPERIAN INFORMATION SOLUTIONS INC.",
-      "before": 84.8,
-      "after": 306.5454545454546,
-      "delta": 221.7454545454546,
-      "share_of_total_delta": 0.09332721150902971
-    },
-    {
       "root_cause": "RC-03",
       "company_group": "All other",
-      "before": 263.11071428571415,
-      "after": 438.4664879356574,
-      "delta": 175.35577364994327,
-      "share_of_total_delta": 0.07380293503785491
-    },
-    {
-      "root_cause": "RC-12",
-      "company_group": "EQUIFAX, INC.",
-      "before": 102.83333333333333,
-      "after": 255.35999999999996,
-      "delta": 152.52666666666664,
-      "share_of_total_delta": 0.06419472502805836
+      "before": 188.92631578947376,
+      "after": 334.41064638783274,
+      "delta": 145.48433059835898,
+      "share_of_total_delta": 0.09422560271914442
     },
     {
       "root_cause": "RC-06",
@@ -128,23 +96,23 @@
       "before": 54.831460674157306,
       "after": 172.84848484848482,
       "delta": 118.0170241743275,
-      "share_of_total_delta": 0.04967046471983481
+      "share_of_total_delta": 0.07643589648596341
     },
     {
-      "root_cause": "RC-12",
-      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-      "before": 164.5,
-      "after": 282.2857142857143,
-      "delta": 117.78571428571428,
-      "share_of_total_delta": 0.04957311207311207
+      "root_cause": "RC-01",
+      "company_group": "All other",
+      "before": 222.66315789473697,
+      "after": 321.03422053231947,
+      "delta": 98.3710626375825,
+      "share_of_total_delta": 0.06371182813314928
     },
     {
       "root_cause": "RC-12",
       "company_group": "All other",
-      "before": 107.94285714285712,
-      "after": 205.94638069705087,
-      "delta": 98.00352355419375,
-      "share_of_total_delta": 0.041247274223145516
+      "before": 74.22105263157896,
+      "after": 167.2053231939164,
+      "delta": 92.98427056233744,
+      "share_of_total_delta": 0.06022297316213565
     },
     {
       "root_cause": "RC-08",
@@ -152,65 +120,105 @@
       "before": 38.25,
       "after": 127.9107142857143,
       "delta": 89.6607142857143,
-      "share_of_total_delta": 0.03773599086099087
+      "share_of_total_delta": 0.05807041080680978
+    },
+    {
+      "root_cause": "RC-09",
+      "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+      "before": 27.415730337078653,
+      "after": 90.18181818181819,
+      "delta": 62.76608784473953,
+      "share_of_total_delta": 0.04065161129840643
+    },
+    {
+      "root_cause": "RC-11",
+      "company_group": "AMERICAN EXPRESS COMPANY",
+      "before": 14.227272727272727,
+      "after": 71.9113924050633,
+      "delta": 57.68411967779057,
+      "share_of_total_delta": 0.0373601811384654
+    },
+    {
+      "root_cause": "RC-03",
+      "company_group": "CITIBANK, N.A.",
+      "before": 45.9,
+      "after": 100.98214285714286,
+      "delta": 55.08214285714286,
+      "share_of_total_delta": 0.0356749629903775
+    },
+    {
+      "root_cause": "RC-07",
+      "company_group": "All other",
+      "before": 20.242105263157896,
+      "after": 73.57034220532319,
+      "delta": 53.32823694216529,
+      "share_of_total_delta": 0.03453901356357856
+    },
+    {
+      "root_cause": "RC-02",
+      "company_group": "All other",
+      "before": 134.94736842105263,
+      "after": 187.2699619771864,
+      "delta": 52.32259355613377,
+      "share_of_total_delta": 0.03388769012702964
     },
     {
       "root_cause": "RC-11",
       "company_group": "All other",
-      "before": 236.1249999999999,
-      "after": 325.5281501340484,
-      "delta": 89.40315013404853,
-      "share_of_total_delta": 0.03762758844025611
+      "before": 175.43157894736848,
+      "after": 227.3992395437264,
+      "delta": 51.967660596357916,
+      "share_of_total_delta": 0.03365781126707119
+    },
+    {
+      "root_cause": "RC-11",
+      "company_group": "WELLS FARGO & COMPANY",
+      "before": 7.36,
+      "after": 58.75,
+      "delta": 51.39,
+      "share_of_total_delta": 0.033283678756476684
+    },
+    {
+      "root_cause": "RC-08",
+      "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+      "before": 54.831460674157306,
+      "after": 105.21212121212122,
+      "delta": 50.38066053796391,
+      "share_of_total_delta": 0.03262996148831859
+    },
+    {
+      "root_cause": "RC-11",
+      "company_group": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+      "before": 16.77777777777778,
+      "after": 64.07407407407406,
+      "delta": 47.29629629629628,
+      "share_of_total_delta": 0.030632316254077904
     },
     {
       "root_cause": "RC-08",
       "company_group": "All other",
-      "before": 101.19642857142856,
-      "after": 186.01608579088466,
-      "delta": 84.8196572194561,
-      "share_of_total_delta": 0.03569850893074752
+      "before": 60.726315789473695,
+      "after": 107.01140684410645,
+      "delta": 46.28509105463275,
+      "share_of_total_delta": 0.029977390579425358
+    },
+    {
+      "root_cause": "RC-07",
+      "company_group": "JPMORGAN CHASE & CO.",
+      "before": 60.694444444444436,
+      "after": 105.7101449275362,
+      "delta": 45.01570048309177,
+      "share_of_total_delta": 0.029155246426872908
     }
   ],
   "top_cells": [
     {
-      "root_cause": "RC-11",
-      "company_group": "EQUIFAX, INC.",
-      "before": 154.25,
-      "after": 437.76000000000005,
-      "delta": 283.51000000000005,
-      "share_of_total_delta": 0.1193223905723906
-    },
-    {
-      "root_cause": "RC-11",
-      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-      "before": 123.375,
-      "after": 388.1428571428571,
-      "delta": 264.7678571428571,
-      "share_of_total_delta": 0.1114342833092833
-    },
-    {
-      "root_cause": "RC-12",
-      "company_group": "EXPERIAN INFORMATION SOLUTIONS INC.",
-      "before": 84.8,
-      "after": 306.5454545454546,
-      "delta": 221.7454545454546,
-      "share_of_total_delta": 0.09332721150902971
-    },
-    {
       "root_cause": "RC-03",
       "company_group": "All other",
-      "before": 263.11071428571415,
-      "after": 438.4664879356574,
-      "delta": 175.35577364994327,
-      "share_of_total_delta": 0.07380293503785491
-    },
-    {
-      "root_cause": "RC-12",
-      "company_group": "EQUIFAX, INC.",
-      "before": 102.83333333333333,
-      "after": 255.35999999999996,
-      "delta": 152.52666666666664,
-      "share_of_total_delta": 0.06419472502805836
+      "before": 188.92631578947376,
+      "after": 334.41064638783274,
+      "delta": 145.48433059835898,
+      "share_of_total_delta": 0.09422560271914442
     },
     {
       "root_cause": "RC-06",
@@ -218,23 +226,23 @@
       "before": 54.831460674157306,
       "after": 172.84848484848482,
       "delta": 118.0170241743275,
-      "share_of_total_delta": 0.04967046471983481
+      "share_of_total_delta": 0.07643589648596341
     },
     {
-      "root_cause": "RC-12",
-      "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-      "before": 164.5,
-      "after": 282.2857142857143,
-      "delta": 117.78571428571428,
-      "share_of_total_delta": 0.04957311207311207
+      "root_cause": "RC-01",
+      "company_group": "All other",
+      "before": 222.66315789473697,
+      "after": 321.03422053231947,
+      "delta": 98.3710626375825,
+      "share_of_total_delta": 0.06371182813314928
     },
     {
       "root_cause": "RC-12",
       "company_group": "All other",
-      "before": 107.94285714285712,
-      "after": 205.94638069705087,
-      "delta": 98.00352355419375,
-      "share_of_total_delta": 0.041247274223145516
+      "before": 74.22105263157896,
+      "after": 167.2053231939164,
+      "delta": 92.98427056233744,
+      "share_of_total_delta": 0.06022297316213565
     },
     {
       "root_cause": "RC-08",
@@ -242,36 +250,68 @@
       "before": 38.25,
       "after": 127.9107142857143,
       "delta": 89.6607142857143,
-      "share_of_total_delta": 0.03773599086099087
+      "share_of_total_delta": 0.05807041080680978
+    },
+    {
+      "root_cause": "RC-09",
+      "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+      "before": 27.415730337078653,
+      "after": 90.18181818181819,
+      "delta": 62.76608784473953,
+      "share_of_total_delta": 0.04065161129840643
     },
     {
       "root_cause": "RC-11",
+      "company_group": "AMERICAN EXPRESS COMPANY",
+      "before": 14.227272727272727,
+      "after": 71.9113924050633,
+      "delta": 57.68411967779057,
+      "share_of_total_delta": 0.0373601811384654
+    },
+    {
+      "root_cause": "RC-03",
+      "company_group": "CITIBANK, N.A.",
+      "before": 45.9,
+      "after": 100.98214285714286,
+      "delta": 55.08214285714286,
+      "share_of_total_delta": 0.0356749629903775
+    },
+    {
+      "root_cause": "RC-07",
       "company_group": "All other",
-      "before": 236.1249999999999,
-      "after": 325.5281501340484,
-      "delta": 89.40315013404853,
-      "share_of_total_delta": 0.03762758844025611
+      "before": 20.242105263157896,
+      "after": 73.57034220532319,
+      "delta": 53.32823694216529,
+      "share_of_total_delta": 0.03453901356357856
+    },
+    {
+      "root_cause": "RC-02",
+      "company_group": "All other",
+      "before": 134.94736842105263,
+      "after": 187.2699619771864,
+      "delta": 52.32259355613377,
+      "share_of_total_delta": 0.03388769012702964
     }
   ],
   "artifact_checks": {
-    "all_complaints_mom_pct": 0.35478572495147076,
-    "narratives_mom_pct": 0.37797721781152926,
+    "all_complaints_mom_pct": 0.3226076055160887,
+    "narratives_mom_pct": 0.33685745534086764,
     "issue_labels_added": [],
     "issue_labels_dropped": [],
-    "driver_labelled_narratives": 266,
-    "driver_near_duplicate_share": 0.13533834586466165,
-    "next_month_all_complaints": 6213,
-    "next_month_vs_spike_pct": -0.315220985341122,
-    "next_month_vs_before_pct": -0.07227116619381813,
+    "driver_labelled_narratives": 341,
+    "driver_near_duplicate_share": 0.020527859237536656,
+    "next_month_all_complaints": 4836,
+    "next_month_vs_spike_pct": -0.23601895734597156,
+    "next_month_vs_before_pct": 0.01044713748432935,
     "extra": {
       "company_all_complaints": [
         {
           "company_group": "All other",
-          "before": 1889,
-          "after": 2478,
-          "next_month": 1763,
-          "delta": 589,
-          "share_of_total_delta": 0.2478956228956229
+          "before": 1282,
+          "after": 1759,
+          "next_month": 1202,
+          "delta": 477,
+          "share_of_total_delta": 0.3089378238341969
         },
         {
           "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
@@ -279,31 +319,7 @@
           "after": 992,
           "next_month": 684,
           "delta": 382,
-          "share_of_total_delta": 0.16077441077441076
-        },
-        {
-          "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-          "before": 658,
-          "after": 988,
-          "next_month": 526,
-          "delta": 330,
-          "share_of_total_delta": 0.1388888888888889
-        },
-        {
-          "company_group": "EQUIFAX, INC.",
-          "before": 617,
-          "after": 912,
-          "next_month": 495,
-          "delta": 295,
-          "share_of_total_delta": 0.12415824915824916
-        },
-        {
-          "company_group": "EXPERIAN INFORMATION SOLUTIONS INC.",
-          "before": 636,
-          "after": 843,
-          "next_month": 356,
-          "delta": 207,
-          "share_of_total_delta": 0.08712121212121213
+          "share_of_total_delta": 0.24740932642487046
         },
         {
           "company_group": "CITIBANK, N.A.",
@@ -311,7 +327,7 @@
           "after": 754,
           "next_month": 599,
           "delta": 142,
-          "share_of_total_delta": 0.05976430976430976
+          "share_of_total_delta": 0.09196891191709844
         },
         {
           "company_group": "AMERICAN EXPRESS COMPANY",
@@ -319,7 +335,7 @@
           "after": 437,
           "next_month": 336,
           "delta": 124,
-          "share_of_total_delta": 0.05218855218855219
+          "share_of_total_delta": 0.08031088082901554
         },
         {
           "company_group": "SYNCHRONY FINANCIAL",
@@ -327,7 +343,7 @@
           "after": 529,
           "next_month": 432,
           "delta": 109,
-          "share_of_total_delta": 0.045875420875420875
+          "share_of_total_delta": 0.0705958549222798
         },
         {
           "company_group": "JPMORGAN CHASE & CO.",
@@ -335,7 +351,7 @@
           "after": 521,
           "next_month": 433,
           "delta": 84,
-          "share_of_total_delta": 0.03535353535353535
+          "share_of_total_delta": 0.054404145077720206
         },
         {
           "company_group": "BREAD FINANCIAL HOLDINGS, INC.",
@@ -343,7 +359,23 @@
           "after": 273,
           "next_month": 260,
           "delta": 70,
-          "share_of_total_delta": 0.029461279461279462
+          "share_of_total_delta": 0.04533678756476684
+        },
+        {
+          "company_group": "DISCOVER BANK",
+          "before": 200,
+          "after": 268,
+          "next_month": 207,
+          "delta": 68,
+          "share_of_total_delta": 0.04404145077720207
+        },
+        {
+          "company_group": "WELLS FARGO & COMPANY",
+          "before": 184,
+          "after": 235,
+          "next_month": 191,
+          "delta": 51,
+          "share_of_total_delta": 0.033031088082901554
         },
         {
           "company_group": "BANK OF AMERICA, NATIONAL ASSOCIATION",
@@ -351,143 +383,45 @@
           "after": 346,
           "next_month": 329,
           "delta": 44,
-          "share_of_total_delta": 0.018518518518518517
+          "share_of_total_delta": 0.02849740932642487
+        },
+        {
+          "company_group": "GOLDMAN SACHS BANK USA",
+          "before": 223,
+          "after": 216,
+          "next_month": 163,
+          "delta": -7,
+          "share_of_total_delta": -0.0045336787564766836
+        }
+      ],
+      "bureau_stream_all_complaints": [
+        {
+          "company_group": "Credit bureaus",
+          "before": 1911,
+          "after": 2743,
+          "next_month": 1377,
+          "delta": 832
         }
       ],
       "driver_cells": [
         {
-          "root_cause": "RC-11",
-          "company_group": "EQUIFAX, INC.",
-          "labelled_narratives": 12,
-          "n": 12,
-          "prefix_near_duplicate_share": 0.5,
-          "jaccard_near_duplicate_share": 0.5,
-          "template_marker_share": 0.08333333333333333,
-          "max_day_share_labelled": 0.16666666666666666,
-          "company_all_complaints_max_day_share": 0.07785087719298246,
-          "top_issue": [
-            {
-              "value": "Problem with a company's investigation into an existing problem",
-              "n": 11
-            },
-            {
-              "value": "Problem with a purchase shown on your statement",
-              "n": 1
-            }
-          ],
-          "top_sub_issue": [
-            {
-              "value": "Their investigation did not fix an error on your report",
-              "n": 11
-            },
-            {
-              "value": "Card was charged for something you did not purchase with the card",
-              "n": 1
-            }
-          ],
-          "top_submitted_via": [
-            {
-              "value": "Web",
-              "n": 12
-            }
-          ]
-        },
-        {
-          "root_cause": "RC-11",
-          "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-          "labelled_narratives": 11,
-          "n": 11,
-          "prefix_near_duplicate_share": 0.5454545454545454,
-          "jaccard_near_duplicate_share": 0.6363636363636364,
-          "template_marker_share": 0.0,
-          "max_day_share_labelled": 0.2727272727272727,
-          "company_all_complaints_max_day_share": 0.07591093117408906,
-          "top_issue": [
-            {
-              "value": "Problem with a company's investigation into an existing problem",
-              "n": 11
-            }
-          ],
-          "top_sub_issue": [
-            {
-              "value": "Their investigation did not fix an error on your report",
-              "n": 9
-            },
-            {
-              "value": "Was not notified of investigation status or results",
-              "n": 2
-            }
-          ],
-          "top_submitted_via": [
-            {
-              "value": "Web",
-              "n": 11
-            }
-          ]
-        },
-        {
-          "root_cause": "RC-12",
-          "company_group": "EXPERIAN INFORMATION SOLUTIONS INC.",
-          "labelled_narratives": 12,
-          "n": 12,
-          "prefix_near_duplicate_share": 0.0,
-          "jaccard_near_duplicate_share": 0.0,
-          "template_marker_share": 0.3333333333333333,
-          "max_day_share_labelled": 0.16666666666666666,
-          "company_all_complaints_max_day_share": 0.0830367734282325,
-          "top_issue": [
-            {
-              "value": "Problem with a company's investigation into an existing problem",
-              "n": 5
-            },
-            {
-              "value": "Closing your account",
-              "n": 2
-            },
-            {
-              "value": "Fees or interest",
-              "n": 1
-            }
-          ],
-          "top_sub_issue": [
-            {
-              "value": "Their investigation did not fix an error on your report",
-              "n": 3
-            },
-            {
-              "value": "Was not notified of investigation status or results",
-              "n": 2
-            },
-            {
-              "value": "Account information incorrect",
-              "n": 1
-            }
-          ],
-          "top_submitted_via": [
-            {
-              "value": "Web",
-              "n": 12
-            }
-          ]
-        },
-        {
           "root_cause": "RC-03",
           "company_group": "All other",
-          "labelled_narratives": 66,
-          "n": 66,
-          "prefix_near_duplicate_share": 0.06060606060606061,
-          "jaccard_near_duplicate_share": 0.3787878787878788,
-          "template_marker_share": 0.45454545454545453,
-          "max_day_share_labelled": 0.10606060606060606,
-          "company_all_complaints_max_day_share": 0.052461662631154156,
+          "labelled_narratives": 50,
+          "n": 50,
+          "prefix_near_duplicate_share": 0.04,
+          "jaccard_near_duplicate_share": 0.4,
+          "template_marker_share": 0.46,
+          "max_day_share_labelled": 0.12,
+          "company_all_complaints_max_day_share": 0.0557134735645253,
           "top_issue": [
             {
-              "value": "Getting a credit card",
-              "n": 28
+              "value": "Problem when making payments",
+              "n": 21
             },
             {
-              "value": "Problem when making payments",
-              "n": 26
+              "value": "Getting a credit card",
+              "n": 17
             },
             {
               "value": "Incorrect information on your report",
@@ -497,66 +431,21 @@
           "top_sub_issue": [
             {
               "value": "Problem during payment process",
-              "n": 26
+              "n": 21
             },
             {
               "value": "Card opened without my consent or knowledge",
-              "n": 25
+              "n": 14
             },
             {
-              "value": "Information belongs to someone else",
+              "value": "Sent card you never applied for",
               "n": 3
             }
           ],
           "top_submitted_via": [
             {
               "value": "Web",
-              "n": 66
-            }
-          ]
-        },
-        {
-          "root_cause": "RC-12",
-          "company_group": "EQUIFAX, INC.",
-          "labelled_narratives": 7,
-          "n": 7,
-          "prefix_near_duplicate_share": 0.42857142857142855,
-          "jaccard_near_duplicate_share": 0.42857142857142855,
-          "template_marker_share": 0.14285714285714285,
-          "max_day_share_labelled": 0.14285714285714285,
-          "company_all_complaints_max_day_share": 0.07785087719298246,
-          "top_issue": [
-            {
-              "value": "Getting a credit card",
-              "n": 3
-            },
-            {
-              "value": "Fees or interest",
-              "n": 2
-            },
-            {
-              "value": "Improper use of your report",
-              "n": 1
-            }
-          ],
-          "top_sub_issue": [
-            {
-              "value": "Card opened without my consent or knowledge",
-              "n": 3
-            },
-            {
-              "value": "Unexpected increase in interest rate",
-              "n": 1
-            },
-            {
-              "value": "Charged too much interest",
-              "n": 1
-            }
-          ],
-          "top_submitted_via": [
-            {
-              "value": "Web",
-              "n": 7
+              "n": 50
             }
           ]
         },
@@ -594,7 +483,7 @@
               "n": 6
             },
             {
-              "value": "Unexpected increase in interest rate",
+              "value": "Confusing or misleading advertising about the credit card",
               "n": 2
             }
           ],
@@ -606,92 +495,92 @@
           ]
         },
         {
-          "root_cause": "RC-12",
-          "company_group": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
-          "labelled_narratives": 8,
-          "n": 8,
-          "prefix_near_duplicate_share": 0.5,
-          "jaccard_near_duplicate_share": 0.5,
-          "template_marker_share": 0.125,
-          "max_day_share_labelled": 0.375,
-          "company_all_complaints_max_day_share": 0.07591093117408906,
+          "root_cause": "RC-01",
+          "company_group": "All other",
+          "labelled_narratives": 48,
+          "n": 48,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.16666666666666666,
+          "max_day_share_labelled": 0.16666666666666666,
+          "company_all_complaints_max_day_share": 0.0557134735645253,
           "top_issue": [
             {
-              "value": "Problem with a company's investigation into an existing problem",
-              "n": 6
+              "value": "Problem with a purchase shown on your statement",
+              "n": 33
             },
             {
-              "value": "Getting a credit card",
-              "n": 1
+              "value": "Other features, terms, or problems",
+              "n": 4
             },
             {
-              "value": "Closing your account",
-              "n": 1
+              "value": "Trouble using your card",
+              "n": 3
             }
           ],
           "top_sub_issue": [
             {
-              "value": "Their investigation did not fix an error on your report",
-              "n": 6
+              "value": "Credit card company isn't resolving a dispute about a purchase on your statement",
+              "n": 18
             },
             {
-              "value": "Card opened without my consent or knowledge",
-              "n": 1
+              "value": "Card was charged for something you did not purchase with the card",
+              "n": 15
             },
             {
-              "value": "Company closed your account",
-              "n": 1
+              "value": "Other problem",
+              "n": 3
             }
           ],
           "top_submitted_via": [
             {
               "value": "Web",
-              "n": 8
+              "n": 48
             }
           ]
         },
         {
           "root_cause": "RC-12",
           "company_group": "All other",
-          "labelled_narratives": 31,
-          "n": 31,
+          "labelled_narratives": 25,
+          "n": 25,
           "prefix_near_duplicate_share": 0.0,
-          "jaccard_near_duplicate_share": 0.06451612903225806,
-          "template_marker_share": 0.25806451612903225,
-          "max_day_share_labelled": 0.0967741935483871,
-          "company_all_complaints_max_day_share": 0.052461662631154156,
+          "jaccard_near_duplicate_share": 0.08,
+          "template_marker_share": 0.32,
+          "max_day_share_labelled": 0.12,
+          "company_all_complaints_max_day_share": 0.0557134735645253,
           "top_issue": [
-            {
-              "value": "Getting a credit card",
-              "n": 7
-            },
             {
               "value": "Incorrect information on your report",
               "n": 6
             },
             {
-              "value": "Other features, terms, or problems",
-              "n": 6
+              "value": "Getting a credit card",
+              "n": 4
+            },
+            {
+              "value": "Problem when making payments",
+              "n": 4
             }
           ],
           "top_sub_issue": [
-            {
-              "value": "Problem during payment process",
-              "n": 5
-            },
             {
               "value": "Information belongs to someone else",
               "n": 4
             },
             {
-              "value": "Card opened without my consent or knowledge",
+              "value": "Problem during payment process",
               "n": 4
+            },
+            {
+              "value": "Privacy issues",
+              "n": 3
             }
           ],
           "top_submitted_via": [
             {
               "value": "Web",
-              "n": 31
+              "n": 25
             }
           ]
         },
@@ -729,7 +618,7 @@
               "n": 2
             },
             {
-              "value": "Application denied",
+              "value": "Problem with fees",
               "n": 1
             }
           ],
@@ -741,86 +630,221 @@
           ]
         },
         {
-          "root_cause": "RC-11",
-          "company_group": "All other",
-          "labelled_narratives": 49,
-          "n": 49,
+          "root_cause": "RC-09",
+          "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+          "labelled_narratives": 12,
+          "n": 12,
           "prefix_near_duplicate_share": 0.0,
           "jaccard_near_duplicate_share": 0.0,
-          "template_marker_share": 0.061224489795918366,
-          "max_day_share_labelled": 0.08163265306122448,
-          "company_all_complaints_max_day_share": 0.052461662631154156,
+          "template_marker_share": 0.08333333333333333,
+          "max_day_share_labelled": 0.16666666666666666,
+          "company_all_complaints_max_day_share": 0.05443548387096774,
           "top_issue": [
             {
-              "value": "Other features, terms, or problems",
-              "n": 10
+              "value": "Struggling to pay your bill",
+              "n": 6
             },
             {
-              "value": "Problem when making payments",
-              "n": 9
+              "value": "Fees or interest",
+              "n": 4
             },
             {
-              "value": "Incorrect information on your report",
-              "n": 8
+              "value": "Problem with a purchase shown on your statement",
+              "n": 1
             }
           ],
           "top_sub_issue": [
             {
-              "value": "Problem during payment process",
+              "value": "Credit card company won't work with you while you're going through financial hardship",
               "n": 6
             },
             {
-              "value": "Other problem",
-              "n": 5
+              "value": "Charged too much interest",
+              "n": 4
             },
             {
-              "value": "Problem with customer service",
-              "n": 4
+              "value": "Credit card company isn't resolving a dispute about a purchase on your statement",
+              "n": 1
             }
           ],
           "top_submitted_via": [
             {
               "value": "Web",
-              "n": 49
+              "n": 12
             }
           ]
         },
         {
-          "root_cause": "RC-08",
+          "root_cause": "RC-11",
+          "company_group": "AMERICAN EXPRESS COMPANY",
+          "labelled_narratives": 13,
+          "n": 13,
+          "prefix_near_duplicate_share": 0.38461538461538464,
+          "jaccard_near_duplicate_share": 0.46153846153846156,
+          "template_marker_share": 0.07692307692307693,
+          "max_day_share_labelled": 0.46153846153846156,
+          "company_all_complaints_max_day_share": 0.06636155606407322,
+          "top_issue": [
+            {
+              "value": "Trouble using your card",
+              "n": 7
+            },
+            {
+              "value": "Other features, terms, or problems",
+              "n": 3
+            },
+            {
+              "value": "Incorrect information on your report",
+              "n": 2
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Can't use card to make purchases",
+              "n": 7
+            },
+            {
+              "value": "Privacy issues",
+              "n": 2
+            },
+            {
+              "value": "Other problem",
+              "n": 1
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 13
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-03",
+          "company_group": "CITIBANK, N.A.",
+          "labelled_narratives": 15,
+          "n": 15,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.26666666666666666,
+          "max_day_share_labelled": 0.3333333333333333,
+          "company_all_complaints_max_day_share": 0.054376657824933686,
+          "top_issue": [
+            {
+              "value": "Getting a credit card",
+              "n": 11
+            },
+            {
+              "value": "Problem when making payments",
+              "n": 1
+            },
+            {
+              "value": "Closing your account",
+              "n": 1
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Card opened without my consent or knowledge",
+              "n": 9
+            },
+            {
+              "value": "Problem during payment process",
+              "n": 1
+            },
+            {
+              "value": "Investigation took more than 30 days",
+              "n": 1
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 15
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-07",
+          "company_group": "All other",
+          "labelled_narratives": 11,
+          "n": 11,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.09090909090909091,
+          "max_day_share_labelled": 0.18181818181818182,
+          "company_all_complaints_max_day_share": 0.0557134735645253,
+          "top_issue": [
+            {
+              "value": "Advertising and marketing, including promotional offers",
+              "n": 4
+            },
+            {
+              "value": "Other features, terms, or problems",
+              "n": 4
+            },
+            {
+              "value": "Credit monitoring or identity theft protection services",
+              "n": 1
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Didn't receive advertised or promotional terms",
+              "n": 4
+            },
+            {
+              "value": "Problem with rewards from credit card",
+              "n": 3
+            },
+            {
+              "value": "Other problem",
+              "n": 1
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 11
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-02",
           "company_group": "All other",
           "labelled_narratives": 28,
           "n": 28,
           "prefix_near_duplicate_share": 0.0,
           "jaccard_near_duplicate_share": 0.0,
-          "template_marker_share": 0.07142857142857142,
-          "max_day_share_labelled": 0.14285714285714285,
-          "company_all_complaints_max_day_share": 0.052461662631154156,
+          "template_marker_share": 0.10714285714285714,
+          "max_day_share_labelled": 0.10714285714285714,
+          "company_all_complaints_max_day_share": 0.0557134735645253,
           "top_issue": [
             {
-              "value": "Trouble using your card",
-              "n": 10
+              "value": "Problem with a purchase shown on your statement",
+              "n": 25
+            },
+            {
+              "value": "Other features, terms, or problems",
+              "n": 2
             },
             {
               "value": "Closing your account",
-              "n": 10
-            },
-            {
-              "value": "Getting a credit card",
-              "n": 6
+              "n": 1
             }
           ],
           "top_sub_issue": [
             {
-              "value": "Company closed your account",
-              "n": 10
+              "value": "Credit card company isn't resolving a dispute about a purchase on your statement",
+              "n": 22
             },
             {
-              "value": "Credit card company won't increase or decrease your credit limit",
-              "n": 8
+              "value": "Other problem",
+              "n": 2
             },
             {
-              "value": "Application denied",
-              "n": 5
+              "value": "Card was charged for something you did not purchase with the card",
+              "n": 2
             }
           ],
           "top_submitted_via": [
@@ -829,13 +853,279 @@
               "n": 28
             }
           ]
+        },
+        {
+          "root_cause": "RC-11",
+          "company_group": "All other",
+          "labelled_narratives": 34,
+          "n": 34,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.029411764705882353,
+          "max_day_share_labelled": 0.08823529411764706,
+          "company_all_complaints_max_day_share": 0.0557134735645253,
+          "top_issue": [
+            {
+              "value": "Problem when making payments",
+              "n": 7
+            },
+            {
+              "value": "Other features, terms, or problems",
+              "n": 6
+            },
+            {
+              "value": "Closing your account",
+              "n": 5
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Other problem",
+              "n": 4
+            },
+            {
+              "value": "Problem during payment process",
+              "n": 4
+            },
+            {
+              "value": "You never received your bill or did not know a payment was due",
+              "n": 3
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 34
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-11",
+          "company_group": "WELLS FARGO & COMPANY",
+          "labelled_narratives": 9,
+          "n": 9,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.1111111111111111,
+          "max_day_share_labelled": 0.2222222222222222,
+          "company_all_complaints_max_day_share": 0.059574468085106386,
+          "top_issue": [
+            {
+              "value": "Other features, terms, or problems",
+              "n": 3
+            },
+            {
+              "value": "Incorrect information on your report",
+              "n": 2
+            },
+            {
+              "value": "Trouble using your card",
+              "n": 2
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Problem with customer service",
+              "n": 2
+            },
+            {
+              "value": "Account information incorrect",
+              "n": 1
+            },
+            {
+              "value": "Other problem",
+              "n": 1
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 9
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-08",
+          "company_group": "CAPITAL ONE FINANCIAL CORPORATION",
+          "labelled_narratives": 14,
+          "n": 14,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.21428571428571427,
+          "max_day_share_labelled": 0.14285714285714285,
+          "company_all_complaints_max_day_share": 0.05443548387096774,
+          "top_issue": [
+            {
+              "value": "Closing your account",
+              "n": 8
+            },
+            {
+              "value": "Fees or interest",
+              "n": 2
+            },
+            {
+              "value": "Other features, terms, or problems",
+              "n": 2
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Company closed your account",
+              "n": 8
+            },
+            {
+              "value": "Unexpected increase in interest rate",
+              "n": 1
+            },
+            {
+              "value": "Other problem",
+              "n": 1
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 14
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-11",
+          "company_group": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+          "labelled_narratives": 10,
+          "n": 10,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.0,
+          "max_day_share_labelled": 0.2,
+          "company_all_complaints_max_day_share": 0.07225433526011561,
+          "top_issue": [
+            {
+              "value": "Problem when making payments",
+              "n": 4
+            },
+            {
+              "value": "Closing your account",
+              "n": 3
+            },
+            {
+              "value": "Trouble using your card",
+              "n": 1
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Problem during payment process",
+              "n": 4
+            },
+            {
+              "value": "Company closed your account",
+              "n": 2
+            },
+            {
+              "value": "Their investigation did not fix an error on your report",
+              "n": 1
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 10
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-08",
+          "company_group": "All other",
+          "labelled_narratives": 16,
+          "n": 16,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.0,
+          "max_day_share_labelled": 0.1875,
+          "company_all_complaints_max_day_share": 0.0557134735645253,
+          "top_issue": [
+            {
+              "value": "Trouble using your card",
+              "n": 6
+            },
+            {
+              "value": "Closing your account",
+              "n": 6
+            },
+            {
+              "value": "Getting a credit card",
+              "n": 2
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Company closed your account",
+              "n": 6
+            },
+            {
+              "value": "Credit card company won't increase or decrease your credit limit",
+              "n": 4
+            },
+            {
+              "value": "Other problem",
+              "n": 2
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 16
+            }
+          ]
+        },
+        {
+          "root_cause": "RC-07",
+          "company_group": "JPMORGAN CHASE & CO.",
+          "labelled_narratives": 14,
+          "n": 14,
+          "prefix_near_duplicate_share": 0.0,
+          "jaccard_near_duplicate_share": 0.0,
+          "template_marker_share": 0.14285714285714285,
+          "max_day_share_labelled": 0.14285714285714285,
+          "company_all_complaints_max_day_share": 0.05566218809980806,
+          "top_issue": [
+            {
+              "value": "Advertising and marketing, including promotional offers",
+              "n": 7
+            },
+            {
+              "value": "Other features, terms, or problems",
+              "n": 7
+            }
+          ],
+          "top_sub_issue": [
+            {
+              "value": "Didn't receive advertised or promotional terms",
+              "n": 7
+            },
+            {
+              "value": "Add-on products and services",
+              "n": 4
+            },
+            {
+              "value": "Problem with rewards from credit card",
+              "n": 3
+            }
+          ],
+          "top_submitted_via": [
+            {
+              "value": "Web",
+              "n": 14
+            }
+          ]
         }
       ],
       "baseline_other_companies_same_month": {
-        "n": 324,
-        "prefix_near_duplicate_share": 0.021604938271604937,
-        "jaccard_near_duplicate_share": 0.040123456790123455,
-        "template_marker_share": 0.10493827160493827
+        "n": 196,
+        "prefix_near_duplicate_share": 0.0,
+        "jaccard_near_duplicate_share": 0.025510204081632654,
+        "template_marker_share": 0.11734693877551021
       }
     }
   },

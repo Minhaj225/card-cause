@@ -37,6 +37,7 @@ def mart_params(settings: dict[str, Any]) -> dict[str, Any]:
         "label_run_id": marts.get("label_run_id", "main"),
         "top_n": int(marts.get("top_n", 10)),
         "spike_min_pct": float(marts.get("spike_min_pct", 0.30)),
+        "bureau_companies": list(marts.get("bureau_companies") or []),  # D-33
     }
 
 
@@ -54,6 +55,11 @@ def summary(con: duckdb.DuckDBPyConnection, params: dict[str, Any]) -> dict[str,
         "coalesce(sum(complaints) FILTER (WHERE weight IS NULL), 0), sum(complaints) "
         "FROM mart.weight_cells"
     )
+    streams = dict(
+        con.execute(
+            "SELECT stream, sum(complaints) FROM mart.weight_cells GROUP BY stream"
+        ).fetchall()
+    )
     spike = con.execute(
         "SELECT month, complaints, mom_delta, mom_pct, spike_rule FROM mart.spike_months "
         "WHERE is_spike"
@@ -68,6 +74,8 @@ def summary(con: duckdb.DuckDBPyConnection, params: dict[str, Any]) -> dict[str,
         "weight_cells_without_labels": empty,
         "complaints_full_months": int(total),
         "complaints_unallocated": int(unalloc),
+        "complaints_by_stream": {k: int(v) for k, v in streams.items()},  # D-33
+        "spike_stream": "issuer",  # D-33
         "spike": None if spike is None else {
             "month": str(spike[0]), "complaints": spike[1], "mom_delta": spike[2],
             "mom_pct": spike[3], "rule": spike[4],

@@ -20,6 +20,7 @@ PARAMS = {
     "label_run_id": "main",
     "top_n": 2,
     "spike_min_pct": 0.30,
+    "bureau_companies": ["E"],  # D-33: E is a credit bureau (separate stream)
 }
 MONTHS = [date(2025, m, 1) for m in (1, 2, 3, 4)]
 # complaints per (month, company): month 3 is the spike (+ driven by company A)
@@ -28,6 +29,7 @@ VOLUME = {
     "B": [60, 60, 70, 60],
     "C": [20, 20, 20, 20],
     "D": [10, 10, 10, 10],
+    "E": [30, 200, 30, 30],  # bureau: a bigger jump in month 2 that the issuer spike ignores
 }
 RCS = ["RC-01", "RC-02", "RC-03"]
 
@@ -97,7 +99,10 @@ def test_labels_final_reads_main_frozen_ok_only(con):
 
 def test_company_group_top_n(con):
     rows = dict(con.execute("SELECT company, company_group FROM mart.company_group").fetchall())
-    assert rows == {"A": "A", "B": "B", "C": "All other", "D": "All other"}
+    assert rows == {"A": "A", "B": "B", "C": "All other", "D": "All other",
+                    "E": "Credit bureaus"}  # fmt: skip
+    streams = dict(con.execute("SELECT company, stream FROM mart.company_group").fetchall())
+    assert streams["E"] == "bureau" and streams["A"] == "issuer"
 
 
 def test_weights_reconcile_to_staging(con):
@@ -119,9 +124,9 @@ def test_weights_reconcile_to_staging(con):
 
 def test_monthly_shares_sum_to_one(con):
     sums = con.execute(
-        "SELECT month, sum(share) FROM mart.monthly_root_cause GROUP BY month"
+        "SELECT month, stream, sum(share) FROM mart.monthly_root_cause GROUP BY ALL"
     ).fetchall()
-    assert len(sums) == 4 and all(s == pytest.approx(1.0) for _, s in sums)
+    assert len(sums) == 8 and all(s == pytest.approx(1.0) for _, _, s in sums)
 
 
 def test_company_mart_reconciles_and_index(con):
@@ -134,10 +139,10 @@ def test_company_mart_reconciles_and_index(con):
     )
     assert bad == (0,)
     peer = con.execute(
-        "SELECT month, sum(peer_share) FROM (SELECT DISTINCT month, root_cause, "
-        "peer_share FROM mart.company_root_cause) GROUP BY month"
+        "SELECT month, stream, sum(peer_share) FROM (SELECT DISTINCT month, stream, "
+        "root_cause, peer_share FROM mart.company_root_cause) GROUP BY ALL"
     ).fetchall()
-    assert all(s == pytest.approx(1.0) for _, s in peer)
+    assert len(peer) == 8 and all(s == pytest.approx(1.0) for _, _, s in peer)
 
 
 def test_outcomes_and_issue_marts(con):
@@ -146,9 +151,9 @@ def test_outcomes_and_issue_marts(con):
     lo, hi = one(con, "SELECT min(timely_pct), max(timely_pct) FROM mart.outcomes_root_cause")
     assert 0 <= lo <= hi <= 1
     sums = con.execute(
-        "SELECT issue, sum(share_of_issue) FROM mart.issue_vs_root_cause GROUP BY issue"
+        "SELECT stream, issue, sum(share_of_issue) FROM mart.issue_vs_root_cause GROUP BY ALL"
     ).fetchall()
-    assert all(s == pytest.approx(1.0) for _, s in sums)
+    assert all(s == pytest.approx(1.0) for _, _, s in sums)
 
 
 def test_spike_month_and_decomposition_sums(con):
@@ -163,6 +168,9 @@ def test_spike_month_and_decomposition_sums(con):
     top = one(con, "SELECT root_cause, company_group FROM mart.spike_decomposition "
                    "WHERE level = 'root_cause_company' AND rank_in_level = 1")  # fmt: skip
     assert top == ("RC-01", "A")
+    bureau = one(con, "SELECT count(*) FROM mart.spike_decomposition "
+                      "WHERE company_group = 'Credit bureaus'")  # fmt: skip
+    assert bureau == (0,)  # D-33: the issuer decomposition leaves the bureau stream out
 
 
 def test_spike_fallback_when_no_month_clears_floor():
@@ -178,9 +186,10 @@ def test_cell_without_labels_is_reported_unallocated():
                "WHERE company_group = 'B' AND month = DATE '2025-02-01'")  # fmt: skip
     assert w == (None, 60)
     un = one(c, "SELECT DISTINCT month_unallocated FROM mart.monthly_root_cause "
-                "WHERE month = DATE '2025-02-01'")  # fmt: skip
+                "WHERE month = DATE '2025-02-01' AND stream = 'issuer'")  # fmt: skip
     assert un == (60,)
-    s = one(c, "SELECT sum(share) FROM mart.monthly_root_cause WHERE month = DATE '2025-02-01'")
+    s = one(c, "SELECT sum(share) FROM mart.monthly_root_cause "
+               "WHERE month = DATE '2025-02-01' AND stream = 'issuer'")  # fmt: skip
     assert s[0] == pytest.approx(1.0)
 
 
@@ -219,3 +228,10 @@ def test_jaccard_near_duplicate_and_template_markers():
     assert jaccard_near_duplicate_share([]) == 0.0
     assert template_marker_share(["under 15 U.S.C. 1681i you must", "late fee"]) == 0.5
     assert template_marker_share([]) == 0.0
+
+
+def test_no_bureau_list_means_every_company_is_an_issuer():
+    c = make_db(PARAMS | {"bureau_companies": []})
+    assert one(c, "SELECT count(DISTINCT stream) FROM mart.company_group") == (1,)
+    # with E counted as an issuer its month-2 jump (+170 overall) becomes the spike
+    assert one(c, "SELECT month FROM mart.spike_months WHERE is_spike") == (date(2025, 2, 1),)

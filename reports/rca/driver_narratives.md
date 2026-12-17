@@ -1,52 +1,64 @@
-# Driver-cell narratives: RC-11 at EQUIFAX, INC., 2025-01
+# Driver-cell narratives: RC-03 at All other, 2025-01
 
-12 random narratives (seed 42) from the driver cell (PLAN §12.3).
+15 random narratives (seed 42) from the driver cell (PLAN §12.3).
 Final labels.
 
-## 11602570
+## 11594827
 
-I am asking for your help to review these accounts from companies that are inaccurately reporting late payments. After losing my job, I requested forgiveness for these late payments, and they agreed, but they are still being reported as late. Ive reached out to them without receiving any updates, so I am turning to you as a last resort.
+USAA Federal Savings Bank Illegal Compromised My Identity by Three Visa Credit Card Accounts This Is A Serious Breach of Contract with Three Unathorized Visa Credit Card Accounts Unresolved Since XX/XX/year> USAA Federal Savings Bank XXXX XXXX XXXX XXXX XXXX Texas XXXX XXXX XXXX USA Fraud and Identity Theft Investigator XXXX XXXX in UK This is A Freedom of Information Act Violation by XXXX XXXX XXXX XXXX XXXX XX/XX/year> Victim XXXX XXXX XXXX XXXX XXXX XXXX XXXX SC XXXX Investigate With Impunity Expungement Requirement in All Criminal USAA Visa Credit Card Accounts Immediately by E Mail Verification XXXX XXXX
 
-## 11847873
+## 11432247
 
-I need your help to investigate accounts from these companies that have reported late payments incorrectly. Upon reviewing my credit report, I found some accounts marked with late payments, which should not be the case. No late payment remarks should appear on these accounts.
+I am disputing the collection account with XXXX XXXX XXXX account number XXXX dated XX/XX/year>, with a balance of {$37000.00}. This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that XXXX XXXX XXXX provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
 
-## 11594808
+## 11380855
 
-I am asking for your help to review these accounts from companies that are inaccurately reporting late payments. After losing my job, I requested forgiveness for these late payments, and they agreed, but they are still being reported as late. Ive reached out to them without receiving any updates, so I am turning to you as a last resort.
+XXXXXXXX XXXX XXXX XXXX XXXX XXXXXXXX XXXX This CFPB complaint has been filed to request pursuant to FCRA 605B ( 15 U.S.C. 1681c- 2 ) that you, the XXXX credit reporting agency , block information appearing on my consumer credit report that is the result of identity theft and fraud within 4 business days of you receiving this complaint. This fraudulent, inaccurate, and false information consists of a personal credit card account opened at XXXX XXXX XXXX on XX/XX/year> under the account number ( XXXX ) .This account have resulted in several fraudulent hard inquiries and fraudulent collections appearing on my consumer FICO credit report. I've attached a list of the hard inquiries in question as well as a copy of the consumer FICO credit report maintained by you which shows the aforementioned fraudulent items. I do not recognize the aforementioned accounts, collections, or hard inquiries as reported. The aforementioned accounts, collections, and hard inquiries appearing on my consumer credit report maintained by you were not opened, made, or initiated by me. All of the aforementioned accounts, collections, and hard inquiries are the result of identity theft and fraud. I have attached a copy of FTC Identity Theft Criminal Complaint # XXXX as proof from the US Federal Trade Commission that all of the aforementioned consumer credit accounts, collections, and hard inquiries are the result of identity theft and fraud.
 
-## 11695244
+## 11555332
 
-I request your assistance in investigating accounts reported by companies that have inaccurately listed late payments. After checking my credit report, I found certain accounts showing late payment remarks, which should not be there. These accounts should reflect no late payments.
+On XX/XX/XXXX I bought a Flight Ticket on Jet Blue airlines for my cousin XXXX XXXX, XXXX XXXX and was paid with my XXXX XXXX XXXX card ending XXXX when my cousin was unable to flights on that day I try to change the flight date online on XX/XX/XXXX I was unable to completed until they force me the acceptance of a credit card from BARCLAYS BANK , but the flight was already paid from my XXXX XXXX credit card. I received this credit card that was never accepted by me, and they want to collect the money from me from a flight that was paid in full on XX/XX/XXXX telling me that this payment was save for future in Jet Blue Banking. I did not active this new credit card that I don't need or requested. I have the stamen from my XXXX XXXX to provide and an Email copy of XX/XX/XXXX when they informed me that they their credit card but my fligth was already paid.
 
-## 11767017
+## 11363506
 
-I am seeking your help to investigate accounts from companies reporting late payments inaccurately. Upon reviewing my credit report, I discovered specific accounts marked with late payments, which is incorrect. There should be no late payment records on these accounts.
+I received a notification stating that my information had been sold to a third party but I do not recall ever having an account with them and it is constantly reporting.
 
-## 11770644
+## 11433060
 
-I have tried on several occasions via CFPB, phone calls and direct disputes through Equifax to send me documentation on how they were verifying the XXXXXXXX XXXX account reported on my credit report. I specifically ask them to give me the names, phone number and person or persons theyve spoken with that verified the account. They continuously tell me that they do not have to furnish that information. This company was recently sued by CFPB for not properly investigating accounts. I am writing again to formally dispute information on my credit report. This dispute is submitted under the Fair Credit Reporting Act ( FCRA ), U.S.C. 1681, which requires credit reporting agencies to conduct a reasonable investigation of disputed items. Recent finds by the Consumer Financial Protection Bureau ( CFPB ) have brought to light significant concerns regarding Equifax failure to conduct proper investigations. Specifically, in a lawsuit filed against Equifax, the CFPB alleges that the company engaged in sham investigations, violating consumer protection laws by failing to meet its obligations under FCRA. As per 15 U.S.C. 1681i ( a ) ( 1 ) ( A ), Equifax is required to conduct a thorough and reasonable reinvestigation of disputed items within 30 days. Furthermore, under 15 U.S.C. 1681i ( a ) ( 5 ), and information found to be inaccurate, incomplete or unverifiable must be properly deleted or corrected. Failure to adhere to these requirements constitutes a violation of federal law.
+I am disputing the collection account with SELF FINANCIALLEAD BA, account number XXXX, dated XX/XX/year>, with a balance of {$540.00} This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that SELF FINANCIALLEAD BA, provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
 
-## 11858683
+## 11728584
 
-I need your help to investigate accounts from these companies that have reported late payments incorrectly. Upon reviewing my credit report, I found some accounts marked with late payments, which should not be the case. No late payment remarks should appear on these accounts.
+I opened case CFPB Case XXXX XXXX, but the response was not even close to helpful. They said " After a thorough review of your account, we can confirm that a SoFi Bank Checking and Savings Account was applied for and approved on XX/XX/XXXX. You contacted us on XX/XX/XXXX, to inquire about a SoFi Bank Debit Card you have received but did not request. For security purposes, a restriction was placed on your account so our Member Security Team could conduct a review.. On XX/XX/XXXX, the SoFi Bank Checking and Savings Account was closed and the debit card was deactivated. At the time the account was closed, there was a remaining balance of {$25.00}, and a check was mailed to the address on file.
 
-## 11450971
+## 11502007
 
-I am requesting your help to investigate such accounts from these companies that are reporting me inaccurately about the late payments. I have reviewed and checked my credit report and saw that these certain accounts have late payments which is not correct. THERE SHOULD NO LATE PAYMENT REMARKS ON THESE ACCOUNTS.
+I am disputing the collection account with XXXX XXXX XXXX XXXX XXXX, account number XXXX, dated XX/XX/year>, with a balance of {$490.00}. This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that XXXX XXXX XXXX XXXX XXXX, provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
 
-## 11421339
+## 11641024
 
-THIS IS NOT A DUPLICATE DISPUTE. XXXXXXXX XXXX IS WILLFULLY DISREGARDING MY SIMPLE REQUEST. ( The merchant transactions with dates location and times of all alleged purchases made with account before closing ) Ive attached other complaints that Ive attached to review. Everytime the company provided information that was not requested when it comes to vague claims of balance and post closure fee accumulation. Never giving detailed information of how and where was the card used with business name and amount charged to card.
+I am disputing the collection account with SANTANDER, account number XXXX XX/XX/year>, with a balance of {$490.00}. This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that SANTANDER, provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
 
-## 11346891
+## 11490358
 
-I am asking for your assistance in reviewing accounts from companies inaccurately reporting late payments. After being laid off, I requested these late payments be forgiven, which they agreed to, yet they continue to report them. Ive reached out for updates but havent received any response, making this my last option.
+I am disputing the collection account with NAVY FCU account number XXXX, dated XX/XX/year>, with a balance of {$2800.00}. This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that NAVY FCU provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
 
-## 11737589
+## 11626595
 
-I am seeking your help to investigate accounts from companies reporting late payments inaccurately. Upon reviewing my credit report, I discovered specific accounts marked with late payments, which is incorrect. There should be no late payment records on these accounts
+I am disputing the collection account with CREDIT COR account number XXXX dated XX/XX/year>, with a balance of {$490.00}. This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that CREDIT COR, provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
 
-## 11399153
+## 11579498
 
-I kindly ask for your help in investigating accounts from companies that are inaccurately reporting late payments. After being laid off, I requested forgiveness for these payments, which they agreed to, yet the late payments are still being reported. Despite contacting them, I havent received any updates, so this is my last option.
+I am disputing the collection account with LVNVFUNDG account number XXXX dated XX/XX/year>, with a balance of {$3000.00}. This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that LVNVFUNDG provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
+
+## 11387376
+
+I am disputing the collection account with ALLY CREDIT CARD/XXXX account number XXXX XX/XX/year>, with a balance of {$00.00}. This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that XXXX XXXX XXXX XXXX XXXX, provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
+
+## 11827463
+
+BMO bank : i closed personal accounts and was informed they opened a credit card in my name. I have never received nor used this card. I attempted to close this card but have no info on it. Closing this unauthorized credit line will damage my credit.
+
+## 11577358
+
+I am disputing the collection account with TDRC/XXXX account XXXX dated XX/XX/year>, with a balance of {$2700.00} This account is unverified and does not belong to me. Despite my efforts to resolve this issue by contacting both the collections agency and the original creditor, I have not received any satisfactory resolution. I request an immediate investigation into this account and demand that TDRC/XXXX provide verifiable proof of ownership and validity of this debt. I expect a swift response and the removal of this erroneous information from my credit report in accordance with the Fair Credit Reporting Act ( FCRA ). I had my identity stolen and this account must come from that.
