@@ -15,7 +15,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 POWERBI = HERE.parent
-EXPORTS = POWERBI / "exports"
+# Fixed, not derived from HERE: the model stores this path, so running the script on another
+# machine must not write that machine's home folder into the repo.
+EXPORTS_WIN = r"C:\card-cause\powerbi\exports"
 SM = HERE / "cardcause.SemanticModel" / "definition"
 RP = HERE / "cardcause.Report"
 RD = RP / "definition"
@@ -29,7 +31,11 @@ def tag(*parts: str) -> str:
 
 
 def q(name: str) -> str:
-    return name if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name) else "'" + name.replace("'", "''") + "'"
+    return (
+        name
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name)
+        else "'" + name.replace("'", "''") + "'"
+    )
 
 
 # --------------------------------------------------------------------------- semantic model
@@ -94,13 +100,27 @@ RELATIONSHIPS = [
 
 FORMATS = {
     "#,0": [
-        "Complaints", "Complaints (Full Months)", "Issuer Complaints", "Bureau Complaints",
-        "Labelled Narratives", "Complaints PM", "Complaints PY", "MoM Change",
-        "Untimely Complaints", "Spike Marker",
+        "Complaints",
+        "Complaints (Full Months)",
+        "Issuer Complaints",
+        "Bureau Complaints",
+        "Labelled Narratives",
+        "Complaints PM",
+        "Complaints PY",
+        "MoM Change",
+        "Untimely Complaints",
+        "Spike Marker",
     ],
     "0.0%": [
-        "MoM %", "YoY %", "MoM % (Latest Month)", "YoY % (Last 12 Months)", "Root Cause Share %",
-        "Peer Share %", "Top 3 Share %", "Timely Response %", "Monetary Relief %",
+        "MoM %",
+        "YoY %",
+        "MoM % (Latest Month)",
+        "YoY % (Last 12 Months)",
+        "Root Cause Share %",
+        "Peer Share %",
+        "Top 3 Share %",
+        "Timely Response %",
+        "Monetary Relief %",
     ],
     "#,0.00": ["Share Index vs Peers"],
 }
@@ -134,7 +154,7 @@ def column_tmdl(table: str, name: str, dtype: str, p: dict) -> str:
 
 
 def table_tmdl(table: str, cols: list[tuple[str, str, dict]]) -> str:
-    path = str(EXPORTS / f"{table}.parquet").replace("/", "\\")
+    path = rf"{EXPORTS_WIN}\{table}.parquet"
     out = [f"table {table}", f"\tlineageTag: {tag(table)}"]
     if table == "dim_date":
         out.append("\tdataCategory: Time")
@@ -229,7 +249,12 @@ def write_model() -> None:
     (tdir / "_Measures.tmdl").write_text(measures_tmdl(), encoding="utf-8")
     rel = []
     for ft, fc, tt, tc in RELATIONSHIPS:
-        rel += [f"relationship {tag('rel', ft, fc)}", f"\tfromColumn: {ft}.{fc}", f"\ttoColumn: {tt}.{tc}", ""]
+        rel += [
+            f"relationship {tag('rel', ft, fc)}",
+            f"\tfromColumn: {ft}.{fc}",
+            f"\ttoColumn: {tt}.{tc}",
+            "",
+        ]
     (SM / "relationships.tmdl").write_text("\n".join(rel), encoding="utf-8")
     order = list(TABLES) + ["_Measures"]
     model = (SM / "model.tmdl").read_text(encoding="utf-8")
@@ -237,7 +262,8 @@ def write_model() -> None:
     model = re.sub(r"\nref table .*", "", model).rstrip() + "\n"
     model = model.replace(
         "annotation __PBI_TimeIntelligenceEnabled = 0",
-        "annotation PBI_QueryOrder = " + json.dumps(order, separators=(",", ":"))
+        "annotation PBI_QueryOrder = "
+        + json.dumps(order, separators=(",", ":"))
         + "\n\nannotation __PBI_TimeIntelligenceEnabled = 0",
     )
     model += "\n" + "\n".join(f"ref table {q(t)}" for t in order) + "\n"
@@ -304,14 +330,24 @@ def title(text: str | None = None, measure: str | None = None) -> dict:
 
 def gradient2(input_measure: str, lo: str, hi: str) -> dict:
     return {
-        "solid": {"color": {"expr": {"FillRule": {
-            "Input": meas(input_measure),
-            "FillRule": {"linearGradient2": {
-                "min": {"color": {"Literal": {"Value": s(lo)}}},
-                "max": {"color": {"Literal": {"Value": s(hi)}}},
-                "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'asZero'"}}},
-            }},
-        }}}}
+        "solid": {
+            "color": {
+                "expr": {
+                    "FillRule": {
+                        "Input": meas(input_measure),
+                        "FillRule": {
+                            "linearGradient2": {
+                                "min": {"color": {"Literal": {"Value": s(lo)}}},
+                                "max": {"color": {"Literal": {"Value": s(hi)}}},
+                                "nullColoringStrategy": {
+                                    "strategy": {"Literal": {"Value": "'asZero'"}}
+                                },
+                            }
+                        },
+                    }
+                }
+            }
+        }
     }
 
 
@@ -320,26 +356,44 @@ def gradient3(input_measure: str) -> dict:
         return {"color": {"Literal": {"Value": s(c)}}, "value": {"Literal": {"Value": v}}}
 
     return {
-        "solid": {"color": {"expr": {"FillRule": {
-            "Input": meas(input_measure),
-            "FillRule": {"linearGradient3": {
-                "min": pt("#84B9F3", "0D"),
-                "mid": pt("#EFEFEF", "1D"),
-                "max": pt("#F5A3A3", "2D"),
-                "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'asZero'"}}},
-            }},
-        }}}}
+        "solid": {
+            "color": {
+                "expr": {
+                    "FillRule": {
+                        "Input": meas(input_measure),
+                        "FillRule": {
+                            "linearGradient3": {
+                                "min": pt("#84B9F3", "0D"),
+                                "mid": pt("#EFEFEF", "1D"),
+                                "max": pt("#F5A3A3", "2D"),
+                                "nullColoringStrategy": {
+                                    "strategy": {"Literal": {"Value": "'asZero'"}}
+                                },
+                            }
+                        },
+                    }
+                }
+            }
+        }
     }
 
 
 def basic_filter(entity: str, prop: str, values: list[str], negate: bool = False) -> dict:
-    cond = {"In": {
-        "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": prop}}],
-        "Values": [[{"Literal": {"Value": v}}] for v in values],
-    }}
+    cond = {
+        "In": {
+            "Expressions": [
+                {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": prop}}
+            ],
+            "Values": [[{"Literal": {"Value": v}}] for v in values],
+        }
+    }
     if negate:
         cond = {"Not": {"Expression": cond}}
-    return {"Version": 2, "From": [{"Name": "t", "Entity": entity, "Type": 0}], "Where": [{"Condition": cond}]}
+    return {
+        "Version": 2,
+        "From": [{"Name": "t", "Entity": entity, "Type": 0}],
+        "Where": [{"Condition": cond}],
+    }
 
 
 def cat_filter(name: str, entity: str, prop: str, values: list[str], negate: bool = False) -> dict:
@@ -356,8 +410,16 @@ class Page:
         self.pid, self.display, self.w, self.h, self.extra = pid, display, w, h, extra
         self.visuals: list[dict] = []
 
-    def add(self, name: str, vtype: str, xywh: tuple[int, int, int, int], query: dict | None = None,
-            objects: dict | None = None, vco: dict | None = None, **extra) -> None:
+    def add(
+        self,
+        name: str,
+        vtype: str,
+        xywh: tuple[int, int, int, int],
+        query: dict | None = None,
+        objects: dict | None = None,
+        vco: dict | None = None,
+        **extra,
+    ) -> None:
         i = len(self.visuals)
         x, y, w, h = xywh
         visual: dict = {"visualType": vtype}
@@ -374,7 +436,14 @@ class Page:
         v = {
             "$schema": VC_SCHEMA,
             "name": name,
-            "position": {"x": x, "y": y, "z": i * 1000, "height": h, "width": w, "tabOrder": i * 1000},
+            "position": {
+                "x": x,
+                "y": y,
+                "z": i * 1000,
+                "height": h,
+                "width": w,
+                "tabOrder": i * 1000,
+            },
             "visual": visual,
         }
         v.update(extra)
@@ -383,9 +452,14 @@ class Page:
     def write(self) -> None:
         d = RD / "pages" / self.pid
         d.mkdir(parents=True)
-        page = {"$schema": PAGE_SCHEMA, "name": self.pid, "displayName": self.display,
-                "displayOption": self.extra.pop("displayOption", "FitToPage"),
-                "height": self.h, "width": self.w}
+        page = {
+            "$schema": PAGE_SCHEMA,
+            "name": self.pid,
+            "displayName": self.display,
+            "displayOption": self.extra.pop("displayOption", "FitToPage"),
+            "height": self.h,
+            "width": self.w,
+        }
         page.update(self.extra)
         (d / "page.json").write_text(json.dumps(page, indent=2), encoding="utf-8")
         for v in self.visuals:
@@ -406,33 +480,82 @@ RCS = meas("Root Cause Share %")
 
 
 def stream_slicer(p: Page, name: str, xywh) -> None:
-    p.add(name, "slicer", xywh, qs(Values=[proj(STREAM)]), objects={
-        "data": [{"properties": {"mode": lit("'Basic'")}}],
-        "general": [{"properties": {
-            "orientation": lit("1D"),
-            "filter": {"filter": basic_filter("dim_stream", "stream_label", ["'Card issuers'"])},
-        }}],
-        "selection": [{"properties": {"singleSelect": lit("true"), "strictSingleSelect": lit("true")}}],
-        "header": [{"properties": {"show": lit("true")}}],
-    }, syncGroup={"groupName": "stream_label", "fieldChanges": True, "filterChanges": True})
+    p.add(
+        name,
+        "slicer",
+        xywh,
+        qs(Values=[proj(STREAM)]),
+        objects={
+            "data": [{"properties": {"mode": lit("'Basic'")}}],
+            "general": [
+                {
+                    "properties": {
+                        "orientation": lit("1D"),
+                        "filter": {
+                            "filter": basic_filter("dim_stream", "stream_label", ["'Card issuers'"])
+                        },
+                    }
+                }
+            ],
+            "selection": [
+                {"properties": {"singleSelect": lit("true"), "strictSingleSelect": lit("true")}}
+            ],
+            "header": [{"properties": {"show": lit("true")}}],
+        },
+        syncGroup={"groupName": "stream_label", "fieldChanges": True, "filterChanges": True},
+    )
 
 
 def month_slicer(p: Page, name: str, xywh) -> None:
-    p.add(name, "slicer", xywh, qs(Values=[proj(MONTH)]), objects={
-        "data": [{"properties": {"mode": lit("'Between'")}}],
-    }, syncGroup={"groupName": "month_start", "fieldChanges": True, "filterChanges": True})
+    p.add(
+        name,
+        "slicer",
+        xywh,
+        qs(Values=[proj(MONTH)]),
+        objects={
+            "data": [{"properties": {"mode": lit("'Between'")}}],
+        },
+        syncGroup={"groupName": "month_start", "fieldChanges": True, "filterChanges": True},
+    )
 
 
 def textbox(p: Page, name: str, xywh, text: str, size: int = 9) -> None:
-    p.add(name, "textbox", xywh, objects={"general": [{"properties": {"paragraphs": [
-        {"textRuns": [{"value": text, "textStyle": {"fontSize": f"{size}pt", "color": "#666666"}}]}
-    ]}}]})
+    p.add(
+        name,
+        "textbox",
+        xywh,
+        objects={
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": text,
+                                        "textStyle": {"fontSize": f"{size}pt", "color": "#666666"},
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+    )
 
 
 def matrix_objects(gradient: dict, measure_field: dict, size: int | None = None) -> dict:
     o = {
-        "subTotals": [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}],
-        "values": [{"properties": {"backColor": gradient}, "selector": {**ALL, "metadata": ref(measure_field)}}],
+        "subTotals": [
+            {"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}
+        ],
+        "values": [
+            {
+                "properties": {"backColor": gradient},
+                "selector": {**ALL, "metadata": ref(measure_field)},
+            }
+        ],
     }
     if size:
         fs = {"fontSize": lit(f"{size}D")}
@@ -446,156 +569,342 @@ def matrix_objects(gradient: dict, measure_field: dict, size: int | None = None)
 def build_pages() -> list[Page]:
     p1 = Page("p1_executive_summary", "Executive summary", 1280, 720)
     # Headline is 76 high, not 64: two lines of 16 pt do not fit in 64 (WINDOWS_NOTES).
-    p1.add("p1_headline", "card", (20, 16, 1240, 76), qs(Values=[proj(meas("Headline"))]), objects={
-        "labels": [{"properties": {"fontSize": lit("16D"), "preserveWhitespace": lit("false")}}],
-        "wordWrap": [{"properties": {"show": lit("true")}}],
-        "categoryLabels": [{"properties": {"show": lit("false")}}],
-    }, vco={"padding": [{"properties": {"top": lit("4D"), "bottom": lit("4D")}}]})
+    p1.add(
+        "p1_headline",
+        "card",
+        (20, 16, 1240, 76),
+        qs(Values=[proj(meas("Headline"))]),
+        objects={
+            "labels": [
+                {"properties": {"fontSize": lit("16D"), "preserveWhitespace": lit("false")}}
+            ],
+            "wordWrap": [{"properties": {"show": lit("true")}}],
+            "categoryLabels": [{"properties": {"show": lit("false")}}],
+        },
+        vco={"padding": [{"properties": {"top": lit("4D"), "bottom": lit("4D")}}]},
+    )
     stream_slicer(p1, "p1_slicer_stream", (20, 104, 280, 60))
     month_slicer(p1, "p1_slicer_month", (316, 104, 420, 60))
-    p1.add("p1_slicer_peer", "slicer", (752, 104, 508, 60), qs(Values=[proj(col("dim_company", "peer_group"))]),
-           objects={"data": [{"properties": {"mode": lit("'Basic'")}}],
-                    "general": [{"properties": {"orientation": lit("1D")}}]},
-           filterConfig={"filters": [cat_filter("f_peer_no_bureau", "dim_company", "peer_group",
-                                                ["'Credit bureaus'"], negate=True)]})
-    for i, m in enumerate(["Complaints", "MoM % (Latest Month)", "YoY % (Last 12 Months)", "Timely Response %"]):
-        p1.add(f"p1_card_{i + 1}", "card", (20 + i * 314, 176, 298, 92), qs(Values=[proj(meas(m))]),
-               objects={"labels": [{"properties": {"labelDisplayUnits": lit("1D")}}]})
+    p1.add(
+        "p1_slicer_peer",
+        "slicer",
+        (752, 104, 508, 60),
+        qs(Values=[proj(col("dim_company", "peer_group"))]),
+        objects={
+            "data": [{"properties": {"mode": lit("'Basic'")}}],
+            "general": [{"properties": {"orientation": lit("1D")}}],
+        },
+        filterConfig={
+            "filters": [
+                cat_filter(
+                    "f_peer_no_bureau",
+                    "dim_company",
+                    "peer_group",
+                    ["'Credit bureaus'"],
+                    negate=True,
+                )
+            ]
+        },
+    )
+    for i, m in enumerate(
+        ["Complaints", "MoM % (Latest Month)", "YoY % (Last 12 Months)", "Timely Response %"]
+    ):
+        p1.add(
+            f"p1_card_{i + 1}",
+            "card",
+            (20 + i * 314, 176, 298, 92),
+            qs(Values=[proj(meas(m))]),
+            objects={"labels": [{"properties": {"labelDisplayUnits": lit("1D")}}]},
+        )
     iss, bur, spk = meas("Issuer Complaints"), meas("Bureau Complaints"), meas("Spike Marker")
-    p1.add("p1_trend", "lineChart", (20, 280, 730, 378),
-           qs(Category=[proj(MONTH)], Y=[proj(iss, "Card issuers"), proj(bur, "Credit bureaus"),
-                                         proj(spk, "Spike month")]),
-           objects={
-               "categoryAxis": [{"properties": {"axisType": lit("'Continuous'"), "showAxisTitle": lit("false")}}],
-               "valueAxis": [{"properties": {"showAxisTitle": lit("false")}}],
-               "legend": [{"properties": {"show": lit("true"), "position": lit("'Top'")}}],
-               "dataPoint": [
-                   {"properties": {"fill": color("#257DE0")}, "selector": series(iss)},
-                   {"properties": {"fill": color("#A6A6A6")}, "selector": series(bur)},
-                   {"properties": {"fill": color("#F47230")}, "selector": series(spk)},
-               ],
-               "markers": [
-                   {"properties": {"show": lit("true")}},
-                   {"properties": {"show": lit("false")}, "selector": series(iss)},
-                   {"properties": {"show": lit("false")}, "selector": series(bur)},
-                   {"properties": {"show": lit("true"), "markerSize": lit("9D")}, "selector": series(spk)},
-               ],
-               "lineStyles": [
-                   {"properties": {"lineChartType": lit("'linear'")}},
-                   {"properties": {"showMarker": lit("true"), "markerSize": lit("9D")}, "selector": series(spk)},
-               ],
-               "labels": [
-                   {"properties": {"show": lit("true")}},
-                   {"properties": {"showSeries": lit("false")}, "selector": series(iss)},
-                   {"properties": {"showSeries": lit("false")}, "selector": series(bur)},
-                   {"properties": {"showSeries": lit("true")}, "selector": series(spk)},
-               ],
-           },
-           vco=title(measure="Spike Note"))
-    p1.add("p1_mix", "clusteredBarChart", (766, 280, 494, 378),
-           {**qs(Category=[proj(SHORT)], Y=[proj(RCS)]),
-            "sortDefinition": {"sort": [{"field": RCS, "direction": "Descending"}], "isDefaultSort": False}},
-           objects={
-               "categoryAxis": [{"properties": {"showAxisTitle": lit("false")}}],
-               "valueAxis": [{"properties": {"show": lit("false")}}],
-               "labels": [{"properties": {"show": lit("true")}}],
-               "dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": {"Aggregation": {
-                   "Expression": col("dim_root_cause", "colour"), "Function": 3}}}}}}, "selector": ALL}],
-           },
-           vco=title(measure="Title Mix"))
-    textbox(p1, "p1_footnote", (20, 668, 1240, 40),
-            "Volumes are exact counts of CFPB credit-card complaints. Root-cause shares and response "
-            "rates are estimates from a labelled sample of narratives. Complaints are unverified, and "
-            "some are repeated template letters. The three credit bureaus are shown separately because "
-            "they don't issue cards.")
+    p1.add(
+        "p1_trend",
+        "lineChart",
+        (20, 280, 730, 378),
+        qs(
+            Category=[proj(MONTH)],
+            Y=[proj(iss, "Card issuers"), proj(bur, "Credit bureaus"), proj(spk, "Spike month")],
+        ),
+        objects={
+            "categoryAxis": [
+                {"properties": {"axisType": lit("'Continuous'"), "showAxisTitle": lit("false")}}
+            ],
+            "valueAxis": [{"properties": {"showAxisTitle": lit("false")}}],
+            "legend": [{"properties": {"show": lit("true"), "position": lit("'Top'")}}],
+            "dataPoint": [
+                {"properties": {"fill": color("#257DE0")}, "selector": series(iss)},
+                {"properties": {"fill": color("#A6A6A6")}, "selector": series(bur)},
+                {"properties": {"fill": color("#F47230")}, "selector": series(spk)},
+            ],
+            "markers": [
+                {"properties": {"show": lit("true")}},
+                {"properties": {"show": lit("false")}, "selector": series(iss)},
+                {"properties": {"show": lit("false")}, "selector": series(bur)},
+                {
+                    "properties": {"show": lit("true"), "markerSize": lit("9D")},
+                    "selector": series(spk),
+                },
+            ],
+            "lineStyles": [
+                {"properties": {"lineChartType": lit("'linear'")}},
+                {
+                    "properties": {"showMarker": lit("true"), "markerSize": lit("9D")},
+                    "selector": series(spk),
+                },
+            ],
+            "labels": [
+                {"properties": {"show": lit("true")}},
+                {"properties": {"showSeries": lit("false")}, "selector": series(iss)},
+                {"properties": {"showSeries": lit("false")}, "selector": series(bur)},
+                {"properties": {"showSeries": lit("true")}, "selector": series(spk)},
+            ],
+        },
+        vco=title(measure="Spike Note"),
+    )
+    p1.add(
+        "p1_mix",
+        "clusteredBarChart",
+        (766, 280, 494, 378),
+        {
+            **qs(Category=[proj(SHORT)], Y=[proj(RCS)]),
+            "sortDefinition": {
+                "sort": [{"field": RCS, "direction": "Descending"}],
+                "isDefaultSort": False,
+            },
+        },
+        objects={
+            "categoryAxis": [{"properties": {"showAxisTitle": lit("false")}}],
+            "valueAxis": [{"properties": {"show": lit("false")}}],
+            "labels": [{"properties": {"show": lit("true")}}],
+            "dataPoint": [
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Aggregation": {
+                                            "Expression": col("dim_root_cause", "colour"),
+                                            "Function": 3,
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": ALL,
+                }
+            ],
+        },
+        vco=title(measure="Title Mix"),
+    )
+    textbox(
+        p1,
+        "p1_footnote",
+        (20, 668, 1240, 40),
+        "Volumes are exact counts of CFPB credit-card complaints. Root-cause shares and response "
+        "rates are estimates from a labelled sample of narratives. Complaints are unverified, and "
+        "some are repeated template letters. The three credit bureaus are shown separately because "
+        "they don't issue cards.",
+    )
 
-    p2 = Page("p2_root_cause_drilldown", "Root-cause drilldown", 1280, 1080, displayOption="FitToWidth")
+    p2 = Page(
+        "p2_root_cause_drilldown", "Root-cause drilldown", 1280, 1080, displayOption="FitToWidth"
+    )
     stream_slicer(p2, "p2_slicer_stream", (20, 16, 280, 60))
     month_slicer(p2, "p2_slicer_month", (316, 16, 420, 60))
-    p2.add("p2_matrix_month", "pivotTable", (20, 88, 1240, 270),
-           qs(Rows=[proj(SHORT)], Columns=[proj(col("dim_date", "year_month"))], Values=[proj(RCS)]),
-           objects=matrix_objects(gradient2("Root Cause Share %", "#F2F7FE", "#519CED"), RCS, size=8),
-           vco=title(measure="Title Growth"))
+    p2.add(
+        "p2_matrix_month",
+        "pivotTable",
+        (20, 88, 1240, 270),
+        qs(Rows=[proj(SHORT)], Columns=[proj(col("dim_date", "year_month"))], Values=[proj(RCS)]),
+        objects=matrix_objects(gradient2("Root Cause Share %", "#F2F7FE", "#519CED"), RCS, size=8),
+        vco=title(measure="Title Growth"),
+    )
     cmp = meas("Complaints")
-    p2.add("p2_small_multiples", "lineChart", (20, 370, 610, 330),
-           qs(Category=[proj(MONTH)], Y=[proj(cmp)], Rows=[proj(SHORT)]),
-           objects={
-               "lineStyles": [{"properties": {"lineChartType": lit("'linear'")}}],
-               "smallMultiplesLayout": [{"properties": {"rowCount": lit("2L"), "columnCount": lit("5L")}}],
-               "dataPoint": [{"properties": {"fill": color("#257DE0")}, "selector": series(cmp)}],
-               "categoryAxis": [{"properties": {"showAxisTitle": lit("false")}}],
-               "valueAxis": [{"properties": {"showAxisTitle": lit("false")}}],
-           },
-           vco=title("Monthly complaints by root cause"))
+    p2.add(
+        "p2_small_multiples",
+        "lineChart",
+        (20, 370, 610, 330),
+        qs(Category=[proj(MONTH)], Y=[proj(cmp)], Rows=[proj(SHORT)]),
+        objects={
+            "lineStyles": [{"properties": {"lineChartType": lit("'linear'")}}],
+            "smallMultiplesLayout": [
+                {"properties": {"rowCount": lit("2L"), "columnCount": lit("5L")}}
+            ],
+            "dataPoint": [{"properties": {"fill": color("#257DE0")}, "selector": series(cmp)}],
+            "categoryAxis": [{"properties": {"showAxisTitle": lit("false")}}],
+            "valueAxis": [{"properties": {"showAxisTitle": lit("false")}}],
+        },
+        vco=title("Monthly complaints by root cause"),
+    )
     unt = meas("Untimely Complaints")
-    p2.add("p2_outcomes", "tableEx", (646, 370, 614, 330),
-           {**qs(Values=[proj(SHORT), proj(cmp), proj(meas("Timely Response %")), proj(unt),
-                         proj(meas("Monetary Relief %")), proj(meas("Labelled Narratives"))]),
-            "sortDefinition": {"sort": [{"field": unt, "direction": "Descending"}], "isDefaultSort": False}},
-           vco=title(measure="Title Outcomes"))
-    p2.add("p2_heatmap_issue", "pivotTable", (20, 712, 1240, 310),
-           qs(Rows=[proj(col("fact_complaint", "issue"))], Columns=[proj(SHORT)], Values=[proj(RCS)]),
-           objects=matrix_objects(gradient2("Root Cause Share %", "#F2F7FE", "#519CED"), RCS),
-           vco=title("What each CFPB issue hides: root-cause share within the issue"))
-    textbox(p2, "p2_note", (20, 1032, 1240, 32),
-            "Estimates from labelled narratives. Cells with few labelled narratives are noisy.")
+    p2.add(
+        "p2_outcomes",
+        "tableEx",
+        (646, 370, 614, 330),
+        {
+            **qs(
+                Values=[
+                    proj(SHORT),
+                    proj(cmp),
+                    proj(meas("Timely Response %")),
+                    proj(unt),
+                    proj(meas("Monetary Relief %")),
+                    proj(meas("Labelled Narratives")),
+                ]
+            ),
+            "sortDefinition": {
+                "sort": [{"field": unt, "direction": "Descending"}],
+                "isDefaultSort": False,
+            },
+        },
+        vco=title(measure="Title Outcomes"),
+    )
+    p2.add(
+        "p2_heatmap_issue",
+        "pivotTable",
+        (20, 712, 1240, 310),
+        qs(Rows=[proj(col("fact_complaint", "issue"))], Columns=[proj(SHORT)], Values=[proj(RCS)]),
+        objects=matrix_objects(gradient2("Root Cause Share %", "#F2F7FE", "#519CED"), RCS),
+        vco=title("What each CFPB issue hides: root-cause share within the issue"),
+    )
+    textbox(
+        p2,
+        "p2_note",
+        (20, 1032, 1240, 32),
+        "Estimates from labelled narratives. Cells with few labelled narratives are noisy.",
+    )
 
     dt_rc, dt_co = col("dim_root_cause", "short_label"), col("dim_company", "company_short")
     p4 = Page(
-        "p4_sample_complaints", "Sample complaints", 1280, 720,
+        "p4_sample_complaints",
+        "Sample complaints",
+        1280,
+        720,
         visibility="HiddenInViewMode",
-        pageBinding={"name": "dt_sample_complaints", "type": "Drillthrough", "referenceScope": "Default",
-                     "parameters": [
-                         {"name": "dtp_root_cause", "boundFilter": "dt_root_cause", "fieldExpr": dt_rc},
-                         {"name": "dtp_company", "boundFilter": "dt_company", "fieldExpr": dt_co},
-                     ]},
-        filterConfig={"filters": [
-            {"name": "dt_root_cause", "field": dt_rc, "type": "Categorical", "howCreated": "Drillthrough"},
-            {"name": "dt_company", "field": dt_co, "type": "Categorical", "howCreated": "Drillthrough"},
-            cat_filter("f_evidence_found", "fact_complaint", "evidence_found", ["true"]),
-        ]},
+        pageBinding={
+            "name": "dt_sample_complaints",
+            "type": "Drillthrough",
+            "referenceScope": "Default",
+            "parameters": [
+                {"name": "dtp_root_cause", "boundFilter": "dt_root_cause", "fieldExpr": dt_rc},
+                {"name": "dtp_company", "boundFilter": "dt_company", "fieldExpr": dt_co},
+            ],
+        },
+        filterConfig={
+            "filters": [
+                {
+                    "name": "dt_root_cause",
+                    "field": dt_rc,
+                    "type": "Categorical",
+                    "howCreated": "Drillthrough",
+                },
+                {
+                    "name": "dt_company",
+                    "field": dt_co,
+                    "type": "Categorical",
+                    "howCreated": "Drillthrough",
+                },
+                cat_filter("f_evidence_found", "fact_complaint", "evidence_found", ["true"]),
+            ]
+        },
     )
-    p4.add("p4_back", "actionButton", (20, 20, 40, 40), objects={
-        "icon": [{"properties": {"shapeType": lit("'back'")}, "selector": {"id": "default"}}],
-    }, vco={"visualLink": [{"properties": {"show": lit("true"), "type": lit("'Back'")}}]},
-        howCreated="InsertVisualButton")
-    p4.add("p4_table", "tableEx", (20, 88, 1240, 600),
-           qs(Values=[proj(col("fact_complaint", "complaint_id")), proj(col("dim_date", "date")),
-                      proj(col("fact_complaint", "company_name")), proj(col("fact_complaint", "issue")),
-                      proj(col("fact_complaint", "evidence_span"))]),
-           objects={
-               "values": [{"properties": {"wordWrap": lit("true")}}],
-               "columnWidth": [{"properties": {"value": lit("560D")},
-                                "selector": {"metadata": "fact_complaint.evidence_span"}}],
-           },
-           vco=title("Sample complaints with the quote behind each label"))
+    p4.add(
+        "p4_back",
+        "actionButton",
+        (20, 20, 40, 40),
+        objects={
+            "icon": [{"properties": {"shapeType": lit("'back'")}, "selector": {"id": "default"}}],
+        },
+        vco={"visualLink": [{"properties": {"show": lit("true"), "type": lit("'Back'")}}]},
+        howCreated="InsertVisualButton",
+    )
+    p4.add(
+        "p4_table",
+        "tableEx",
+        (20, 88, 1240, 600),
+        qs(
+            Values=[
+                proj(col("fact_complaint", "complaint_id")),
+                proj(col("dim_date", "date")),
+                proj(col("fact_complaint", "company_name")),
+                proj(col("fact_complaint", "issue")),
+                proj(col("fact_complaint", "evidence_span")),
+            ]
+        ),
+        objects={
+            "values": [{"properties": {"wordWrap": lit("true")}}],
+            "columnWidth": [
+                {
+                    "properties": {"value": lit("560D")},
+                    "selector": {"metadata": "fact_complaint.evidence_span"},
+                }
+            ],
+        },
+        vco=title("Sample complaints with the quote behind each label"),
+    )
 
-    p3 = Page("p3_company_benchmark", "Company benchmark", 1280, 720,
-              filterConfig={"filters": [cat_filter("f_issuer_only", "dim_stream", "stream", ["'issuer'"])]})
-    p3.add("p3_slicer_company", "slicer", (20, 16, 280, 60), qs(Values=[proj(dt_co)]),
-           objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}]},
-           filterConfig={"filters": [cat_filter("f_company_no_bureau", "dim_company", "company_short",
-                                                ["'Credit bureaus'"], negate=True)]})
+    p3 = Page(
+        "p3_company_benchmark",
+        "Company benchmark",
+        1280,
+        720,
+        filterConfig={
+            "filters": [cat_filter("f_issuer_only", "dim_stream", "stream", ["'issuer'"])]
+        },
+    )
+    p3.add(
+        "p3_slicer_company",
+        "slicer",
+        (20, 16, 280, 60),
+        qs(Values=[proj(dt_co)]),
+        objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}]},
+        filterConfig={
+            "filters": [
+                cat_filter(
+                    "f_company_no_bureau",
+                    "dim_company",
+                    "company_short",
+                    ["'Credit bureaus'"],
+                    negate=True,
+                )
+            ]
+        },
+    )
     month_slicer(p3, "p3_slicer_month", (316, 16, 420, 60))
-    p3.add("p3_matrix_benchmark", "pivotTable", (20, 88, 1240, 330),
-           qs(Rows=[proj(dt_co)], Columns=[proj(SHORT)], Values=[proj(RCS)]),
-           objects=matrix_objects(gradient3("Share Index vs Peers"), RCS),
-           vco=title(measure="Title Benchmark"))
-    p3.add("p3_scatter", "scatterChart", (20, 430, 760, 270),
-           qs(Category=[proj(dt_co)], X=[proj(cmp)], Y=[proj(meas("Timely Response %"))]),
-           objects={
-               "categoryLabels": [{"properties": {"show": lit("true")}}],
-               "legend": [{"properties": {"show": lit("false")}}],
-               "dataPoint": [{"properties": {"fill": color("#257DE0")}}],
-               "markers": [{"properties": {"markerSize": lit("8D")}}],
-               "bubbles": [{"properties": {"bubbleSize": lit("8D"), "markerSize": lit("8D")}}],
-           },
-           vco=title("Complaint volume and timely response by issuer"))
-    textbox(p3, "p3_note", (796, 430, 464, 270),
-            "How to read this: each cell is the share of a company's complaints with that root cause. "
-            "Red means above the share for all issuers together, blue means below. More complaints "
-            "doesn't mean worse service: the data has no customer or account counts, so larger issuers "
-            "get more complaints. \"All other issuers\" pools every issuer outside the top ten.", size=10)
+    p3.add(
+        "p3_matrix_benchmark",
+        "pivotTable",
+        (20, 88, 1240, 330),
+        qs(Rows=[proj(dt_co)], Columns=[proj(SHORT)], Values=[proj(RCS)]),
+        objects=matrix_objects(gradient3("Share Index vs Peers"), RCS),
+        vco=title(measure="Title Benchmark"),
+    )
+    p3.add(
+        "p3_scatter",
+        "scatterChart",
+        (20, 430, 760, 270),
+        qs(Category=[proj(dt_co)], X=[proj(cmp)], Y=[proj(meas("Timely Response %"))]),
+        objects={
+            "categoryLabels": [{"properties": {"show": lit("true")}}],
+            "legend": [{"properties": {"show": lit("false")}}],
+            "dataPoint": [{"properties": {"fill": color("#257DE0")}}],
+            "markers": [{"properties": {"markerSize": lit("8D")}}],
+            "bubbles": [{"properties": {"bubbleSize": lit("8D"), "markerSize": lit("8D")}}],
+        },
+        vco=title("Complaint volume and timely response by issuer"),
+    )
+    textbox(
+        p3,
+        "p3_note",
+        (796, 430, 464, 270),
+        "How to read this: each cell is the share of a company's complaints with that root cause. "
+        "Red means above the share for all issuers together, blue means below. More complaints "
+        "doesn't mean worse service: the data has no customer or account counts, so larger issuers "
+        'get more complaints. "All other issuers" pools every issuer outside the top ten.',
+        size=10,
+    )
     return [p1, p2, p3, p4]
 
 
@@ -607,11 +916,17 @@ def write_report() -> None:
     pages = build_pages()
     for p in pages:
         p.write()
-    (pages_dir / "pages.json").write_text(json.dumps({
-        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
-        "pageOrder": [p.pid for p in pages],
-        "activePageName": pages[0].pid,
-    }, indent=2), encoding="utf-8")
+    (pages_dir / "pages.json").write_text(
+        json.dumps(
+            {
+                "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+                "pageOrder": [p.pid for p in pages],
+                "activePageName": pages[0].pid,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
     # Custom theme (BUILD_GUIDE step 2.3)
     reg = RP / "StaticResources" / "RegisteredResources"
@@ -625,11 +940,15 @@ def write_report() -> None:
         "reportVersionAtImport": base["reportVersionAtImport"],
         "type": "RegisteredResources",
     }
-    rj["resourcePackages"] = [r for r in rj["resourcePackages"] if r["type"] != "RegisteredResources"] + [{
-        "name": "RegisteredResources",
-        "type": "RegisteredResources",
-        "items": [{"name": "CardCause.json", "path": "CardCause.json", "type": "CustomTheme"}],
-    }]
+    rj["resourcePackages"] = [
+        r for r in rj["resourcePackages"] if r["type"] != "RegisteredResources"
+    ] + [
+        {
+            "name": "RegisteredResources",
+            "type": "RegisteredResources",
+            "items": [{"name": "CardCause.json", "path": "CardCause.json", "type": "CustomTheme"}],
+        }
+    ]
     rj_path.write_text(json.dumps(rj, indent=2), encoding="utf-8")
 
 

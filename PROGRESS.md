@@ -1,6 +1,26 @@
-NEXT SESSION: ⚠ SWITCH TO WINDOWS (Day 5 part B: build the .pbix with powerbi/BUILD_GUIDE.md)
+NEXT SESSION: Fedora (Day 6 part A: final export check, memo). Heads-up: Day 6 part B then needs a ⚠ SWITCH TO WINDOWS.
 
 # PROGRESS.md
+
+## Session 10 — back on Fedora, WINDOWS_NOTES fixes (2026-12-17, Fedora)
+
+**Done**
+- `git pull` (9f99dc4, 119ac36). Read powerbi/WINDOWS_NOTES.md: all 5 reconciliation numbers match; headline is a measure and changes with the stream slicer.
+- Checked here: report pages inside the .pbix equal the committed PBIP; `build_pbip.py` regenerates the committed model (29 measures), apart from Desktop's reordering and blank lines.
+- BUILD_GUIDE: folder `C:\card-cause`, headline card 76 high and the positions below it, subtitle / straight-line note, PBIP shortcut.
+- `build_pbip.py`: data path is now fixed to `C:\card-cause\powerbi\exports`. It was derived from the script's location, so a run on Fedora would have written the home folder into the model. Formatted; `make lint` / `make format` now cover powerbi/pbip.
+
+**Waiting on Minhaj:** GATE 5 sign-off (confirm the three pages render); D-15 (memo format).
+
+**To check at the next Windows session:** Desktop dropped some marker settings on save (page 1 spike marker, page 3 scatter size), so check that the orange Jan 2025 marker shows. The hidden drill-through page was saved with the test filter "Service / records failure"; clear it.
+
+**Next (Fedora):** Day 6 part A.
+
+**Files touched:** PROGRESS.md, Makefile, powerbi/BUILD_GUIDE.md, powerbi/pbip/build_pbip.py.
+
+## Session 9 — Day 5 part B: Power BI build (2026-12-17, Windows)
+
+- Report built as a PBIP project, saved as powerbi/cardcause.pbix, reconciled. Details: powerbi/WINDOWS_NOTES.md.
 
 ## Session 8 — Day 5 part A: Power BI handoff (2026-12-17, Fedora)
 

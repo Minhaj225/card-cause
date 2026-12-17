@@ -97,11 +97,11 @@ test:
 	$(UV) pytest
 
 lint:
-	$(UV) ruff check src tests
-	$(UV) ruff format --check src tests
+	$(UV) ruff check src tests powerbi/pbip
+	$(UV) ruff format --check src tests powerbi/pbip
 
 format:
-	$(UV) ruff format src tests
-	$(UV) ruff check --fix src tests
+	$(UV) ruff format src tests powerbi/pbip
+	$(UV) ruff check --fix src tests powerbi/pbip
 
 all: download ingest profile test

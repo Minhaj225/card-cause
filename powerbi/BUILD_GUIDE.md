@@ -3,19 +3,23 @@
 Follow the steps in order. Menu names can shift a little between monthly Power BI Desktop releases.
 If one has moved, note it in `WINDOWS_NOTES.md` and carry on. You don't need to sign in to Power BI.
 
+**Shortcut:** `powerbi/pbip/cardcause.pbip` is this report already built by `pbip/build_pbip.py`. Clone
+to `C:\card-cause`, open it, **Refresh**, and save as `powerbi\cardcause.pbix`. Follow the steps below
+to build it by hand instead.
+
 **You need:** Power BI Desktop (Microsoft Store), Git for Windows, about 1 GB free.
 
 ## 1. Get the files
 
 1. Open **Git Bash** and run:
    ```
-   git clone https://github.com/Minhaj225/card-cause.git /c/cardcause
+   git clone https://github.com/Minhaj225/card-cause.git /c/card-cause
    ```
    A browser window asks you to sign in to GitHub. If the folder is already there:
-   `cd /c/cardcause && git pull`.
-2. Use exactly `C:\cardcause`. The .pbix stores the full path of its data files, and the repo goes
+   `cd /c/card-cause && git pull`.
+2. Use exactly `C:\card-cause`. The .pbix stores the full path of its data files, and the repo goes
    public later, so a folder under `C:\Users\<your name>` would show your Windows user name.
-3. Check that `C:\cardcause\powerbi\exports` has five `.parquet` files.
+3. Check that `C:\card-cause\powerbi\exports` has five `.parquet` files.
 
 ## 2. New report: options and theme
 
@@ -23,13 +27,13 @@ If one has moved, note it in `WINDOWS_NOTES.md` and carry on. You don't need to 
 2. **File → Options and settings → Options → Current file → Data Load**:
    - under *Relationships*, untick **Autodetect new relationships after data is loaded**;
    - under *Time intelligence*, untick **Auto date/time**. Then **OK**.
-3. **View → Themes** (small arrow) **→ Browse for themes** → `C:\cardcause\powerbi\theme.json`.
-4. **File → Save as** → `C:\cardcause\powerbi\cardcause.pbix`.
+3. **View → Themes** (small arrow) **→ Browse for themes** → `C:\card-cause\powerbi\theme.json`.
+4. **File → Save as** → `C:\card-cause\powerbi\cardcause.pbix`.
 
 ## 3. Load the data and build the model
 
 1. **Home → Get data → More… → Parquet → Connect**. In the URL box type
-   `C:\cardcause\powerbi\exports\dim_date.parquet` → **OK** → **Load**.
+   `C:\card-cause\powerbi\exports\dim_date.parquet` → **OK** → **Load**.
 2. Repeat for `dim_stream.parquet`, `dim_company.parquet`, `dim_root_cause.parquet` and
    `fact_complaint.parquet`. Each table must have the same name as its file, without `.parquet`. If
    one is called something else (such as "Query1"), rename it in the Data pane.
@@ -66,7 +70,7 @@ If one has moved, note it in `WINDOWS_NOTES.md` and carry on. You don't need to 
 
 1. **Home → Enter data** → name the table `_Measures` → **Load**. (The one empty column is fine.)
 2. Open **DAX query view** (left edge) → new query tab → delete any text in it.
-3. Open `C:\cardcause\powerbi\measures.dax` in Notepad, **Ctrl+A**, **Ctrl+C**, and paste it in.
+3. Open `C:\card-cause\powerbi\measures.dax` in Notepad, **Ctrl+A**, **Ctrl+C**, and paste it in.
 4. Press **Run**. The result grid shows the headline sentence. If you see an error, copy its text into
    `WINDOWS_NOTES.md`: these measures could not be run on Fedora, so this is their first real test.
 5. Click **Update model with changes** above the query → confirm. All measures appear under
@@ -102,23 +106,28 @@ check the four relationships and the date table first. Don't change a measure to
 Set each visual's size and position in **Format → General → Properties**. The canvas is 1280 × 720.
 Rename the page `Executive summary`.
 
+The Fluent2 default theme adds an automatic subtitle ("X by Y") to every chart and draws smooth
+lines. On every chart in steps 7 to 9, turn off *General → Title → Subtitle* and set the line type to
+**Straight**.
+
 | # | Visual | Fields | X, Y, W, H |
 |---|---|---|---|
-| 1 | Card | `Headline` | 20, 16, 1240, 64 |
-| 2 | Slicer (stream) | `dim_stream[stream_label]` | 20, 92, 280, 60 |
-| 3 | Slicer (months) | `dim_date[month_start]` | 316, 92, 420, 60 |
-| 4 | Slicer (peer group) | `dim_company[peer_group]` | 752, 92, 508, 60 |
-| 5 | Card | `Complaints` | 20, 164, 298, 92 |
-| 6 | Card | `MoM % (Latest Month)` | 334, 164, 298, 92 |
-| 7 | Card | `YoY % (Last 12 Months)` | 648, 164, 298, 92 |
-| 8 | Card | `Timely Response %` | 962, 164, 298, 92 |
-| 9 | Line chart | X `dim_date[month_start]`; Y `Issuer Complaints`, `Bureau Complaints`, `Spike Marker` | 20, 268, 730, 390 |
-| 10 | Clustered bar chart | Y `dim_root_cause[short_label]`; X `Root Cause Share %` | 766, 268, 494, 390 |
+| 1 | Card | `Headline` | 20, 16, 1240, 76 |
+| 2 | Slicer (stream) | `dim_stream[stream_label]` | 20, 104, 280, 60 |
+| 3 | Slicer (months) | `dim_date[month_start]` | 316, 104, 420, 60 |
+| 4 | Slicer (peer group) | `dim_company[peer_group]` | 752, 104, 508, 60 |
+| 5 | Card | `Complaints` | 20, 176, 298, 92 |
+| 6 | Card | `MoM % (Latest Month)` | 334, 176, 298, 92 |
+| 7 | Card | `YoY % (Last 12 Months)` | 648, 176, 298, 92 |
+| 8 | Card | `Timely Response %` | 962, 176, 298, 92 |
+| 9 | Line chart | X `dim_date[month_start]`; Y `Issuer Complaints`, `Bureau Complaints`, `Spike Marker` | 20, 280, 730, 378 |
+| 10 | Clustered bar chart | Y `dim_root_cause[short_label]`; X `Root Cause Share %` | 766, 280, 494, 378 |
 | 11 | Text box | Footnote, below | 20, 668, 1240, 40 |
 
 Settings:
 
-1. **Headline card:** callout value 16 pt, text wrap on, category label off.
+1. **Headline card:** callout value 16 pt, text wrap on, category label off; padding top and
+   bottom 4, *Source spacing* off. A smaller card cuts off the second line of the headline.
 2. **Stream slicer:** *Slicer settings → Options → Style* **Tile**; *Selection* → **Single select** on.
    Click **Card issuers**. The report opens with whatever is selected when you save, so this is the
    default view.
@@ -223,7 +232,7 @@ Settings:
    and press **Ctrl+S**.
 3. Commit and push from Git Bash:
    ```
-   cd /c/cardcause
+   cd /c/card-cause
    git add powerbi/cardcause.pbix powerbi/WINDOWS_NOTES.md
    git commit -m "Day 5B: Power BI report built; reconciliation notes"
    git push
