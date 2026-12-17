@@ -2,6 +2,23 @@ NEXT SESSION: Fedora
 
 # PROGRESS.md
 
+## Session 7 — Day 3 finished (GATE 3) + Day 4 spike RCA on final labels (2026-12-17, Fedora)
+
+**Done**
+- Start (05:21 UTC): 19 flash-lite requests in the 24 h guard → 481 of RPD 500 free; core.labels main/v2 13,903 ok (69.5% of 20,000; 18.2% of 76,431). `make estimate-quota`: 6,097 rows, 153 requests, ~2.84 M tokens, 1 day. Minhaj: "yes".
+- `make classify-daily` 05:22–07:59 UTC: **ended on `target`** after 6 service stops (all 503 bursts; labelling_runs.jsonl). **+6,160 ok rows → 20,063 ok, 0 other statuses** (63 over the target: the single-item retries of 40 schema_error + 23 missing_in_batch rows ran after the target was hit). Requests today 276: 223 ok, 53 Transient; 3,106,277 tokens (llm_runs.csv). All classify:main to date: 575 ok, 180 Transient. **GATE 3: target reached; coverage 0.2625 of the frame (marts_summary.json).**
+- D-12 APPROVED (Power BI Desktop on Windows, Parquet handoff, no Publish to web).
+- `make marts` + `make spike-rca` on final labels (provisional = false). Added §12.3 checks in spike_rca.py (`artifact_checks.extra`: exact per-company change, shingle-Jaccard near-duplicates, FCRA/1681 template marker, day clustering, top issue/sub-issue/channel, baseline); test added.
+- Spike (spike_rca.json): Jan 2025 +2,376 (+35.5%). No cell ≥ 50%; 11 cells reach 70%, led by RC-11 × Equifax 11.9%, RC-11 × TransUnion 11.1%, RC-12 × Experian 9.3%. Exact counts: the 3 bureaus add 832 of 2,376; Capital One 382. Driver cell has 12 labelled narratives (not 15): 10 are paraphrases of two late-payment templates; near-duplicate share 0.5 vs baseline 0.0216 (prefix) / 0.0401 (Jaccard). All-complaints +35.5%, narratives +37.8%, no issue label added/dropped Dec→Jan, Feb −31.5%.
+- **D-33 PROPOSED** (bureau complaints filed under "Credit card": recommend B, separate stream + issuer-only RCA). 3-sentence finding drafted, **not final** (GATE 4).
+- Tests 101 passed; `make lint` clean. No test row sent; no gold change.
+
+**Waiting on Minhaj:** GATE 4 review of the draft finding; D-33.
+
+**Next (Fedora):** apply D-33 (if B: rebuild marts/spike without the 3 bureaus as a separate stream, redo the driver read) → GATE 4 → Day 5 part A (D-12 approved). Day 5 heads-up: starts on Fedora, then **switches to Windows** for the Power BI build — have git, ~1 GB free and Power BI Desktop ready.
+
+**Files touched:** DECISIONS.md, PROGRESS.md, docs/WALKTHROUGH.md, src/rca/spike_rca.py, tests/test_marts.py, reports/metrics/{llm_runs.csv,labelling_runs.jsonl,marts_summary.json,spike_rca.json}, reports/figures/{07,08}_*.png, reports/rca/driver_narratives.md.
+
 ## Session 6 — Day 3 production labelling day 2 + Day 4 marts (2026-12-16, Fedora)
 
 **Done**

@@ -51,6 +51,120 @@ def near_duplicate_share(texts: list[str], prefix: int = 200) -> float:
     return float(counts[counts > 1].sum() / len(keys))
 
 
+TEMPLATE_MARKERS = re.compile(r"1681|fcra|fair credit reporting act|u\.?\s?s\.?\s?c", re.I)
+
+
+def shingles(text: str, k: int = 5) -> set[str]:
+    """Set of k-word shingles of the lower-cased letters-only text (redaction XXXX dropped)."""
+    words = [w for w in re.sub(r"[^a-z]+", " ", text.lower()).split() if w != "xxxx"]
+    return {" ".join(words[i : i + k]) for i in range(max(len(words) - k + 1, 1))}
+
+
+def jaccard_near_duplicate_share(texts: list[str], threshold: float = 0.6) -> float:
+    """Share of narratives with at least one other narrative at shingle Jaccard >= threshold.
+
+    Catches templates whose first lines differ (names, dates), which the prefix check misses.
+    O(n^2) pairs: callers cap n (a few hundred texts)."""
+    sets = [shingles(t) for t in texts]
+    hit = [False] * len(sets)
+    for i in range(len(sets)):
+        for j in range(i + 1, len(sets)):
+            a, b = sets[i], sets[j]
+            if a and b and len(a & b) / len(a | b) >= threshold:
+                hit[i] = hit[j] = True
+    return sum(hit) / len(sets) if sets else 0.0
+
+
+def template_marker_share(texts: list[str]) -> float:
+    """Share of narratives citing the FCRA / 15 U.S.C. 1681 (common in credit-repair letters)."""
+    return sum(bool(TEMPLATE_MARKERS.search(t)) for t in texts) / len(texts) if texts else 0.0
+
+
+def text_checks(texts: list[str], seed: int, cap: int = 400) -> dict:
+    """Near-duplicate and template measures on at most `cap` texts (seeded sample)."""
+    if len(texts) > cap:
+        texts = pd.Series(texts).sample(cap, random_state=seed).tolist()
+    return {
+        "n": len(texts),
+        "prefix_near_duplicate_share": near_duplicate_share(texts),
+        "jaccard_near_duplicate_share": jaccard_near_duplicate_share(texts),
+        "template_marker_share": template_marker_share(texts),
+    }
+
+
+def company_checks(con: duckdb.DuckDBPyConnection, m1: Any, drivers: pd.DataFrame,
+                   seed: int) -> dict:  # fmt: skip
+    """Extra §12.3 checks on all complaints (exact counts, no weights) and on the driver cells."""
+    month = pd.Timestamp(m1).date()
+    q = lambda sql, p=None: con.execute(sql, p or []).df()  # noqa: E731
+    by_company = q(
+        "WITH m AS (SELECT DISTINCT month FROM stg.complaints WHERE is_full_month), "
+        "k AS (SELECT month, lag(month) OVER (ORDER BY month) AS prev, "
+        "lead(month) OVER (ORDER BY month) AS nxt FROM m), "
+        "c AS (SELECT g.company_group, s.month, count(*) AS n FROM stg.complaints s "
+        "JOIN mart.company_group g USING (company) WHERE s.is_full_month GROUP BY ALL) "
+        "SELECT g.company_group, "
+        "coalesce(max(n) FILTER (WHERE c.month = k.prev), 0) AS before, "
+        "coalesce(max(n) FILTER (WHERE c.month = k.month), 0) AS after, "
+        "coalesce(max(n) FILTER (WHERE c.month = k.nxt), 0) AS next_month "
+        "FROM (SELECT DISTINCT company_group FROM mart.company_group) g "
+        "CROSS JOIN (SELECT * FROM k WHERE month = ?) k "
+        "LEFT JOIN c ON c.company_group = g.company_group "
+        "AND c.month IN (k.prev, k.month, k.nxt) GROUP BY g.company_group",
+        [month],
+    )
+    total = by_company.after.sum() - by_company.before.sum()
+    by_company["delta"] = by_company.after - by_company.before
+    by_company["share_of_total_delta"] = by_company.delta / total
+    by_company = by_company.sort_values("delta", ascending=False)
+
+    cells = []
+    for r in drivers.itertuples():
+        args = [month, r.root_cause, r.company_group]
+        cell_sql = ("FROM core.labels_weighted w JOIN stg.complaints s USING (complaint_id) "
+                    "WHERE w.month = ? AND w.root_cause = ? AND w.company_group = ?")  # fmt: skip
+        texts = [t for (t,) in con.execute(f"SELECT s.narrative {cell_sql}", args).fetchall()]
+
+        def top(col: str, cell_sql: str = cell_sql, args: list = args) -> list[dict]:
+            return q(f"SELECT {col} AS value, count(*) AS n {cell_sql} GROUP BY 1 "
+                     "ORDER BY 2 DESC LIMIT 3", args).to_dict("records")  # fmt: skip
+
+        days = q(f"SELECT s.date_received AS d, count(*) AS n {cell_sql} GROUP BY 1", args)
+        comp = q(
+            "SELECT count(*) AS n, count(DISTINCT date_received) AS days, "
+            "max(cnt) AS max_day FROM (SELECT date_received, count(*) OVER "
+            "(PARTITION BY date_received) AS cnt FROM stg.complaints s JOIN mart.company_group g "
+            "USING (company) WHERE s.month = ? AND g.company_group = ?)",
+            [month, r.company_group],
+        ).iloc[0]
+        cells.append({
+            "root_cause": r.root_cause,
+            "company_group": r.company_group,
+            "labelled_narratives": len(texts),
+            **text_checks(texts, seed),
+            "max_day_share_labelled": float(days.n.max() / days.n.sum()) if len(days) else None,
+            "company_all_complaints_max_day_share": (
+                float(comp.max_day / comp.n) if comp.n else None
+            ),
+            "top_issue": top("s.issue"),
+            "top_sub_issue": top("s.sub_issue"),
+            "top_submitted_via": top("s.submitted_via"),
+        })  # fmt: skip
+    driver_groups = sorted(set(drivers.company_group))
+    base = [t for (t,) in con.execute(
+        "SELECT s.narrative FROM core.labels_weighted w JOIN stg.complaints s "
+        "USING (complaint_id) WHERE w.month = ? AND w.company_group NOT IN "
+        f"({','.join('?' * len(driver_groups))})", [month, *driver_groups],
+    ).fetchall()]  # fmt: skip
+    return {
+        "company_all_complaints": by_company[
+            ["company_group", "before", "after", "next_month", "delta", "share_of_total_delta"]
+        ].to_dict("records"),
+        "driver_cells": cells,
+        "baseline_other_companies_same_month": text_checks(base, seed),
+    }
+
+
 def artifact_checks(con: duckdb.DuckDBPyConnection, m1: Any, drivers: pd.DataFrame) -> dict:
     """§12.3 checks that can be computed from the data."""
     q = lambda sql, p=None: con.execute(sql, p or []).df()  # noqa: E731
@@ -148,6 +262,7 @@ def main(argv: list[str] | None = None) -> int:
         cells = decomp[decomp.level == "root_cause_company"]
         drivers, rule = driver_cells(cells)
         checks = artifact_checks(con, spike.month, drivers)
+        checks["extra"] = company_checks(con, spike.month, drivers, seed)
         d = drivers.iloc[0]
         sample = con.execute(
             "SELECT w.complaint_id, s.narrative FROM core.labels_weighted w "

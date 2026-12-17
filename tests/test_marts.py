@@ -204,3 +204,18 @@ def test_near_duplicate_share():
 
     assert near_duplicate_share(["Same text here.", "same TEXT here!", "different"]) == 2 / 3
     assert near_duplicate_share([]) == 0.0
+
+
+def test_jaccard_near_duplicate_and_template_markers():
+    from rca.spike_rca import jaccard_near_duplicate_share, template_marker_share
+
+    base = "please remove this inaccurate account from my report it is not mine at all "
+    texts = [
+        "Dear XXXX, " + base + "thank you",
+        "To whom it may concern, " + base + "thank you",
+        "My card was charged twice for one purchase at a store and the bank refused a refund",
+    ]
+    assert jaccard_near_duplicate_share(texts) == pytest.approx(2 / 3)
+    assert jaccard_near_duplicate_share([]) == 0.0
+    assert template_marker_share(["under 15 U.S.C. 1681i you must", "late fee"]) == 0.5
+    assert template_marker_share([]) == 0.0

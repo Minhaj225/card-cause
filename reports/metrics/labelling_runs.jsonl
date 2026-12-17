@@ -18,3 +18,10 @@
 {"ts_utc": "2026-12-16T05:16:30+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 7, "action": "wait 20.0 min"}
 {"ts_utc": "2026-12-16T05:39:26+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 8, "action": "wait 20.0 min"}
 {"ts_utc": "2026-12-16T05:59:28+00:00", "exit_code": 0, "stopped": "quota", "service_stops_today": 8, "action": "end of day: quota"}
+{"ts_utc": "2026-12-17T05:35:06+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 1, "action": "wait 20.0 min"}
+{"ts_utc": "2026-12-17T05:55:35+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 2, "action": "wait 20.0 min"}
+{"ts_utc": "2026-12-17T06:16:29+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 3, "action": "wait 20.0 min"}
+{"ts_utc": "2026-12-17T06:37:59+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 4, "action": "wait 20.0 min"}
+{"ts_utc": "2026-12-17T06:58:33+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 5, "action": "wait 20.0 min"}
+{"ts_utc": "2026-12-17T07:27:08+00:00", "exit_code": 0, "stopped": "api_error", "service_stops_today": 6, "action": "wait 20.0 min"}
+{"ts_utc": "2026-12-17T07:59:37+00:00", "exit_code": 0, "stopped": "target", "service_stops_today": 6, "action": "end of day: target"}

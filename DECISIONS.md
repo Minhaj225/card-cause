@@ -18,7 +18,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-09 | Taxonomy shape | **APPROVED** | One required primary root cause + optional secondary; 10–12 categories incl. "Other / insufficient information"; categories drafted from Minhaj's reading notes. | 2026-12-14 |
 | D-10 | Acceptance threshold | **APPROVED — met on test 2026-12-15 (v2)** | Test macro-F1 ≥ 0.70 and accuracy ≥ 0.75, as agreement with the reference labels (197 Claude, 3 Minhaj, D-24); else ≤ 2 dev revisions, then proceed and name weak classes. κ and Groq-vs-Gemini κ reported, not gating. | 2026-12-14 |
 | D-11 | Labelling tool | **APPROVED** | Streamlit app: one narrative, taxonomy radio buttons, secondary, notes; saves CSV after every row; never shows model output. | 2026-12-14 |
-| D-12 | Power BI environment and handoff | PROPOSED | — | — |
+| D-12 | Power BI environment and handoff | **APPROVED** | Free Power BI Desktop on Minhaj's Windows; Fedora exports Parquet star schema + model_spec/measures.dax/theme/BUILD_GUIDE/RECONCILE; Minhaj builds the .pbix; no Publish to web (paid). | 2026-12-17 |
 | D-13 | Spike selection rule | **APPROVED** | Largest absolute MoM increase in total complaints among full months, ≥ 30% relative floor; else the largest increase within one root cause. | 2026-12-16 |
 | D-14 | What gets committed | **APPROVED** | Commit code, SQL, prompts, taxonomy, gold set with narratives, docs/reading_pack.md, metrics JSON, figures, Parquet < 50 MB; never raw ZIPs or DuckDB. | 2026-12-14 |
 | D-15 | Memo format | PROPOSED | — | — |
@@ -38,6 +38,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-30 | Company scope for benchmarking | **APPROVED** | Top 10 issuers by total complaint volume + "All other"; peer average = pooled share across all companies. | 2026-12-16 |
 | D-31 | Weighting cell for the marts | **APPROVED** | Post-stratify by month × company group (top 10 + All other): weight = cell complaints ÷ cell ok labels; replaces month-only weights in D-21. | 2026-12-16 |
 | D-32 | Scope of the 2% schema/missing-ID stop | **APPROVED** | Rate counted over the whole 'main' run in core.labels (≥ 200 items), not per invocation; §10.3 whole-batch reject unchanged. | 2026-12-16 |
+| D-33 | Credit-bureau complaints filed under "Credit card" (spike RCA and marts) | PROPOSED | — | — |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -146,7 +147,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Alternatives:** Tableau Public (free and publishes publicly, but Power BI matches the target JDs better).
 - **Why / trade-off:** Power BI Desktop is Windows-only, and Claude Code cannot click through its UI. Parquet keeps types and avoids an ODBC driver for DuckDB.
 - **Needed by:** Day 5
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-17, as recommended. Rationale: Power BI matches the target JDs; Parquet keeps types with no ODBC driver; the public face is the .pbix, screenshots and video (Publish to web needs a paid licence).
 
 ### D-13 · Spike selection rule — APPROVED (2026-12-16)
 - **Recommended:** Among full months, the largest absolute MoM increase in total complaints, with ≥ 30% relative increase as a sanity floor. If none qualifies, use the largest increase within a single root cause.
@@ -299,3 +300,10 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Finding:** day 2's first run (01:20–01:27 UTC) stopped on `error_rate` after 1,080 ok rows: batch 28 came back twice with an unknown ID `1293093` (a 7-digit misspelling of an 8-digit ID in the batch), so §10.3 rejected the whole batch (40 schema_error). The rate was counted per invocation: 40 / 1,120 = 3.6% > 2%. Across the whole 'main' run, schema + missing errors were 47 rows (labelling_runs.jsonl, core.labels).
 - **Options:** (A) count the rate over the whole 'main' run in core.labels (≥ 200 items); (B) keep the per-run rate and accept 39 rows when exactly one ID is unknown (departs from §10.3); (C) no change.
 - **Outcome:** APPROVED by Minhaj, 2026-12-16: option A. Built in `Runner.error_rate_exceeded` (status counts from core.labels, latest attempt wins); test `test_error_rate_counts_the_whole_run_not_one_invocation`.
+
+### D-33 · Credit-bureau complaints filed under "Credit card" — PROPOSED (raised 2026-12-17, GATE 4)
+- **Finding (spike_rca.json, final labels 20,063):** in the Jan 2025 spike (+2,376, +35.5%) the three nationwide bureaus add 330 + 295 + 207 = 832 complaints (exact counts, `artifact_checks.extra.company_all_complaints`). Their credit-card complaints are mostly credit-report disputes, about 10% carry a narrative, so each bureau cell is weighted from ~25 labelled rows. Driver cell RC-11 × Equifax (12 labelled narratives): prefix near-duplicate share 0.5, shingle-Jaccard 0.5, vs 0.0216 / 0.0401 for other companies in the same month; 10 of the 12 narratives are paraphrases of two late-payment templates. Bureau volume also swings across the window (stg monthly counts), so it affects trends, not only the spike.
+- **Options:** A. Keep scope; the finding names the bureau stream as template-heavy and adds an issuer-only view. B. Report the three bureaus as a separate stream and run the issuer RCA (company benchmark, spike decomposition) without them; volume totals keep them, shown separately. C. Keep scope and move to the next spike (§18 fallback).
+- **Recommended:** B.
+- **Outcome:** —
+
