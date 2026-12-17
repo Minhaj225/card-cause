@@ -39,7 +39,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-31 | Weighting cell for the marts | **APPROVED** | Post-stratify by month × company group (top 10 + All other): weight = cell complaints ÷ cell ok labels; replaces month-only weights in D-21. | 2026-12-16 |
 | D-32 | Scope of the 2% schema/missing-ID stop | **APPROVED** | Rate counted over the whole 'main' run in core.labels (≥ 200 items), not per invocation; §10.3 whole-batch reject unchanged. | 2026-12-16 |
 | D-33 | Credit-bureau complaints filed under "Credit card" (spike RCA and marts) | **APPROVED** | Option B: Equifax, TransUnion, Experian reported as a separate "Credit bureaus" stream; issuer RCA (top-10 benchmark, spike selection + decomposition) runs without them; volume totals keep them, shown separately. | 2026-12-17 |
-| D-34 | Template (near-duplicate) credit-repair narratives in the issuer stream | PROPOSED | — | — |
+| D-34 | Template (near-duplicate) credit-repair narratives in the issuer stream | **APPROVED** | Option A: no change to labels or weights; the finding and README name template submissions as a caveat (near-duplicate and FCRA-marker shares in spike_rca.json). | 2026-12-17 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
 
 ---
@@ -308,9 +308,9 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Recommended:** B.
 - **Outcome:** APPROVED by Minhaj, 2026-12-17 (option B). Rationale: the bureaus are not card issuers, their cells rest on ~25 labelled narratives a month and are template-heavy, and their volume swings across the window; separating them keeps the issuer RCA about issuer failures.
 
-### D-34 · Template credit-repair narratives in the issuer stream — PROPOSED (raised 2026-12-17, GATE 4)
+### D-34 · Template credit-repair narratives in the issuer stream — APPROVED (raised 2026-12-17, GATE 4)
 - **Finding (spike_rca.json after D-33):** the issuer spike's top cell, RC-03 × All other (Jan 2025), has a shingle-Jaccard near-duplicate share of 0.4 and an FCRA/1681 marker share of 0.46, against 0.0255 / 0.1173 for other issuer cells that month. Most of the 15 sampled narratives (reports/rca/driver_narratives.md) are one "I am disputing the collection account with [X]… does not belong to me" letter.
 - **Options:** A. No change. The finding and the README name template submissions as a caveat. B. Add an `is_template` flag (near-duplicate cluster over all labelled narratives) to core.labels_weighted, and report the template share per root cause / month in the marts and dashboard. Exclude nothing. C. Exclude template narratives from the issuer RCA (changes the weights and every estimate).
 - **Recommended:** A for GATE 4. B is a possible Day 6 extra if time allows.
-- **Outcome:** —
+- **Outcome:** APPROVED by Minhaj, 2026-12-17 (option A). Rationale: the template share is measured and disclosed; excluding or re-weighting would change every estimate for a caveat that does not alter the finding.
 

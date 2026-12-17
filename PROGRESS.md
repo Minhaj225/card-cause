@@ -1,4 +1,4 @@
-NEXT SESSION: Fedora
+NEXT SESSION: Fedora (Day 5 part A; then ⚠ SWITCH TO WINDOWS for part B)
 
 # PROGRESS.md
 
@@ -12,12 +12,12 @@ NEXT SESSION: Fedora
 - Spike (spike_rca.json): Jan 2025 +2,376 (+35.5%). No cell ≥ 50%; 11 cells reach 70%, led by RC-11 × Equifax 11.9%, RC-11 × TransUnion 11.1%, RC-12 × Experian 9.3%. Exact counts: the 3 bureaus add 832 of 2,376; Capital One 382. Driver cell has 12 labelled narratives (not 15): 10 are paraphrases of two late-payment templates; near-duplicate share 0.5 vs baseline 0.0216 (prefix) / 0.0401 (Jaccard). All-complaints +35.5%, narratives +37.8%, no issue label added/dropped Dec→Jan, Feb −31.5%.
 - **D-33 APPROVED (option B)** → `stream` column ('issuer' / 'bureau') in mart.company_group and every mart. Peer average, spike selection and decomposition use issuers only. settings `marts.bureau_companies`. Rebuilt: complaints_by_stream issuer 142,308 / bureau 37,213; weight cells 285 (marts_summary.json).
 - Issuer spike (spike_rca.json): still Jan 2025, +1,544 (+32.3%). Broad: top cell RC-03 × All other 9.4%, 16 cells to reach 70%. Root causes: RC-03 22.3%, RC-08 16.0%, RC-11 14.0%. Exact counts: Capital One +382 (24.7% of the issuer Δ); bureau stream +832 shown separately. Feb 2025 is +1.0% vs Dec (a blip). The top cell is template-heavy (Jaccard 0.4 vs 0.0255 baseline) → **D-34 PROPOSED** (recommend A: caveat only).
-- Draft finding re-written for the issuer stream, **not final** (GATE 4).
+- **GATE 4 APPROVED** by Minhaj (2026-12-17): finding accepted as drafted → reports/rca/spike_finding.md (sources in HTML comments). **D-34 APPROVED (A)**: template submissions are a caveat only. **Day 4 done.**
 - Tests 102 passed; `make lint` clean. No test row sent; no gold change.
 
-**Waiting on Minhaj:** GATE 4 review of the draft finding; D-34.
+**Waiting on Minhaj:** nothing blocking. Before Day 5 part B: Windows with git, ~1 GB free, Power BI Desktop installed.
 
-**Next (Fedora):** GATE 4 → Day 5 part A (D-12 approved): `make export-powerbi` with the stream column, BUILD_GUIDE, measures, RECONCILE. Day 5 heads-up: starts on Fedora, then **switches to Windows** for the Power BI build — have git, ~1 GB free and Power BI Desktop ready.
+**Next (Fedora):** Day 5 part A (D-12 approved): `make export-powerbi` with the stream column, BUILD_GUIDE, measures, RECONCILE. Day 5 heads-up: starts on Fedora, then **switches to Windows** for the Power BI build — have git, ~1 GB free and Power BI Desktop ready.
 
 **Files touched:** DECISIONS.md, PROGRESS.md, docs/WALKTHROUGH.md, config/settings.yaml, sql/marts/02–08_*.sql, src/rca/{marts,spike_rca}.py, tests/test_marts.py, reports/metrics/{llm_runs.csv,labelling_runs.jsonl,marts_summary.json,spike_rca.json}, reports/figures/{07,08}_*.png, reports/rca/driver_narratives.md.
 
