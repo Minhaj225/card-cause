@@ -44,6 +44,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 | D-36 | Dashboard headline wording | **APPROVED** | Measure-driven headline names the top root cause and the runner-up, with the stream and period. | 2026-12-17 |
 | D-37 | The three ranked recommendations (memo, README, video) | **APPROVED** | 1) merchant-dispute process (RC-02); 2) second review before denying fraud claims (RC-01); 3) clearer fees, interest and promo terms (RC-06). | 2026-12-17 |
 | D-18 | Project name | **APPROVED** | CardCause — "Root-Cause Analysis of CFPB Credit-Card Complaints"; repo and local folder `cardcause`. | 2026-12-14 |
+| D-38 | Percentage precision in memo and README | **APPROVED** | Every percentage at one decimal place (as the dashboard cards); no whole-percent rounding; dispute growth always labelled: RC-02 estimate (+94.4%, labelled sample) vs exact CFPB sub-issue count (+84.7%). | 2026-12-18 |
 
 ---
 
@@ -146,7 +147,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Needed by:** Day 2
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. Streamlit app: one narrative, taxonomy radio buttons, secondary, notes; saves CSV after every row; never shows model output.
 
-### D-12 · Power BI environment and handoff — PROPOSED
+### D-12 · Power BI environment and handoff — APPROVED (2026-12-17)
 - **Recommended:** Free Power BI Desktop on Minhaj's Windows OS. Claude Code (on Fedora) exports the star schema as Parquet files and writes measures.dax, a model spec and a click-by-click build guide. Minhaj builds the .pbix. No Publish to web (it needs a paid Pro/PPU licence): ship the .pbix, screenshots and video instead.
 - **Alternatives:** Tableau Public (free and publishes publicly, but Power BI matches the target JDs better).
 - **Why / trade-off:** Power BI Desktop is Windows-only, and Claude Code cannot click through its UI. Parquet keeps types and avoids an ODBC driver for DuckDB.
@@ -219,7 +220,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Downstream:** D-07 weighting, mart definitions, D-13 spike rule (spike measured on all complaints), §12.3 artifact check becomes in-file.
 - **Outcome:** APPROVED by Minhaj, 2026-12-14. Rationale: narrative coverage varies by month, so counting narratives would turn coverage swings into fake trends.
 
-### D-22 · Temperature and thinking level — PROPOSED (raised Day 2, 2026-12-14)
+### D-22 · Temperature and thinking level — APPROVED (raised Day 2, 2026-12-14)
 - **Finding (Gemini docs, 2026-12-14):** "Gemini 4 and Gemini 3.6+ models ignore custom values for temperature, top_p, and top_k", so the plan's temperature-0 cannot be set on gemini-3.8-flash. Thinking is on by default (medium for 3.8-flash; settable low/medium/high via `thinking_level`), and thinking tokens count against the free quota.
 - **Recommended:** keep gemini-3.8-flash at default sampling and set `thinking_level: low` to save quota. Get reproducibility from the cache (each label computed once, never silently recomputed). Measure run-to-run agreement once: run the dev split twice and report κ between the runs. Compare thinking low vs medium on dev only if accuracy misses the D-10 bar. The README says "single cached run, measured run-to-run κ" instead of "temperature 0".
 - **Alternatives:** (B) an older model that still honours temperature (e.g. gemini-2.5-flash-lite; weaker, and temperature support needs confirming); (C) Groq gpt-oss-120b as primary at temperature 0 (tight token limits; conflicts with D-06).
@@ -233,7 +234,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Trade-off:** faster, but the taxonomy reflects Claude's reading first. Minhaj should skim the notes before approving and be ready to explain the categories in an interview.
 - **Outcome:** CHANGED at Minhaj's instruction, 2026-12-14.
 
-### D-24 · Who labels the gold set — PROPOSED (raised Day 2, 2026-12-14)
+### D-24 · Who labels the gold set — CHANGED to option C (raised Day 2, 2026-12-14)
 - **Context:** Minhaj asked Claude to do the HUMAN tasks, including the 200 gold labels. §2.2 says "Never create gold labels yourself", because the gold set is the human benchmark that every accuracy figure is measured against.
 - **Recommended (A):** Minhaj labels all 200 (about 2–3 h in `make label-app`). The README and resume can then honestly say "validated against 200 hand-labelled complaints".
 - **Alternatives:**
@@ -246,7 +247,7 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Consequences, which must be kept:** (1) Validation metrics measure Gemini-vs-Claude agreement, not accuracy against a human. Every README, memo, dashboard and resume statement says so, and "hand-labelled" claims are not allowed. (2) The blind re-label (intra-rater κ) is dropped: Claude has already seen these rows, so a re-label wouldn't be blind. (3) The taxonomy, the reading-pack notes and the gold labels all come from the same labeller, which may make agreement look higher than a human gold set would. The Groq second-opinion run on the gold set (D-06) is the independent check that remains.
 - **§2.2 rule "Never create gold labels yourself":** overridden by Minhaj for this project. The exception is recorded here.
 
-### D-25 · Merge categories with fewer than 5 gold rows — PROPOSED (GATE 2, 2026-12-14)
+### D-25 · Merge categories with fewer than 5 gold rows — APPROVED (GATE 2, 2026-12-14)
 - **Finding (labels/gold_set.csv):** RC-04 (credit-reporting error) has 3 rows (2 dev, 1 test), and RC-10 (partner/third-party handoff) has 2 (0 dev, 2 test). Every other category has 8 or more.
 - **Recommended:** merge RC-10 into RC-02, renamed "Merchant or partner dispute/refund mishandled" (both RC-10 rows are refunds stuck between the parties in the payment chain). Merge RC-04 into RC-11, renamed "Customer-service, communication or account-records failure" (the RC-04 rows are records not corrected). Result: 10 categories, still within D-09's 10–12.
 - **Alternatives:** (B) keep both and report their per-class scores as "too few rows to evaluate", while still counting them in macro-F1; (C) merge RC-04 into RC-12 instead.
@@ -335,3 +336,11 @@ Status values: `PROPOSED` · `APPROVED` (recommended option chosen) · `CHANGED`
 - **Why / trade-off:** RC-02 and RC-01 lead on share and volume growth. By volume and late responses alone RC-11 would be third; RC-06 is a narrower problem with a concrete fix.
 - **Needed by:** Day 6 (memo final, video script, README)
 - **Outcome:** APPROVED by Minhaj, 2026-12-17, as recommended, with the memo text. Rationale: RC-02 and RC-01 lead on volume and growth; RC-06 is a narrower problem with a concrete fix and more reliable labels than RC-11.
+
+### D-38 · Percentage precision in memo and README — APPROVED (raised 2026-12-18, after Day 6B)
+- **Finding (powerbi/WINDOWS_NOTES.md, Day 6B):** the memo's `pct0` format rounded 0.3759 to 38% (dashboard card: 37.6%) and 0.8468 to +85%, both rounded up, against the §2.2 rule. Other whole percents (94%, 54%, 29%, 27%, 26%) were rounded down and mismatched the one-decimal style elsewhere.
+- **Recommended:** one decimal place for every percentage (`pct0` removed from src/rca/memo.py); label the two dispute growth figures wherever they appear: "estimated +94.4% (labelled sample)" for RC-02 vs "+84.7%, exact count" for the CFPB sub-issue. README and resume bullets follow the same rule.
+- **Alternatives:** whole percents truncated instead of rounded (still differ from the dashboard).
+- **Why / trade-off:** matches the dashboard and the source to the shown precision; costs a few characters, memo still one page.
+- **Known exception:** the dashboard page 2 title and screenshot 03 note show "+94%" (rounded down, Windows-only to change). Left as is; the README caption gives both figures with their labels.
+- **Outcome:** APPROVED by Minhaj, 2026-12-18, as recommended.

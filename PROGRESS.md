@@ -1,6 +1,22 @@
-NEXT SESSION: ⚠ SWITCH TO WINDOWS (Day 6 part B: follow powerbi/WINDOWS_CHECKLIST.md)
+NEXT SESSION: Fedora (Day 7 continues; no Power BI work planned)
 
 # PROGRESS.md
+
+## Session 12 — back on Fedora after Day 6B, D-38, Day 7 start (2026-12-18, Fedora)
+
+**Day 6 part B done (Windows, session 11, commits abd6f92, b47f90c):** refresh done and RECONCILE "Query 2" re-run, all 9 rows match (142,308; 37,213; 32.3%; +1,544; RC-02; 16.23%; 98.83%; 271; 1.44); page 1 cards 142,308 / -3.5% / 37.6% / 99.0%. Spike marker present; leftover drill-through filter cleared. Final powerbi/cardcause.pbix; four annotated screenshots in docs/screenshots/01–04; video https://youtu.be/-p5VjaN2WKc (Unlisted). Details: powerbi/WINDOWS_NOTES.md.
+
+**WINDOWS_NOTES fixes**
+- **D-38 APPROVED** (2026-12-18): every memo percentage at one decimal place (`pct0` removed); the memo had 38% (source 0.3759) and +85% (source 0.8468), both rounded up. Dispute growth now labelled: "estimated 94.4% (labelled sample)" vs "+84.7%, exact count".
+- `make memo` rebuilt: memo.pdf still 1 page. New test `test_percentages_use_one_decimal`.
+- Left as is (Windows-only): dashboard page 2 title and screenshot 03 note say "+94%" (rounded down, no "estimate"); the README caption will give both labelled figures.
+- DECISIONS.md: entry headings for D-12, D-22, D-24, D-25 now match the summary table.
+- Tests 120 passed; `make lint` clean.
+
+**Next:** Day 7 — README (screenshots, video), clean-checkout `make all`, WALKTHROUGH, mock interview, resume bullets, go public (needs Minhaj's OK).
+
+**Files touched:** DECISIONS.md, PROGRESS.md, src/rca/memo.py, tests/test_memo.py, reports/memo.{template.md,md,pdf}.
+
 
 ## Session 10 — back on Fedora, WINDOWS_NOTES fixes (2026-12-17, Fedora)
 

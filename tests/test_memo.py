@@ -43,3 +43,9 @@ def test_template_has_no_untagged_result_numbers():
     """A percentage typed by hand would have no source; only the CI level is allowed."""
     text = memo.PLACEHOLDER.sub("", memo.TEMPLATE.read_text("utf-8"))
     assert re.findall(r"\d[\d.,]*%", text) == ["95%"]
+
+
+def test_percentages_use_one_decimal():
+    """D-38: no whole-percent format, so no percentage is rounded to an integer."""
+    assert "pct0" not in memo.FORMATS
+    assert "|pct0}}" not in memo.TEMPLATE.read_text("utf-8")

@@ -37,7 +37,6 @@ SOURCES = {
 }
 FORMATS = {
     "int": lambda v: f"{v:,.0f}",
-    "pct0": lambda v: f"{v:.0%}",
     "pct1": lambda v: f"{v:.1%}",
     "dec2": lambda v: f"{v:.2f}",
 }
