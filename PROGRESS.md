@@ -13,7 +13,15 @@ NEXT SESSION: Fedora (Day 7 continues; no Power BI work planned)
 - DECISIONS.md: entry headings for D-12, D-22, D-24, D-25 now match the summary table.
 - Tests 120 passed; `make lint` clean.
 
-**Next:** Day 7 — README (screenshots, video), clean-checkout `make all`, WALKTHROUGH, mock interview, resume bullets, go public (needs Minhaj's OK).
+**Day 7 (in progress)**
+- Clean-checkout check (agreed with Minhaj: no re-download, no re-labelling): fresh clone → `make setup test lint` OK (115 passed, 5 DB tests skipped). Symlinking the real DB into the clone was blocked, so the reproducibility check was run in the main repo: `make marts spike-rca export-powerbi memo` → memo.md and Parquet byte-identical; JSON differs only in a timestamp and two float last digits (restored to committed).
+- README.md final (§15): every percentage script-checked against reports/metrics/*.json; screenshots, video, .pbix linked; dispute growth labelled estimate vs exact. Fixed two wrong claims while drafting: the prompt has no few-shot examples, and the issue×root-cause crosstab is a mart table, not on the dashboard.
+- docs/RESUME_BULLETS.md (§16, source per number, no "hand-labelled"); docs/MOCK_INTERVIEW.md (20 questions, waiting for Minhaj's answers); WALKTHROUGH Day 7 entries.
+- Pre-public scan: no keys, .env, ZIPs or DuckDB in git history; no home paths in tracked files. Commit author emails (two addresses) become public with the repo.
+
+**Waiting on Minhaj:** answer the 20 mock-interview questions; approve resume bullets; approve making the repo public (and pushing).
+
+**Files touched:** README.md, PROGRESS.md, docs/{WALKTHROUGH,RESUME_BULLETS,MOCK_INTERVIEW}.md.
 
 **Files touched:** DECISIONS.md, PROGRESS.md, src/rca/memo.py, tests/test_memo.py, reports/memo.{template.md,md,pdf}.
 

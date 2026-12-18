@@ -145,3 +145,15 @@ The report as a Power BI Project: the model in TMDL text files (`cardcause.Seman
 `make memo` computes the few figures no other file holds (12-month growth per root cause, exact dispute counts), writes `memo_numbers.json`, fills the template and renders a one-page PDF with pandoc and xelatex.
 **Design:** no result number is typed by hand. Each placeholder names a metrics file and key, and the filled memo keeps that source in an HTML comment. Tests fail if the memo and the metrics differ, or if "largest, fastest growing, most late responses" stops being true.
 **Q:** Root-cause counts are estimates from AI labels, so how do you know dispute complaints really grew? **A:** A count that uses no labels agrees: the CFPB sub-issue for unresolved purchase disputes went from 11,541 to 21,314 (memo_numbers.json: exact_counts), and the estimate rose at all ten of the largest issuers.
+
+## Day 7
+
+### D-38 change to `src/rca/memo.py` + `reports/memo.template.md`
+Every memo percentage is shown to one decimal place; the whole-percent format was removed, and a test keeps it out.
+**Design:** the two dispute growth figures are always labelled, "estimated +94.4% (labelled sample)" for RC-02 vs "+84.7%, exact count" for the CFPB sub-issue.
+**Q:** Why do the two dispute growth numbers differ? **A:** 94.4% is a weighted estimate of complaints the model labelled as merchant-dispute root cause; 84.7% is an exact count of one CFPB sub-issue the consumer picked. They measure different things, and both show disputes growing much faster than all complaints (+37.6%).
+
+### `README.md`, `docs/RESUME_BULLETS.md`, `docs/MOCK_INTERVIEW.md`
+Final README (PLAN §15), resume bullets (§16) with a source for every number, and 20 interview questions.
+**Design:** every percentage in the README was checked by script against the metrics JSON files; the "hand-labelled" wording from the plan's template is replaced, per D-24.
+**Q:** How can a reader check a number in your README? **A:** Each section names the metrics file and key it comes from; all files are in `reports/metrics/` and are rebuilt by `make marts spike-rca export-powerbi memo`.
