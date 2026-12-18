@@ -70,3 +70,27 @@ Other checks:
 - Not set (so Desktop defaults apply): the line-chart axis/marker style beyond what the guide lists,
   scatter marker size (8 was requested; the property may not have taken), and the scatter Y axis
   (auto range, which doesn't start at 0, as the guide asks).
+
+## Day 6 part B (2026-12-18, Windows)
+
+- **Regional format** set to English (United States) (`Set-Culture en-US`) for the screenshots and the
+  video; cards now show 142,308. Change it back to en-IN after the video.
+- **Refresh:** done. RECONCILE "Query 2" re-run: all 9 rows match (142,308; 37,213; 32.3%; +1,544;
+  Merchant or partner dispute/refund mishandled; 16.23%; 98.83%; 271; 1.44). Page 1 cards: 142,308,
+  -3.5%, 37.6%, 99.0%.
+- **Page 1 spike marker:** the orange January 2025 marker (6.3K) was already showing; no change needed.
+- **Sample complaints page:** the leftover filter was on the drill-through field `short_label`
+  ("is Service / records failure"), not in the Filters pane. Cleared to "is (All)"; the drill-through
+  field itself is kept. Saved on page 1 with Card issuers selected.
+- **Screenshots** (`docs/screenshots/01–04`): captured from the Power BI window itself (Windows
+  PrintWindow), cropped to the report, one note and one arrow each. Every number in a note matches the
+  report and its source. One wording change: note 03 says **37.6%** for all issuer complaints, the value
+  the page 1 card shows (memo_numbers.json `exact_counts.yoy_l12m_pct` 0.3759), instead of the
+  checklist's rounded "38%". For 04 the page 3 matrix was scrolled sideways so the Rewards column shows
+  (American Express 17.7%; title "3.0x"); the scroll position isn't saved.
+- Note for the memo/README: the "+94%" dispute growth is the RC-02 estimate (memo_numbers.json
+  `root_causes.RC-02.yoy_l12m_pct` 0.944). The exact CFPB sub-issue count grew 84.7%
+  (`exact_counts.dispute_yoy_l12m_pct`); the memo shows it as +85%. The memo also writes the all-issuer
+  growth as 38% while the dashboard shows 37.6%; check on Fedora whether that rounding is OK under the
+  "never round" rule.
+- **Video:** [TBD: YouTube link (Unlisted)]
