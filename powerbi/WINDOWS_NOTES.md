@@ -93,4 +93,4 @@ Other checks:
   (`exact_counts.dispute_yoy_l12m_pct`); the memo shows it as +85%. The memo also writes the all-issuer
   growth as 38% while the dashboard shows 37.6%; check on Fedora whether that rounding is OK under the
   "never round" rule.
-- **Video:** [TBD: YouTube link (Unlisted)]
+- **Video:** https://youtu.be/-p5VjaN2WKc (YouTube, Unlisted)
