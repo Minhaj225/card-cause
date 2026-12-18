@@ -200,5 +200,42 @@
         "yoy_l12m_pct": 1.3099821333236799
       }
     ]
-  }
+  },
+  "benchmark_top_gaps": [
+    {
+      "company_group": "AMERICAN EXPRESS COMPANY",
+      "root_cause": "RC-07",
+      "share_in_company": 0.176508378322125,
+      "peer_share": 0.05863810732490833,
+      "index_vs_peer": 3.0101308922559245
+    },
+    {
+      "company_group": "JPMORGAN CHASE & CO.",
+      "root_cause": "RC-07",
+      "share_in_company": 0.16238420303935194,
+      "peer_share": 0.05863810732490833,
+      "index_vs_peer": 2.769260647169188
+    },
+    {
+      "company_group": "BREAD FINANCIAL HOLDINGS, INC.",
+      "root_cause": "RC-06",
+      "share_in_company": 0.28481035867242466,
+      "peer_share": 0.11371687580530919,
+      "index_vs_peer": 2.5045566601745093
+    },
+    {
+      "company_group": "SYNCHRONY FINANCIAL",
+      "root_cause": "RC-06",
+      "share_in_company": 0.26456399924841245,
+      "peer_share": 0.11371687580530919,
+      "index_vs_peer": 2.326514841133725
+    },
+    {
+      "company_group": "GOLDMAN SACHS BANK USA",
+      "root_cause": "RC-02",
+      "share_in_company": 0.32570511181789696,
+      "peer_share": 0.16229194659167936,
+      "index_vs_peer": 2.006908652327396
+    }
+  ]
 }

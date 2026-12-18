@@ -163,9 +163,12 @@ The rise was broad:
 The narrative-only and all-complaint rises match (33.7% vs 32.3%), and no issue labels were
 added or dropped, so it is not a data artifact.
 
-**Company benchmark** (`powerbi_export.json` `marts`): the largest gap against peers is fees,
-interest and terms at Capital One: 17.4% of its complaints vs 12.1% for peers (index 1.44).
-Peer average = pooled share across all companies (D-30).
+**Company benchmark** (`memo_numbers.json` `benchmark_top_gaps`, all 24 months): the largest
+gap against peers is rewards and card benefits at American Express. That root cause is 17.7% of
+its complaints vs 5.9% for all issuers together, an index of 3.01. Next: rewards at JPMorgan Chase
+(index 2.77), then fees, interest and terms at Bread Financial (2.50) and Synchrony (2.33). Peer
+share = pooled share across all issuers (D-30). Because there are no account counts, the index
+compares each issuer's mix of complaints, not service quality per customer.
 
 **Timeliness:** issuers respond on time to nearly everything. Merchant disputes have the most
 late responses, an estimated 271 over 24 months, with 98.8% timely (`memo_numbers.json`

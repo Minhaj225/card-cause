@@ -19,9 +19,15 @@ NEXT SESSION: Fedora (Day 7 continues; no Power BI work planned)
 - docs/RESUME_BULLETS.md (§16, source per number, no "hand-labelled"); docs/MOCK_INTERVIEW.md (20 questions, waiting for Minhaj's answers); WALKTHROUGH Day 7 entries.
 - Pre-public scan: no keys, .env, ZIPs or DuckDB in git history; no home paths in tracked files. Commit author emails (two addresses) become public with the repo.
 
-**Waiting on Minhaj:** answer the 20 mock-interview questions; approve resume bullets; approve making the repo public (and pushing).
+- Pushed 1fde859, 59e40a5 (with OK).
+- docs/MOCK_INTERVIEW.md rewritten at Minhaj's request as an interview guide: 20 questions, each with what it tests, a 2½–3 min answer script (260–400 words), numbers with sources, follow-ups; cheat sheet at the end. Claims checked against the repo (report pages, prompt, measures, profile.json).
+- **Found and fixed a wrong README finding:** "largest peer gap = Capital One fees, index 1.44" came from RECONCILE row 5, a January 2025 test cell. Full period, the largest gap is American Express rewards/benefits 17.7% vs 5.9%, index 3.01 (matches the page 3 title "3.0x"). New sql/memo/04_benchmark_gaps.sql → memo_numbers.json `benchmark_top_gaps`; memo.md unchanged.
+- WALKTHROUGH: corrected two answers that no longer matched (labelling-tool bias answer vs D-24; "label the full population" vs D-07 B).
+- docs/RESUME_BULLETS.md FINAL (3 bullets + optional 4th, source per number).
 
-**Files touched:** README.md, PROGRESS.md, docs/{WALKTHROUGH,RESUME_BULLETS,MOCK_INTERVIEW}.md.
+**Waiting on Minhaj:** practise with docs/MOCK_INTERVIEW.md; approve making the repo public (and pushing).
+
+**Files touched:** README.md, PROGRESS.md, docs/{WALKTHROUGH,RESUME_BULLETS,MOCK_INTERVIEW}.md, sql/memo/04_benchmark_gaps.sql, src/rca/memo.py, reports/metrics/memo_numbers.json.
 
 **Files touched:** DECISIONS.md, PROGRESS.md, src/rca/memo.py, tests/test_memo.py, reports/memo.{template.md,md,pdf}.
 

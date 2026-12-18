@@ -47,7 +47,7 @@ Draws the 200-row gold sample (80 dev / 120 test) and then the 100-row reading p
 ### `src/rca/gold_store.py` + `src/rca/label_app.py`
 Streamlit labelling tool (D-11) and its storage layer. One narrative at a time, with the same context the model gets; required primary, optional secondary, notes; every save rewrites the CSV atomically (temp file + rename).
 **Design:** nothing pre-selected, model output never read, items in a fixed shuffled order so dev/test are interleaved; a `relabel` round labels 30 dev rows blind for intra-rater κ.
-**Q:** How do you stop yourself from biasing the gold labels? **A:** I labelled before seeing any model output, the tool has no default choice, and the re-label round hides my first labels so the κ measures real consistency.
+**Q:** How does the tool stop a labeller from being biased? **A:** It never shows model output and has no default choice, and the re-label round hides the first labels so κ would measure real consistency. In the end I labelled only 3 rows and Claude labelled 197 (D-24), so the re-label round wasn't used and the metrics are agreement between AI models, not a human benchmark.
 
 ### `taxonomy/taxonomy.md` + `src/rca/taxonomy.py`
 The root-cause taxonomy (10 categories in v1.1: D-09, with 2 merged at GATE 2 by D-25). It is drafted from the reading-pack notes (D-23), and each category has a definition, include/exclude rules and reading-pack example IDs. `make taxonomy` turns the approved markdown into `taxonomy/categories.yaml` for the app and the prompt.
@@ -83,7 +83,7 @@ Metrics for one run against the gold reference labels: accuracy and macro-F1 wit
 ### `sql/core/02_labelling_frame.sql` + `make estimate-quota` / `make classify-all`
 `core.labelling_frame` is the set production labelling covers. Under D-07 option C that is every credit-card narrative in a full month of the window (76,431 rows). `make estimate-quota` prints requests, tokens and days for what is still unlabelled, without calling the API. `make classify-all CONFIRM=yes` labels the frame under run_id `main`, and is re-run each day until done.
 **Design:** the runner sends pending rows in a seeded random order. If labelling stops early (quota, overload), the rows done so far are a simple random sample of the frame, and the marts re-weight them by month (D-21). `classify-all` refuses unless `llm.frozen_prompt_version` matches the prompt, so production labels can't come from an unfrozen dev prompt. It stops on its own when schema / missing-ID errors exceed 2% of the items answered (judged from 200 items on).
-**Q:** Why label the full population when a 3,000-row sample would do for shares? **A:** On the free tier the binding limit is requests per day, and at batch 40 the whole frame fits in about four days (DECISIONS.md D-07). Full coverage removes sampling error from company-level views, where small issuers would otherwise have a handful of labelled rows.
+**Q:** Did you label the whole frame? **A:** That was the first plan (D-07 option C). Repeated 503 overloads made it too slow on the free tier, so it changed to option B: stop at 20,000 ok rows of a seeded random order (20,063 labelled, 26.2% of the frame; marts_summary.json), with month × company weights (D-31) to scale the sample to all complaints.
 
 ### `prompts/prompt_v2.txt` + `prompts/CHANGELOG.md`
 Prompt v2 changes only the rules block of v1, from the dev error analysis (reports/error_analysis/v1_dev_summary.md, D-27). The "insufficient information / out of scope" test now runs first, "hardship first" and "service failure is a last resort" are explicit, and a reversed provisional credit on a purchase the consumer made is a merchant dispute.
@@ -157,3 +157,8 @@ Every memo percentage is shown to one decimal place; the whole-percent format wa
 Final README (PLAN §15), resume bullets (§16) with a source for every number, and 20 interview questions.
 **Design:** every percentage in the README was checked by script against the metrics JSON files; the "hand-labelled" wording from the plan's template is replaced, per D-24.
 **Q:** How can a reader check a number in your README? **A:** Each section names the metrics file and key it comes from; all files are in `reports/metrics/` and are rebuilt by `make marts spike-rca export-powerbi memo`.
+
+### `sql/memo/04_benchmark_gaps.sql` (Day 7)
+Top 5 root-cause share gaps vs peers over all 24 months, written to `memo_numbers.json` → `benchmark_top_gaps`, so the README's benchmark finding has a source file.
+**Design:** same definition as the Power BI page 3 matrix (pooled peer share inside the issuer stream); "All other" is in the peer share but not in the ranking.
+**Q:** What's the difference between this and the 1.44 in RECONCILE.md? **A:** RECONCILE row 5 is one fixed test cell (Capital One, fees, January 2025) used to check the DAX measure. The largest gap over the full period is American Express rewards at 3.01× the peer share.

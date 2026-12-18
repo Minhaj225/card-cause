@@ -48,6 +48,7 @@ def memo_numbers(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     causes = query_sql_file(con, SQL_DIR / "01_root_cause_trend.sql")
     exact = query_sql_file(con, SQL_DIR / "02_exact_counts.sql")
     by_issuer = query_sql_file(con, SQL_DIR / "03_dispute_growth_by_issuer.sql")
+    gaps = query_sql_file(con, SQL_DIR / "04_benchmark_gaps.sql")
     named = by_issuer[by_issuer.company_group != "All other"]
     return {
         "scope": "issuer stream, full months; est_* and shares are weighted sample estimates",
@@ -58,6 +59,7 @@ def memo_numbers(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             "named_issuers_growing": int((named.yoy_l12m_pct > 0).sum()),
             "by_issuer": by_issuer.to_dict("records"),
         },
+        "benchmark_top_gaps": gaps.to_dict("records"),
     }
 
 
