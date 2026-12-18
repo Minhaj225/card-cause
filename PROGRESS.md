@@ -1,4 +1,4 @@
-NEXT SESSION: Fedora (Day 7 continues; no Power BI work planned)
+NEXT SESSION: Fedora (build complete; optional follow-ups only)
 
 # PROGRESS.md
 
@@ -13,7 +13,7 @@ NEXT SESSION: Fedora (Day 7 continues; no Power BI work planned)
 - DECISIONS.md: entry headings for D-12, D-22, D-24, D-25 now match the summary table.
 - Tests 120 passed; `make lint` clean.
 
-**Day 7 (in progress)**
+**Day 7 done (2026-12-18)**
 - Clean-checkout check (agreed with Minhaj: no re-download, no re-labelling): fresh clone → `make setup test lint` OK (115 passed, 5 DB tests skipped). Symlinking the real DB into the clone was blocked, so the reproducibility check was run in the main repo: `make marts spike-rca export-powerbi memo` → memo.md and Parquet byte-identical; JSON differs only in a timestamp and two float last digits (restored to committed).
 - README.md final (§15): every percentage script-checked against reports/metrics/*.json; screenshots, video, .pbix linked; dispute growth labelled estimate vs exact. Fixed two wrong claims while drafting: the prompt has no few-shot examples, and the issue×root-cause crosstab is a mart table, not on the dashboard.
 - docs/RESUME_BULLETS.md (§16, source per number, no "hand-labelled"); docs/MOCK_INTERVIEW.md (20 questions, waiting for Minhaj's answers); WALKTHROUGH Day 7 entries.
@@ -25,7 +25,12 @@ NEXT SESSION: Fedora (Day 7 continues; no Power BI work planned)
 - WALKTHROUGH: corrected two answers that no longer matched (labelling-tool bias answer vs D-24; "label the full population" vs D-07 B).
 - docs/RESUME_BULLETS.md FINAL (3 bullets + optional 4th, source per number).
 
-**Waiting on Minhaj:** practise with docs/MOCK_INTERVIEW.md; approve making the repo public (and pushing).
+- Pushed 839890c (with OK). Commit-email exposure explained; Minhaj chose to leave the history as is (both author emails stay in commit metadata).
+- **Repo made public** with Minhaj's OK, 2026-12-18: https://github.com/Minhaj225/card-cause. **Day 7 done; PLAN complete.**
+
+**Optional follow-ups (not scheduled):** human labels for the 120 test rows (real accuracy, D-24 caveat); bootstrap CIs on mart shares; on Windows, the page 2 title "+94%" → "est. +94.4%" and the issue × root-cause crosstab as a chart; set Windows git user.email if a different address is wanted for future commits.
+
+**Waiting on Minhaj:** practise with docs/MOCK_INTERVIEW.md.
 
 **Files touched:** README.md, PROGRESS.md, docs/{WALKTHROUGH,RESUME_BULLETS,MOCK_INTERVIEW}.md, sql/memo/04_benchmark_gaps.sql, src/rca/memo.py, reports/metrics/memo_numbers.json.
 
